@@ -194,6 +194,7 @@ def load_specs(path: str) -> list[BookSpec]:
             src_path=raw.get("src_path"),
             tgt_path=raw.get("tgt_path"),
             pairs_path=raw.get("pairs_path"),
+            mt_model=raw.get("mt_model"),
             mode=raw.get("mode", "prose"),
             verse_align=raw.get("verse_align", "block"),
             translate=bool(raw.get("translate", False)),

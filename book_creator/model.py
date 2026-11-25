@@ -303,6 +303,10 @@ class BookSpec:
     # A `heading` section prints as one centred heading bead, unaligned. See
     # pipeline._chapters_from_pairs.
     pairs_path: str | None = None
+    # Which of the latin repo's models machine-translates this book, when not
+    # the default for its language: "models/nllb-latin-patristic" reads
+    # Christian Latin markedly better than "models/nllb-latin".
+    mt_model: str | None = None
 
     # "prose" -> sentence segmentation; "verse" -> line segmentation.
     mode: str = "prose"

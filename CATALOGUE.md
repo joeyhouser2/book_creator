@@ -4,7 +4,7 @@ Every finished book in `output/`, with its author, the date of the original
 work, and what it is. Page counts are read from the PDFs themselves, so they
 are what KDP would see.
 
-**86 books, 18,925 pages.** Development scraps are listed at the
+**90 books, 21,082 pages.** Development scraps are listed at the
 end and are not books.
 
 The division that matters commercially is **who made the English**. A book with
@@ -23,15 +23,19 @@ No disclosure, sellable as they stand.
 | **Parzival** | Wolfram von Eschenbach | c. 1200–10 | Jessie L. Weston, 1894 | 1253 | The Grail romance: Parzival's long education from naive boy to Grail king, the fullest Arthurian poem in German. |
 | **Der Messias** | Friedrich Gottlieb Klopstock | 1748–73 | G. H. C. Egestorff, 1826 | 773 | The German Paradise Lost, all twenty cantos in one volume, in hexameters that remade German as a poetic language. |
 | **Le Père Goriot** | Honoré de Balzac | 1835 | Ellen Marriage, 1896 | 725 | A retired merchant ruins himself for two daughters who will not be seen with him. |
+| **The Letters and Poems of Sidonius** | Sidonius Apollinaris | c. 456–485 | O. M. Dalton, 1915 (letters); machine translation (poems) | 704 | All nine books of letters and the 24 poems of the Gallo-Roman aristocrat who became bishop of Clermont as the Western empire fell. |
 | **Das Nibelungenlied (Middle High German)** | Anonymous | c. 1200 | George Henry Needler, 1904 | 658 | The same epic in its own Middle High German (Simrock's 1892 edition), strophe for strophe with Needler. |
 | **Das Nibelungenlied** | Anonymous | c. 1200 | George Henry Needler, 1904 | 574 | Siegfried's murder and Kriemhild's annihilating revenge: the central German heroic epic. The German is Simrock's 1827 modern rendering, not the poem's own language. |
+| **The Works of Ausonius, with Paulinus of Pella** | Decimus Magnus Ausonius | c. 365–395 | H. G. Evelyn-White, 1919–1921 | 557 | All twenty books of the Bordeaux professor and consul, from the Moselle to the Twelve Caesars, with the Eucharisticus of his grandson Paulinus of Pella. |
 | **Anabasis** | Xenophon | c. 370 BC | Carleton L. Brownson, 1921–22 | 537 | Ten thousand Greek mercenaries stranded in Persia march home — the original account of a fighting retreat. |
 | **Kudrun** | Anonymous | c. 1230–40 | Arthur Nichols, 1889 | 501 | A Hegelingen princess abducted and held for years, who endures rather than avenges — the Nibelungenlied's answer poem, and far gentler. |
+| **The Latin Biblical Epics** | Juvencus, Proba, Sedulius, Arator | c. 330–544 | machine translation | 497 | The Christian Virgil, from Constantine to Justinian: the Gospels in hexameters, Proba's Virgilian cento, Sedulius' Easter Song, and Arator's Acts of the Apostles. |
 | **Os Lusíadas** | Luís de Camões | 1572 | Richard Francis Burton, 1880 | 481 | Vasco da Gama's voyage to India told as national epic, with the gods of Olympus taking sides. |
 | **Eugénie Grandet** | Honoré de Balzac | 1833 | Katharine Prescott Wormeley | 478 | A miser's daughter in provincial Saumur, whose one act of generosity costs her everything. |
 | **Buch der Lieder** | Heinrich Heine | 1827 | Emma Lazarus, 1887 | 457 | The songbook that became the most-set body of lyric in European music. A selection: ~125 of 227 poems have a Lazarus version. |
 | **Gerusalemme Liberata, Volume 2** | Torquato Tasso | 1581 | Edward Fairfax, 1600 | 426 | Cantos 11–20: Armida's enchantments, Tancred and Clorinda, and the city's fall. |
 | **Gerusalemme Liberata, Volume 1** | Torquato Tasso | 1581 | Edward Fairfax, 1600 | 415 | The First Crusade's siege of Jerusalem, cantos 1–10, in Fairfax's Elizabethan ottava rima. |
+| **The Poems of Prudentius** | Prudentius | c. 392–405 | R. Martin Pope, 1905 (Cathemerinon); machine translation (the rest) | 399 | The finest Christian poet of antiquity: hymns for every hour of the day, songs for the martyrs, and the Psychomachia, the battle of the Virtues and Vices. |
 | **Mirèio** | Frédéric Mistral | 1859 | Harriet Waters Preston, 1872 | 342 | A farm girl loves a basket-weaver beneath her station and dies on pilgrimage — the poem that won Provençal a Nobel Prize. |
 | **Les Fleurs du Mal** | Charles Baudelaire | 1857 | Cyril Scott, 1909 | 244 | The founding book of Symbolism, prosecuted for obscenity the year it appeared. 55 of 123 poems. |
 | **Anglorum Praelia** | Christopher Ocland | 1580 | John Sharrock, 1585 | 235 | English victories in Latin hexameters from Edward III to Mary I, a Tudor schoolroom set text. |

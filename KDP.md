@@ -144,6 +144,46 @@ limit is 4,000 characters including tags.
 <p>Old English has two great poems of battle, and they stand at either end of the tenth century. In 937 King Æthelstan and his brother Edmund broke an alliance of Scots, Strathclyde Britons and the Norse king of Dublin at Brunanburh; the Anglo-Saxon Chronicle, instead of an annal, records it in a poem of triumph, with the raven, the eagle and the wolf left to the dead. In 991 Byrhtnoth, ealdorman of Essex, let a viking army cross the causeway at Maldon to fight on fair ground, and died with his household troops around him. <i>The Battle of Maldon</i> is the poem of that defeat, with its famous lines on courage rising as strength fails.</p><p>This edition prints both poems in Old English, from James W. Bright's <i>Anglo-Saxon Reader</i>, with James M. Garnett's line-for-line translation facing each line.</p>
 ```
 
+## The Letters and Poems of Sidonius
+
+`sidonius-letters-and-poems` · 704 pp
+
+880 characters
+
+```html
+<p>Gaius Sollius Apollinaris Sidonius (c. 430–c. 486) was born into the Gallo-Roman aristocracy of Lyon, married the daughter of the emperor Avitus, spoke verse panegyrics on him and on two of his successors, served as prefect of Rome, and ended as bishop of Clermont, holding the city against the Visigoths until the empire gave it away. His nine books of letters are the fullest picture we have of Roman Gaul in its last generation: a morning at the court of the Gothic king Theodoric, life on a country estate, the election of bishops, treason trials, a siege. His poems are the verse of the same world, from imperial panegyrics to wedding songs and lines on his own baths.</p><p>This edition prints the Latin of the letters with O. M. Dalton's translation (1915) facing it, section by section, and the Latin of the poems with a new English rendering made for this edition.</p>
+```
+
+## The Works of Ausonius, with Paulinus of Pella
+
+`ausonius-works` · 557 pp
+
+948 characters
+
+```html
+<p>Decimus Magnus Ausonius (c. 310–c. 395) taught rhetoric at Bordeaux for thirty years, was summoned to Trier to tutor the young emperor Gratian, and rose with his pupil to the consulship in 379. He wrote verse about everything in his world: his own day from waking to supper, his parents, uncles and aunts, the professors who were his colleagues, the river Moselle and its fish, the great cities of the empire, the twelve Caesars, the heroes of Troy, and the number three. His letters in verse to his pupil Paulinus of Nola, who left the world for the Church, are the last exchange between the old Roman culture and the new Christian one.</p><p>This edition prints all twenty books in H. G. Evelyn-White's arrangement, the Latin with his translation (1919–1921) facing it piece by piece, with the doubtful pieces and the Eucharisticus of Ausonius' grandson Paulinus of Pella, a verse memoir of a rich young man ruined by the Gothic invasions.</p>
+```
+
+## The Latin Biblical Epics
+
+`latin-biblical-epics` · 497 pp
+
+722 characters
+
+```html
+<p>When the Roman empire became Christian, its poets set out to give the new faith an epic to match Virgil's. This volume gathers four of them, from Constantine to Justinian. Juvencus (c. 330) retold the four Gospels in Virgilian hexameters. The Roman noblewoman Proba (c. 360) told the Creation, the Fall and the life of Christ entirely in lines and half-lines cut from Virgil. Sedulius (c. 430) made the Gospel story an Easter epic, and his hymn A solis ortus cardine is still sung at Christmas. Arator's Acts of the Apostles was read aloud in Rome in 544 over several days, the audience calling for passages again and again.</p><p>The Latin is printed throughout, with a new English rendering made for this edition.</p>
+```
+
+## The Poems of Prudentius
+
+`prudentius-poems` · 399 pp
+
+818 characters
+
+```html
+<p>Aurelius Prudentius Clemens (348–c. 405) gave up a career as a provincial governor and courtier of Theodosius to write poetry for the Church, and became the finest Christian poet of antiquity. The Cathemerinon gives hymns for every hour of the Christian's day, from cockcrow to the burial of the dead; the Peristephanon, "the crowns of the martyrs", sings the saints of Spain and Rome — Laurence on his gridiron, the child Eulalia, Hippolytus torn by horses, Agnes; and the Psychomachia sets the Virtues and the Vices to fight it out in epic single combat, the poem that taught the Middle Ages allegory.</p><p>The Latin is printed throughout. The daily hymns face R. Martin Pope's verse translation (1905), stanza by stanza; the Peristephanon and Psychomachia face a new English rendering made for this edition.</p>
+```
+
 ## Ode to Plato
 
 `ode-to-plato` · 15 pp

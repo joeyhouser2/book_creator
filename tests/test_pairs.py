@@ -82,6 +82,17 @@ def test_verse_against_prose_keeps_the_lines(tmp_path):
     assert " ".join(b.tgt_text for b in beads if b.tgt) == tgt
 
 
+def test_verse_against_verse_keeps_both_sides_lines(tmp_path):
+    src = "Ales diei nuntius\nlucem propinquam praecinit.\nNos excitator mentium\niam Christus ad vitam vocat."
+    tgt = "The winged herald of the day\nProclaims the morn's approaching ray.\nAnd Christ the Lord our souls excites\nAnd so to life our life invites."
+    chapters = _build(tmp_path, [{"title": "I", "sections": [
+        {"verse": True, "tgt_verse": True, "src": src, "tgt": tgt}]}])
+    beads = chapters[0].beads
+    assert [ln for b in beads for ln in b.src] == src.split("\n")
+    assert [ln for b in beads for ln in b.tgt] == tgt.split("\n")
+    assert all(b.lines for b in beads)
+
+
 def test_translate_leaves_published_english_alone(tmp_path):
     translators.register("la", lambda texts: [t.upper() for t in texts])
     chapters = _build(tmp_path, [{"title": "Mixed", "translate": True, "sections": [

@@ -1,0 +1,49 @@
+# The Latin biblical epics: Juvencus (c. 330), Proba (c. 360), Sedulius
+# (c. 430), Arator (544). Volume IV of the late-antique set (I: Sidonius;
+# II: Ausonius; III: Prudentius; V: the New Testament Apocrypha, English only).
+#
+# Latin: Bibliotheca Augustana. None of these has a public-domain English
+# translation, so all are machine-translated with the latin repo's patristic
+# model, a sentence at a time.
+#
+#   python fetch_christian_poets.py
+#   python make_book.py config/biblical_epics.yaml
+
+books:
+  - title: "The Latin Biblical Epics"
+    slug: latin-biblical-epics
+    author: "Juvencus, Proba, Sedulius, Arator"
+    src_lang: la
+    tgt_lang: en
+    pairs_path: "input/biblical_epics.json"
+    mt_model: "models/nllb-latin-patristic"
+    mode: prose
+    aligner: embed
+    restyle: false
+    first: src
+    trim: [6.0, 9.0]
+    translation_pd_confirmed: true
+    translation_source_note: "Machine translation made for this edition."
+    font: Cardo
+    decorations:
+      margin: corners
+      chapter: classical
+      color: "#5a3a1e"
+    copyright:
+      publisher: "Houser Classics"
+      holder: "Joey Houser"
+      year: 2026
+      isbn: ""
+      translator: ""
+      rights: >-
+        This edition's typography, arrangement, and design are copyright
+        &copy; 2026 Joey Houser. The Latin texts are in the public domain;
+        they are set from the Bibliotheca Augustana. The English is a machine
+        translation made for this edition, not a published human translation,
+        and has not been corrected by hand; the chapter titles are this
+        edition's own.
+    cover:
+      style: band
+      paper: cream
+      blurb: "When the empire became Christian its poets set out to make a Christian Virgil. Juvencus put the four Gospels into hexameters under Constantine; the Roman noblewoman Proba told the Creation and the life of Christ in lines cut from Virgil himself; Sedulius made the Easter story an epic, and his hymn A solis ortus cardine is sung still; Arator's Acts of the Apostles was read aloud in Rome in 544 to an audience that called for passages again and again. The Latin throughout, with a new English rendering."
+    epub: true

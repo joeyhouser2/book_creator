@@ -409,7 +409,16 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
                     pending.append(bead)
                     src_all.extend(u)
                 continue
-            t_segs = segment.segment(sec.get("tgt", ""), spec.mode, spec.tgt_lang)
+            tgt_lines_of: dict[str, list[list[str]]] = {}
+            if sec.get("tgt_verse"):
+                # A verse translation: its lines kept too, grouped the same way.
+                tgroups = segment.sentence_groups(
+                    [ln.strip() for ln in sec.get("tgt", "").split("\n") if ln.strip()])
+                t_segs = [" ".join(g) for g in tgroups]
+                for joined, g in zip(t_segs, tgroups):
+                    tgt_lines_of.setdefault(joined, []).append(g)
+            else:
+                t_segs = segment.segment(sec.get("tgt", ""), spec.mode, spec.tgt_lang)
             if sec.get("verse"):
                 # Verse facing a prose translation (a Loeb): the original's
                 # lines are kept, grouped into sentences for the aligner, and
@@ -424,7 +433,8 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
                 s_segs = segment.segment(sec.get("src", ""), spec.mode, spec.src_lang)
                 lines_of = {}
             if spec.clean:
-                t_segs = clean.clean_segments(t_segs)
+                if not tgt_lines_of:
+                    t_segs = clean.clean_segments(t_segs)
                 if not lines_of:
                     s_segs = clean.clean_segments(s_segs)
             if not s_segs and not t_segs:
@@ -441,7 +451,12 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
                 for b in got:
                     b.src = [ln for seg in b.src
                              for ln in (lines_of[seg].pop(0) if lines_of.get(seg) else [seg])]
-                    b.tgt = [" ".join(b.tgt)] if b.tgt else []
+                    if tgt_lines_of:
+                        b.tgt = [ln for seg in b.tgt
+                                 for ln in (tgt_lines_of[seg].pop(0)
+                                            if tgt_lines_of.get(seg) else [seg])]
+                    else:
+                        b.tgt = [" ".join(b.tgt)] if b.tgt else []
                     b.lines = True
             beads.extend(got)
         if beads:
@@ -699,6 +714,11 @@ def _machine_translator(spec: BookSpec, log):
     from . import translators
 
     translator = translators.get(spec.src_lang)
+    if spec.mt_model and spec.src_lang in latin_translator.MODELS \
+            and getattr(translator, "model", None) != spec.mt_model:
+        # The book names its model: that one, whatever is registered.
+        translator = latin_translator.register(spec.src_lang, model=spec.mt_model)
+        log(f"• Machine translation with the latin repo's {spec.mt_model}.")
     if translator is None:
         # Fall back to the built-in model for this language, so asking for a
         # translation is one decision rather than two. The web UI has no way to

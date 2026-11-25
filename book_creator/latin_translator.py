@@ -83,7 +83,7 @@ class LatinRepoTranslator:
     """A translator backed by a model in the sibling `latin` repo."""
 
     def __init__(self, lang: str = "la", *, repo: str | None = None,
-                 batch: int = 8, timeout: int | None = None):
+                 batch: int = 8, timeout: int | None = None, model: str | None = None):
         lang = lang.lower()
         # Set before the validation below, because __del__ runs even on an
         # instance whose __init__ raised, and close() would then trip over the
@@ -95,6 +95,10 @@ class LatinRepoTranslator:
                 f"No latin-repo model for {lang!r}. Known: {', '.join(MODELS)}.")
         self.lang = lang
         self.model, self.src_lang = MODELS[lang]
+        # Another model of the same language in the latin repo, e.g.
+        # "models/nllb-latin-patristic" for Christian Latin.
+        if model:
+            self.model = model
         self._repo = repo
         self.batch = batch
         self.timeout = timeout
