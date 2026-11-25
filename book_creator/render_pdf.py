@@ -244,10 +244,18 @@ def _styles(fonts: tuple[str, str, str], first: str, opener_font: str | None = N
         textColor=src_color, alignment=TA_CENTER,
         spaceBefore=10, spaceAfter=8, leftIndent=18, rightIndent=18,
     )
+    # A heading given in both languages (a letter's address line, say): the
+    # original, then the translation tight under it in the translation's
+    # colour, both held with the text that follows.
+    rubric_src = ParagraphStyle("rubric_src", parent=rubric, spaceAfter=1,
+                                keepWithNext=1)
+    rubric_tgt = ParagraphStyle("rubric_tgt", parent=rubric, spaceBefore=0,
+                                textColor=tgt.textColor, keepWithNext=1)
     return {"src": src, "tgt": tgt, "src_open": src_open, "tgt_open": tgt_open,
             "head": head, "title": title, "sub": sub,
             "cr": cr, "tochead": toc_head, "toc0": toc0,
-            "music_caption": music_caption, "rubric": rubric}
+            "music_caption": music_caption, "rubric": rubric,
+            "rubric_src": rubric_src, "rubric_tgt": rubric_tgt}
 
 
 def copyright_text(cr: CopyrightSpec, *, title: str, author: str,
@@ -611,8 +619,17 @@ def _render_bead(story, bead: Bead, st, first: str, opener: bool = False,
     # type is the point of setting it, and the translation keeps the opener.
     orig_font = st.get("original_font")
     if bead.heading:
-        story.append(Paragraph(_in_font(bead.src_text, orig_font,
-                                        st["rubric"].fontSize), st["rubric"]))
+        if not bead.tgt_text:
+            story.append(Paragraph(_in_font(bead.src_text, orig_font,
+                                            st["rubric"].fontSize), st["rubric"]))
+            return
+        orig, trans = bead.src_text, bead.tgt_text
+        if first == "tgt":
+            orig, trans = trans, orig
+        if orig:
+            story.append(Paragraph(_in_font(orig, orig_font if first != "tgt" else None,
+                                            st["rubric"].fontSize), st["rubric_src"]))
+        story.append(Paragraph(_esc(trans), st["rubric_tgt"]))
         return
     src_style = st["src_open"] if opener else st["src"]
     tgt_style = st["tgt_open"] if opener else st["tgt"]

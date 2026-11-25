@@ -39,6 +39,7 @@ not code). Re-run this to get them back.
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import sys
@@ -655,7 +656,232 @@ def nibelungen() -> None:
           f"without English → {path}")
 
 
+def _sid_text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(_TAG.sub("", fragment))
+                  .replace("\xa0", " ")).strip()
+
+
+def _sid_latin(page: str) -> list[dict]:
+    """The Latin Library's letters: "EPISTULA IV", the salutation, then
+    paragraphs that open "1.", "2." ... A paragraph with no number (verse quoted
+    in a letter) belongs to the section before it. Angle brackets are the
+    editor's supplements; the word stays, the brackets go."""
+    page = page[page.find("<body"):]
+    letters: list[dict] = []
+    for raw in re.findall(r"(?is)<p[^>]*>(.*?)(?=<p|</body)", page):
+        p = _sid_text(raw)
+        if not p:
+            continue
+        m = re.fullmatch(r"EPISTULA\s+([IVXLC]+)\.?", p)
+        if m:
+            letters.append({"num": m.group(1), "head": "", "secs": {}})
+            continue
+        if not letters:
+            continue
+        p = re.sub(r"<([^<>]*)>", r"\1", p)
+        cur = letters[-1]
+        m = re.match(r"(\d+)\.\s+(.*)", p)
+        if m:
+            cur["secs"][int(m.group(1))] = m.group(2)
+            cur["last"] = int(m.group(1))
+        elif not cur["secs"]:
+            cur["head"] = f"{cur['head']} {p}".strip()
+        else:
+            cur["secs"][cur["last"]] += "\n" + p
+    return letters
+
+
+def _sid_english(page: str) -> list[dict]:
+    """Roger Pearse's transcription of Dalton (tertullian.org): each letter
+    opens on a `chapterno` span, then the addressee and date, then sections
+    marked `[n]` in `verse` spans. Note calls are <SUP>, Dalton's page numbers
+    are `pb` spans; both go, as does the `*` that flags a note on a name."""
+    page = page[page.find("<h3"):page.rfind("<hr>")]
+    page = re.sub(r"(?is)<sup>.*?</sup>", "", page)
+    page = re.sub(r"(?is)<span class=pb>.*?</span>", "", page)
+    letters = []
+    for chunk in re.split(r'(?is)<SPAN class="chapterno">', page)[1:]:
+        end = chunk.find("</SPAN>")
+        num = _sid_text(chunk[:end]).rstrip(".")
+        parts = re.split(r'(?is)<SPAN class="verse"><A NAME="\d+_(\d+)"></A>\[\d+\]</SPAN>',
+                         chunk[end + 7:])
+        head = [_sid_text(x).replace("*", "")
+                for x in re.split(r"(?is)<br\s*/?>", parts[0])]
+        head = [h for h in head if h]
+        secs = {}
+        for i in range(1, len(parts), 2):
+            paras = re.split(r"(?is)</P>\s*<P[^>]*>", parts[i + 1])
+            secs[int(parts[i])] = "\n".join(
+                t for t in (_sid_text(x).replace("*", "") for x in paras) if t)
+        letters.append({"num": num, "head": head, "secs": secs})
+    return letters
+
+
+def _cap(t: str) -> str:
+    """The Latin Library lowercases a section's first word; a printed page
+    capitalises the opening of a paragraph."""
+    return t[:1].upper() + t[1:]
+
+
+# English titles for the 24 Carmina: plain descriptions of what each poem is,
+# written for this edition. XXIV's Latin title is set from the poem itself
+# (the Latin Library's page repeats "PANEGYRICUS." above it by mistake).
+_SID_POEMS = [
+    "Preface to the Panegyric on Anthemius", "Panegyric on Anthemius",
+    "To His Book", "Preface to the Panegyric on Majorian", "Panegyric on Majorian",
+    "Preface to the Panegyric on Avitus", "Panegyric on Avitus",
+    "To Priscus Valerianus", "To Felix",
+    "Preface to the Epithalamium for Ruricius and Iberia",
+    "Epithalamium for Ruricius and Iberia", "To Catullinus",
+    "To the Emperor Majorian", "To Polemius",
+    "Epithalamium for Polemius and Araneola", "Thanksgiving to Bishop Faustus",
+    "To Ommatius", "The Baths of His Villa", "The Pool",
+    "To His Brother-in-Law Ecdicius", "Fish Caught by Night",
+    "The Castle of Pontius Leontius", "To Consentius", "Farewell to His Book",
+]
+
+
+def _sid_poems(page: str) -> list[dict]:
+    """The Latin Library's Carmina: one `<a name="n">` anchor per poem, a bold
+    title, then stanzas as <p> with <br> between lines and every fifth line's
+    number in <FONT Size=2>. XIV and XXII open with a prose letter whose
+    paragraphs are numbered "1.", "2." like the Epistulae; those stay prose."""
+    page = re.sub(r"(?is)<font size=2>\s*\d+\s*</font>", "", page)
+    chunks = re.split(r'(?is)<a name="(\d+)">(?:\s*</a>)?\s*(?:<b>)?\s*CARMEN\s+[IVXL]+', page)
+    poems = []
+    for i in range(1, len(chunks), 2):
+        n, body = int(chunks[i]), chunks[i + 1]
+        # The page's own navigation follows the last poem.
+        body = re.split(r"(?is)<p class=border|</body", body, maxsplit=1)[0]
+        title_end = body.lower().find("</b>")
+        title_lines = [_sid_text(x) for x in
+                       re.split(r"(?is)<br\s*/?>", body[:title_end])]
+        title_lines = [t for t in title_lines if t]
+        sections = []
+        for raw in re.findall(r"(?is)<p[^>]*>(.*?)(?=<p|$)", body[title_end + 4:]):
+            lines = [_sid_text(x) for x in re.split(r"(?is)<br\s*/?>", raw)]
+            lines = [re.sub(r"<([^<>]*)>", r"\1", l) for l in lines if l]
+            if not lines:
+                continue
+            m = re.match(r"\d+\.\s+(.*)", lines[0])
+            if m:
+                # A prose preface: its later section numbers run inline
+                # ("... patriam. 2. habes igitur ...").
+                prose = re.sub(r"(\w)-\s+(\w)", r"\1\2",
+                               " ".join([m.group(1)] + lines[1:]))
+                prose = re.sub(r"(?<=[.;:?!])\s+\d+\.\s+(\w)",
+                               lambda g: " " + g.group(1).upper(), prose)
+                sections.append({"src": _cap(prose)})
+            else:
+                sections.append({"src": "\n".join(lines), "verse": True})
+        if not title_lines and sections:
+            # XXII: the bold closes straight after "CARMEN XXII"; its title,
+            # the salutation, is the paragraph that follows.
+            title_lines = [sections.pop(0)["src"]]
+        if len(title_lines) > 1:
+            # IX: "AD FELICEM." and then a three-line dedication in capitals,
+            # which is verse (hendecasyllables) and belongs to the poem.
+            dedication = [ln[:1] + ln[1:].lower() for ln in title_lines[1:]]
+            dedication = [re.sub(r"\b(sollius|apollinaris|felici|sidonius)\b",
+                                 lambda g: g.group(1).capitalize(), ln)
+                          for ln in dedication]
+            sections.insert(0, {"src": "\n".join(dedication), "verse": True})
+        title = title_lines[0] if title_lines else ""
+        if n == 24:
+            # The page heads it "PANEGYRICUS." by mistake and sets the real
+            # title as the first line of the verse.
+            title = "PROPEMPTICON AD LIBELLUM."
+            first = sections[0]["src"].split("\n")
+            if first[0].startswith("PROPEMPTICON"):
+                sections[0]["src"] = "\n".join(first[1:])
+        poems.append({"num": n, "title": title, "sections": sections})
+    return poems
+
+
+def sidonius() -> None:
+    """Sidonius: the nine books of letters, then the 24 poems, as pre-paired
+    sections (BookSpec.pairs_path).
+
+    Latin: The Latin Library (Luetjohann's text). English for the letters:
+    O. M. Dalton, The Letters of Sidonius (Oxford, 1915), as transcribed by
+    Roger Pearse on tertullian.org. Both number every letter and every section,
+    so the pairing is exact wherever the section numbers agree (130 of the 147
+    letters). Where they do not -- one side merges two sections or leaves them
+    unnumbered -- the whole letter is handed to the aligner as one section.
+
+    The poems have no public-domain English (Anderson's Loeb, 1936, may well
+    still be in copyright), so their chapters are marked `translate` and the
+    build renders them with the latin repo's model."""
+    s = _session()
+    chapters, whole = [], []
+    for book in range(1, 10):
+        la = _sid_latin(s.get(f"https://www.thelatinlibrary.com/sidonius{book}.html",
+                              timeout=60).text)
+        en = _sid_english(s.get("https://www.tertullian.org/fathers/"
+                                f"sidonius_letters_0{book}book{book}.htm", timeout=60).text)
+        if [l["num"] for l in la] != [e["num"] for e in en]:
+            raise SystemExit(f"Book {book}: letters do not line up "
+                             f"({len(la)} Latin, {len(en)} English).")
+        sections = []
+        for l, e in zip(la, en):
+            to = e["head"][0] if e["head"] else ""
+            date = " ".join(e["head"][1:])
+            sections.append({"heading": True, "src": f"{l['num']}. {l['head']}",
+                             "tgt": f"{e['num']}. {to}" + (f" — {date}" if date else "")})
+            if set(l["secs"]) == set(e["secs"]):
+                sections += [{"src": _cap(l["secs"][k]), "tgt": e["secs"][k]}
+                             for k in sorted(l["secs"])]
+            else:
+                whole.append(f"{book}.{l['num']}")
+                sections.append({"src": "\n".join(_cap(l["secs"][k]) for k in sorted(l["secs"])),
+                                 "tgt": "\n".join(e["secs"][k] for k in sorted(e["secs"]))})
+        chapters.append({"title": f"Letters, Book {ROMAN[book - 1]}", "sections": sections})
+        time.sleep(1)
+    n_letters = sum(1 for c in chapters for x in c["sections"] if x.get("heading"))
+
+    poems = _sid_poems(s.get("https://www.thelatinlibrary.com/sidoniuscarmina.html",
+                             timeout=60).text)
+    if [p["num"] for p in poems] != list(range(1, 25)):
+        raise SystemExit(f"Carmina: expected poems 1-24, found {[p['num'] for p in poems]}")
+    # Two poems follow a prose letter with a title of their own, set in
+    # capitals at the head of the verse. They are headings, not lines to translate.
+    subtitles = {"PRAEFATIO EPITHALAMII POLEMIO ET ARANEOLAE DICTI.":
+                 "Preface to the Epithalamium for Polemius and Araneola",
+                 "BURGUS PONTII LEONTII.": "The Castle of Pontius Leontius"}
+    for p in poems:
+        out = []
+        for sec in p["sections"]:
+            first, _, rest = sec["src"].partition("\n")
+            if sec.get("verse") and first in subtitles:
+                out.append({"heading": True, "src": first, "tgt": subtitles[first]})
+                sec = {**sec, "src": rest}
+            out.append(sec)
+        p["sections"] = out
+    for p, en_title in zip(poems, _SID_POEMS):
+        roman = _roman(p["num"])
+        chapters.append({
+            "title": f"Poem {roman}: {en_title}", "translate": True,
+            "sections": [{"heading": True, "src": f"CARMEN {roman}. {p['title']}",
+                          "tgt": f"Poem {roman}. {en_title}"}] + p["sections"]})
+    lines = sum(x["src"].count("\n") + 1 for p in poems for x in p["sections"] if x.get("verse"))
+
+    path = OUT / "sidonius.json"
+    path.write_text(json.dumps({"chapters": chapters}, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    print(f"✓ Sidonius: {n_letters} letters in 9 books, 24 poems ({lines:,} lines of verse) → {path}")
+    print(f"  {len(whole)} letter(s) paired whole (section numbers differ): {', '.join(whole)}")
+
+
+def _roman(n: int) -> str:
+    out = ""
+    for v, s in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out, n = out + s, n - v
+    return out
+
+
 SOURCES = {"parzival": parzival, "henriade": henriade, "messias": messias,
+           "sidonius": sidonius,
            "nibelungen": nibelungen,
            "lusiadas_en": lusiadas_en,
            "gerusalemme": gerusalemme,

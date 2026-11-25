@@ -368,6 +368,83 @@ def _chapters_from_perseus(spec: BookSpec, log) -> list[Chapter]:
     return chapters
 
 
+def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
+    """Build from a JSON file of sections a fetch script has already paired.
+
+    Like the Perseus path, the structural pairing is exact and supplied from
+    outside; alignment only runs inside one section. See BookSpec.pairs_path.
+    """
+    data = json.loads(Path(spec.pairs_path).read_text(encoding="utf-8"))
+    if not spec.translation_pd_confirmed:
+        log("  ⚠  translation_pd_confirmed is False. Verify the translation is "
+            "public domain (US: published before 1929) before publishing.")
+    aligners.reset_announcement()
+    chapters: list[Chapter] = []
+    # Beads whose English is still to be made: a chapter marked "translate"
+    # has no published translation, so its sections carry only the original.
+    # They are translated in one batch at the end (one model load).
+    pending: list[Bead] = []
+    for ch in data["chapters"]:
+        beads: list[Bead] = []
+        src_all: list[str] = []
+        tgt_all: list[str] = []
+        for sec in ch["sections"]:
+            if sec.get("heading"):
+                beads.append(Bead(src=[sec.get("src", "")] if sec.get("src") else [],
+                                  tgt=[sec.get("tgt", "")] if sec.get("tgt") else [],
+                                  heading=True))
+                continue
+            if ch.get("translate") and not sec.get("tgt"):
+                # Verse goes to the model a sentence at a time (a single line
+                # is half a clause); prose a sentence at a time as well.
+                if sec.get("verse"):
+                    lines = [ln for ln in sec["src"].split("\n") if ln.strip()]
+                    units = segment.sentence_groups(lines)
+                else:
+                    units = [[s] for s in segment.segment(sec["src"], "prose",
+                                                          spec.src_lang)]
+                for u in units:
+                    bead = Bead(src=u, lines=bool(sec.get("verse")))
+                    beads.append(bead)
+                    pending.append(bead)
+                    src_all.extend(u)
+                continue
+            s_segs = segment.segment(sec.get("src", ""), spec.mode, spec.src_lang)
+            t_segs = segment.segment(sec.get("tgt", ""), spec.mode, spec.tgt_lang)
+            if spec.clean:
+                s_segs = clean.clean_segments(s_segs)
+                t_segs = clean.clean_segments(t_segs)
+            if not s_segs and not t_segs:
+                continue
+            src_all.extend(s_segs)
+            tgt_all.extend(t_segs)
+            if len(s_segs) <= 1 or len(t_segs) <= 1:
+                # Nothing to choose between: the section is one bead.
+                beads.append(Bead(src=s_segs, tgt=t_segs))
+            else:
+                beads.extend(aligners.align(s_segs, t_segs, method=spec.aligner,
+                                            src_lang=spec.src_lang,
+                                            log=lambda _m: None))
+        if beads:
+            chapters.append(Chapter(title=ch.get("title", ""), src_segments=src_all,
+                                    tgt_segments=tgt_all, beads=beads))
+    if pending:
+        from . import mt_cache
+        translator = _machine_translator(spec, log)
+        log(f"• Machine-translating {len(pending)} passage(s) with no published "
+            "translation — this is the slow step.")
+        english = mt_cache.translate(translator, [" ".join(b.src) for b in pending],
+                                     log=log)
+        if len(english) != len(pending):
+            raise ValueError(f"translator returned {len(english)} items for "
+                             f"{len(pending)} inputs")
+        for bead, text in zip(pending, english):
+            bead.tgt = [text]
+    total = sum(len(c.beads) for c in chapters)
+    log(f"• {len(chapters)} chapter(s), {total} bead(s) from {spec.pairs_path}.")
+    return chapters
+
+
 def _chapters_from_editions(spec: BookSpec, log) -> list[Chapter]:
     """Fetch, segment, and align two separate editions (the Gutenberg path)."""
     log(f"• Fetching source ({spec.src_lang})…")
@@ -939,6 +1016,8 @@ def chapters_for_spec(spec: BookSpec, log=print) -> list[Chapter]:
         chapters = _chapters_from_corpus(spec, log)
     elif spec.perseus.work_id:
         chapters = _chapters_from_perseus(spec, log)
+    elif spec.pairs_path:
+        chapters = _chapters_from_pairs(spec, log)
     else:
         has_src = bool(spec.src_path or spec.src_gutenberg_id)
         has_tgt = bool(spec.tgt_path or spec.tgt_gutenberg_id)

@@ -164,7 +164,10 @@ def _music_html(book: epub.EpubBook, image_paths: list[str], caption: str, uid_p
 
 def _bead_html(bead, first: str, opener: bool) -> str:
     if getattr(bead, "heading", False):
-        return f'<p class="rubric">{_esc(bead.src_text)}</p>'
+        lines = [bead.src_text, bead.tgt_text]
+        if first == "tgt":
+            lines.reverse()
+        return "\n".join(f'<p class="rubric">{_esc(t)}</p>' for t in lines if t)
     # Both sides, for the reason given in render_pdf._render_bead.
     def _side(segs: list[str], joined: str) -> str:
         if not getattr(bead, "lines", False):

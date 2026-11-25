@@ -295,6 +295,14 @@ class BookSpec:
     corpus: "CorpusSpec" = field(default_factory=lambda: CorpusSpec())
     # Or a Perseus work, which supplies both sides at once (see PerseusSpec).
     perseus: "PerseusSpec" = field(default_factory=lambda: PerseusSpec())
+    # Or a JSON file of sections already paired by a fetch script, for sources
+    # that number their units on both sides (letter and section, say) so the
+    # pairing is exact and only the sentences inside a section need aligning:
+    #   {"chapters": [{"title": "Book I", "sections": [
+    #       {"src": "...", "tgt": "...", "heading": false}, ...]}]}
+    # A `heading` section prints as one centred heading bead, unaligned. See
+    # pipeline._chapters_from_pairs.
+    pairs_path: str | None = None
 
     # "prose" -> sentence segmentation; "verse" -> line segmentation.
     mode: str = "prose"
