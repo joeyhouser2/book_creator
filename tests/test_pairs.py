@@ -65,6 +65,23 @@ def test_translate_chapter_renders_verse_by_sentence(tmp_path):
     assert beads[1].tgt_text == "CUM IUVENEM SUPER ASTRA IOVEM SUSCIPERETQUE DEUS, CERTAVERE NUMINA NUMEN."
 
 
+def test_verse_against_prose_keeps_the_lines(tmp_path):
+    # A Loeb: verse on the left, a prose translation facing it. Every line
+    # of the original survives in order, with its breaks, and the English of
+    # each bead is one paragraph.
+    src = ("Surge, nugator, lacerande virgis.\nSurge, ne longus tibi somnus,\n"
+           "unde non speras, veniat.\nErumpe lectulo, Parmeno.")
+    tgt = ("Up with you, you waster! Up, or a long, long sleep will come on you "
+           "from where you dread it least. Out with you, Parmeno, from your bed!")
+    chapters = _build(tmp_path, [{"title": "II", "sections": [
+        {"verse": True, "src": src, "tgt": tgt}]}])
+    beads = chapters[0].beads
+    assert [ln for b in beads for ln in b.src] == src.split("\n")
+    assert all(b.lines for b in beads)
+    assert all(len(b.tgt) <= 1 for b in beads)
+    assert " ".join(b.tgt_text for b in beads if b.tgt) == tgt
+
+
 def test_translate_leaves_published_english_alone(tmp_path):
     translators.register("la", lambda texts: [t.upper() for t in texts])
     chapters = _build(tmp_path, [{"title": "Mixed", "translate": True, "sections": [

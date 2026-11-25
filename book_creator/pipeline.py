@@ -409,22 +409,41 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
                     pending.append(bead)
                     src_all.extend(u)
                 continue
-            s_segs = segment.segment(sec.get("src", ""), spec.mode, spec.src_lang)
             t_segs = segment.segment(sec.get("tgt", ""), spec.mode, spec.tgt_lang)
+            if sec.get("verse"):
+                # Verse facing a prose translation (a Loeb): the original's
+                # lines are kept, grouped into sentences for the aligner, and
+                # the English that matches a group prints as one paragraph.
+                groups = segment.sentence_groups(
+                    [ln.strip() for ln in sec.get("src", "").split("\n") if ln.strip()])
+                s_segs = [" ".join(g) for g in groups]
+                lines_of: dict[str, list[list[str]]] = {}
+                for joined, g in zip(s_segs, groups):
+                    lines_of.setdefault(joined, []).append(g)
+            else:
+                s_segs = segment.segment(sec.get("src", ""), spec.mode, spec.src_lang)
+                lines_of = {}
             if spec.clean:
-                s_segs = clean.clean_segments(s_segs)
                 t_segs = clean.clean_segments(t_segs)
+                if not lines_of:
+                    s_segs = clean.clean_segments(s_segs)
             if not s_segs and not t_segs:
                 continue
             src_all.extend(s_segs)
             tgt_all.extend(t_segs)
             if len(s_segs) <= 1 or len(t_segs) <= 1:
                 # Nothing to choose between: the section is one bead.
-                beads.append(Bead(src=s_segs, tgt=t_segs))
+                got = [Bead(src=s_segs, tgt=t_segs)]
             else:
-                beads.extend(aligners.align(s_segs, t_segs, method=spec.aligner,
-                                            src_lang=spec.src_lang,
-                                            log=lambda _m: None))
+                got = aligners.align(s_segs, t_segs, method=spec.aligner,
+                                     src_lang=spec.src_lang, log=lambda _m: None)
+            if lines_of:
+                for b in got:
+                    b.src = [ln for seg in b.src
+                             for ln in (lines_of[seg].pop(0) if lines_of.get(seg) else [seg])]
+                    b.tgt = [" ".join(b.tgt)] if b.tgt else []
+                    b.lines = True
+            beads.extend(got)
         if beads:
             chapters.append(Chapter(title=ch.get("title", ""), src_segments=src_all,
                                     tgt_segments=tgt_all, beads=beads))
