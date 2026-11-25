@@ -25,6 +25,7 @@ def _parse_cover(raw) -> CoverSpec:
         blurb=raw.get("blurb", ""),
         spine_logo=raw.get("spine_logo", "auto"),
         emblem=raw.get("emblem"),
+        edition_line=raw.get("edition_line"),
     )
 
 

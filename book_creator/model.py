@@ -23,6 +23,9 @@ class Bead:
     # medieval rubric, set between two lines of verse. Printed centred and in
     # italic so it reads as a heading, not as two more lines of the poem.
     heading: bool = False
+    # An editor's note or introduction, printed in smaller type than the text
+    # (M. R. James's small-print commentary in the Apocryphal New Testament).
+    note: bool = False
     # How well the two sides match, 0-1, when the aligner can say (the MT-pivot
     # aligner can). None for a bead from a backend that does not score, and for
     # one-sided beads.
@@ -153,6 +156,10 @@ class CoverSpec:
     # A named emblem (cover.NAMED_EMBLEMS) in place of the language's own, for
     # a book its language's emblem says nothing about (Tasso's crusade).
     emblem: str | None = None
+    # The line at the foot of the front cover. Unset: "<Language>-English
+    # Parallel Edition" for a parallel text, and nothing for a book that prints
+    # one language only (sides: src / tgt), which is no parallel edition.
+    edition_line: str | None = None
 
 
 @dataclass

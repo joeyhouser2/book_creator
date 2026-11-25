@@ -93,6 +93,7 @@ body {{ font-family: {body_family}; }}
 h1.chapter-title {{ text-align: center; font-size: 1.4em; margin: 1.4em 0 0.2em; }}
 hr.orn-rule {{ width: 35%; margin: 1.2em auto; border: none; border-top: 1px solid {decor.color}; }}
 p.src {{ margin: 0 0 0.15em 0; text-align: justify; }}
+p.src.note {{ font-size: 0.85em; margin: 0 1em 0.5em 1em; }}
 p.rubric {{ margin: 0.9em 1.5em 0.6em 1.5em; text-align: center; font-style: italic; }}
 figure.plate {{ margin: 0.8em 0 1em 0; text-align: center; }}
 figure.plate img {{ height: auto; }}
@@ -177,6 +178,8 @@ def _bead_html(bead, first: str, opener: bool) -> str:
     src_txt = _side(bead.src, bead.src_text)
     tgt_txt = _side(bead.tgt, bead.tgt_text)
     src_cls = "src opener" if opener else "src"
+    if getattr(bead, "note", False):
+        src_cls = "src note"
     tgt_cls = "tgt opener" if opener else "tgt"
     parts = []
     if first == "tgt":

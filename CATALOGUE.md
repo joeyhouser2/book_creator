@@ -4,7 +4,7 @@ Every finished book in `output/`, with its author, the date of the original
 work, and what it is. Page counts are read from the PDFs themselves, so they
 are what KDP would see.
 
-**90 books, 21,082 pages.** Development scraps are listed at the
+**91 books, 21,872 pages.** Development scraps are listed at the
 end and are not books.
 
 The division that matters commercially is **who made the English**. A book with
@@ -21,9 +21,10 @@ No disclosure, sellable as they stand.
 | Work | Author | Written | Translator | Pages | Summary |
 |---|---|---|---:|---:|---|
 | **Parzival** | Wolfram von Eschenbach | c. 1200–10 | Jessie L. Weston, 1894 | 1253 | The Grail romance: Parzival's long education from naive boy to Grail king, the fullest Arthurian poem in German. |
+| **The Apocryphal New Testament** | Various (2nd–6th centuries) | c. 150–600 | M. R. James, 1924 | 788 | English only. The lost and legendary gospels, acts, epistles and apocalypses of the early Church, with James's own introductions. |
 | **Der Messias** | Friedrich Gottlieb Klopstock | 1748–73 | G. H. C. Egestorff, 1826 | 773 | The German Paradise Lost, all twenty cantos in one volume, in hexameters that remade German as a poetic language. |
 | **Le Père Goriot** | Honoré de Balzac | 1835 | Ellen Marriage, 1896 | 725 | A retired merchant ruins himself for two daughters who will not be seen with him. |
-| **The Letters and Poems of Sidonius** | Sidonius Apollinaris | c. 456–485 | O. M. Dalton, 1915 (letters); machine translation (poems) | 704 | All nine books of letters and the 24 poems of the Gallo-Roman aristocrat who became bishop of Clermont as the Western empire fell. |
+| **The Letters and Poems of Sidonius** | Sidonius Apollinaris | c. 456–485 | O. M. Dalton, 1915 (letters); machine translation (poems) | 706 | All nine books of letters and the 24 poems of the Gallo-Roman aristocrat who became bishop of Clermont as the Western empire fell. |
 | **Das Nibelungenlied (Middle High German)** | Anonymous | c. 1200 | George Henry Needler, 1904 | 658 | The same epic in its own Middle High German (Simrock's 1892 edition), strophe for strophe with Needler. |
 | **Das Nibelungenlied** | Anonymous | c. 1200 | George Henry Needler, 1904 | 574 | Siegfried's murder and Kriemhild's annihilating revenge: the central German heroic epic. The German is Simrock's 1827 modern rendering, not the poem's own language. |
 | **The Works of Ausonius, with Paulinus of Pella** | Decimus Magnus Ausonius | c. 365–395 | H. G. Evelyn-White, 1919–1921 | 557 | All twenty books of the Bordeaux professor and consul, from the Moselle to the Twelve Caesars, with the Eucharisticus of his grandson Paulinus of Pella. |

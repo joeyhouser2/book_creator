@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import json
 import re
 from pathlib import Path
@@ -406,7 +407,7 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
                 for u in units:
                     bead = Bead(src=u, lines=bool(sec.get("verse")))
                     beads.append(bead)
-                    pending.append(bead)
+                    pending.append((bead, ch.get("title", "")))
                     src_all.extend(u)
                 continue
             tgt_lines_of: dict[str, list[list[str]]] = {}
@@ -443,7 +444,7 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
             tgt_all.extend(t_segs)
             if len(s_segs) <= 1 or len(t_segs) <= 1:
                 # Nothing to choose between: the section is one bead.
-                got = [Bead(src=s_segs, tgt=t_segs)]
+                got = [Bead(src=s_segs, tgt=t_segs, note=bool(sec.get("note")))]
             else:
                 got = aligners.align(s_segs, t_segs, method=spec.aligner,
                                      src_lang=spec.src_lang, log=lambda _m: None)
@@ -467,13 +468,23 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
         translator = _machine_translator(spec, log)
         log(f"• Machine-translating {len(pending)} passage(s) with no published "
             "translation — this is the slow step.")
-        english = mt_cache.translate(translator, [" ".join(b.src) for b in pending],
-                                     log=log)
-        if len(english) != len(pending):
-            raise ValueError(f"translator returned {len(english)} items for "
-                             f"{len(pending)} inputs")
-        for bead, text in zip(pending, english):
-            bead.tgt = [text]
+        # A translator that can be told which work it is reading (an LLM) is
+        # given the chapter title; one that cannot gets everything in one batch.
+        groups: dict[str, list[Bead]] = {}
+        for bead, title in pending:
+            key = title if hasattr(translator, "for_context") else ""
+            groups.setdefault(key, []).append(bead)
+        for title, beads_ in groups.items():
+            tr = translator
+            if title:
+                from . import llm_translator
+                tr = translator.for_context(llm_translator.context_for(title, spec.author))
+            english = mt_cache.translate(tr, [" ".join(b.src) for b in beads_], log=log)
+            if len(english) != len(beads_):
+                raise ValueError(f"translator returned {len(english)} items for "
+                                 f"{len(beads_)} inputs")
+            for bead, text in zip(beads_, english):
+                bead.tgt = [text]
     total = sum(len(c.beads) for c in chapters)
     log(f"• {len(chapters)} chapter(s), {total} bead(s) from {spec.pairs_path}.")
     return chapters
@@ -713,6 +724,12 @@ def _machine_translator(spec: BookSpec, log):
     translates what the human translation does not cover."""
     from . import translators
 
+    if spec.mt_model and spec.mt_model.startswith("ollama:"):
+        from . import llm_translator
+        model = spec.mt_model.split(":", 1)[1]
+        log(f"• Machine translation with {model} through Ollama.")
+        return llm_translator.OllamaTranslator(
+            model, workers=int(os.environ.get("OLLAMA_WORKERS", "1")))
     translator = translators.get(spec.src_lang)
     if spec.mt_model and spec.src_lang in latin_translator.MODELS \
             and getattr(translator, "model", None) != spec.mt_model:
@@ -1345,6 +1362,9 @@ def _render_print(chapters, spec: BookSpec, slug: str, out_dir: str, out: dict,
     # The book's own picture (assets/emblems/books.yaml) unless its config
     # names an emblem.
     emblem = spec.cover.emblem or cover.emblem_for(slug)
+    edition_line = spec.cover.edition_line
+    if edition_line is None and spec.sides in ("src", "tgt"):
+        edition_line = " "    # no label: a one-language book is no parallel edition
     if spec.cover.enabled:
         cover_path = str(Path(out_dir) / f"{slug}-cover.pdf")
         _, dims = cover.render_cover(
@@ -1357,6 +1377,7 @@ def _render_print(chapters, spec: BookSpec, slug: str, out_dir: str, out: dict,
             accent=spec.cover.accent, blurb=spec.cover.blurb,
             publisher=spec.copyright.publisher,
             spine_logo=spec.cover.spine_logo, emblem=emblem,
+            edition_line=edition_line,
         )
         w, h, spine = dims
         log(f"✓ Cover: {cover_path} ({w:.3f} × {h:.3f} in, spine {spine:.3f} in)")
@@ -1373,6 +1394,7 @@ def _render_print(chapters, spec: BookSpec, slug: str, out_dir: str, out: dict,
                 src_lang=spec.src_lang, tgt_lang=spec.tgt_lang, trim=spec.trim,
                 font_spec=spec.font, accent=spec.cover.accent,
                 background=spec.cover.background, emblem=emblem,
+                edition_line=edition_line,
             )
         except RuntimeError as exc:
             log(f"  ⚠  Skipping EPUB cover image: {exc}")

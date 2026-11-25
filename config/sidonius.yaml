@@ -8,8 +8,9 @@
 # and every section, so fetch_sources.py pairs them section by section and the
 # aligner only works inside one section (17 letters whose numbering differs go
 # whole).
-# Poems in English: machine translation with the latin repo's nllb-latin, a
-# sentence at a time. W. B. Anderson's Loeb (1936) is the only full English,
+# Poems in English: machine translation with a local LLM (qwen3.8:27b through
+# Ollama), a sentence at a time -- it beat the latin repo's NLLB models clearly
+# against a Loeb reference (eval_mt.py). W. B. Anderson's Loeb (1936) is the only full English,
 # and it cannot be shown to be out of copyright (no renewal is on record, but
 # it was published in London as well, which may have restored it in 1996).
 #
@@ -23,6 +24,7 @@ books:
     src_lang: la
     tgt_lang: en
     pairs_path: "input/sidonius.json"
+    mt_model: "ollama:qwen3.8:27b"
     mode: prose
     # LaBSE inside each section; `auto` would load the MT model just to score.
     aligner: embed
@@ -49,8 +51,7 @@ books:
         Luetjohann's edition (Berlin, 1887). The English translation of the
         Letters by O. M. Dalton (1915) is in the public domain; it is set from
         Roger Pearse's transcription, with Dalton's notes and page numbers
-        omitted. The English of the Poems is a machine translation made for
-        this edition, not a published human translation, and has not been
+        omitted. The English of the Poems is a machine translation made for this edition with a locally run language model (Qwen 3.8, 27B), not a published human translation, and has not been
         corrected by hand; the titles of the poems are this edition's own.
     cover:
       style: band

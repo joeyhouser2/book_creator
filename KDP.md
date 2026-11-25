@@ -146,7 +146,7 @@ limit is 4,000 characters including tags.
 
 ## The Letters and Poems of Sidonius
 
-`sidonius-letters-and-poems` · 704 pp
+`sidonius-letters-and-poems` · 706 pp
 
 880 characters
 
@@ -172,6 +172,16 @@ limit is 4,000 characters including tags.
 
 ```html
 <p>When the Roman empire became Christian, its poets set out to give the new faith an epic to match Virgil's. This volume gathers four of them, from Constantine to Justinian. Juvencus (c. 330) retold the four Gospels in Virgilian hexameters. The Roman noblewoman Proba (c. 360) told the Creation, the Fall and the life of Christ entirely in lines and half-lines cut from Virgil. Sedulius (c. 430) made the Gospel story an Easter epic, and his hymn A solis ortus cardine is still sung at Christmas. Arator's Acts of the Apostles was read aloud in Rome in 544 over several days, the audience calling for passages again and again.</p><p>The Latin is printed throughout, with a new English rendering made for this edition.</p>
+```
+
+## The Apocryphal New Testament
+
+`apocryphal-new-testament` · 788 pp
+
+946 characters
+
+```html
+<p>Beside the four Gospels the early Church told many more stories of Jesus, his mother and his apostles. This is M. R. James's classic 1924 collection of them, the standard English translation for most of a century: the Book of James on Mary's birth and girlhood in the Temple; the Infancy Gospel of Thomas, where the boy Jesus makes sparrows of clay that fly away; the Gospel of Nicodemus and Christ's descent into Hell; the Gospel of Bartholomew; the Assumption of the Virgin; the long apostolic romances of John, Paul and Thecla, Peter and Simon Magus, Andrew, and Thomas in India; the letters of Christ and Abgarus and of Paul and Seneca; and the Apocalypses of Peter and Paul, with their tours of Heaven and Hell.</p><p>James, Provost of Eton and the great scholar of these texts (and the author of the famous ghost stories), introduces each work in his own words, and his introductions and notes are printed here in full. English only.</p>
 ```
 
 ## The Poems of Prudentius

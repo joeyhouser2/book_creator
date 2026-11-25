@@ -633,6 +633,13 @@ def _render_bead(story, bead: Bead, st, first: str, opener: bool = False,
         return
     src_style = st["src_open"] if opener else st["src"]
     tgt_style = st["tgt_open"] if opener else st["tgt"]
+    if bead.note:
+        from reportlab.lib.styles import ParagraphStyle
+        src_style = ParagraphStyle("note", parent=st["src"],
+                                   fontSize=st["src"].fontSize - 1.5,
+                                   leading=st["src"].leading - 2,
+                                   leftIndent=10, rightIndent=10,
+                                   spaceAfter=max(3, st["src"].spaceAfter))
     # Whichever style the original is printed in (first: tgt swaps them).
     orig_size = (tgt_style if first == "tgt" else src_style).fontSize
 
