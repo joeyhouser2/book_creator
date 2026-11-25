@@ -419,7 +419,17 @@ def fix_confusions(text: str) -> str:
         if best != w:
             FIXED[(w, best)] += 1
         return best
-    return re.sub(r"[A-Za-z1]+", fix, text)
+    text = re.sub(r"[A-Za-z1]+", fix, text)
+
+    # A word the text layer split where a line-end hyphen was lost
+    # ("com mandment", "resur rection"): one piece is no word, the two are.
+    def join(m: re.Match) -> str:
+        a, b = m.group(1), m.group(2)
+        if len(a) >= 2 and lex[(a + b).lower()] >= 3 and (lex[a.lower()] < 2 or lex[b] < 2):
+            FIXED[(f"{a} {b}", a + b)] += 1
+            return a + b
+        return m.group(0)
+    return re.sub(r"\b([A-Za-z]+) ([a-z]+)\b", join, text)
 
 
 # --- the whole book ------------------------------------------------------------
