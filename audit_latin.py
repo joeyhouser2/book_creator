@@ -30,11 +30,13 @@ REVIEW_SCHEMA = {
 }
 
 
-def passages(config_path, sample_path, *, min_verse_lines=0):
+def passages(config_path, sample_path, *, min_verse_lines=0, chapter_filter=None):
     if sample_path:
         sample = sample_path.read_text(encoding="utf-8")
         pattern = r"^#(\d+) ([^\n]+)\nLA: (.*?)\nEN: ([^\n]+)"
         for number, title, latin, english in re.findall(pattern, sample, re.M | re.S):
+            if chapter_filter is not None and not chapter_filter.search(title):
+                continue
             yield dict(location=f"{title} | sample {number}", latin=latin,
                        english=english, before="", after="")
         return
@@ -44,7 +46,8 @@ def passages(config_path, sample_path, *, min_verse_lines=0):
     (spec,) = load_specs(config_path)
     if not spec.pairs_path:
         raise ValueError("This auditor needs a book with a pairs_path.")
-    for chapter in _chapters_from_pairs(spec, print):
+    include_chapter = chapter_filter.search if chapter_filter is not None else None
+    for chapter in _chapters_from_pairs(spec, print, include_chapter=include_chapter):
         for index, bead in enumerate(chapter.beads):
             if bead.heading or not (bead.src and bead.tgt):
                 continue
@@ -61,10 +64,12 @@ def prompt(row):
     return (
         "Audit the English against the target Latin. Neighboring Latin is context only. "
         "Check who does what to whom, names, numbers, negation, and omitted or added meaning. "
-        "Allow idiomatic English. Flag possible OCR damage as source uncertainty. "
+        "A synonym, a difference in style, or a defensible interpretation is not a finding. "
+        "Flag only if the English changes, drops, or adds a concrete claim. "
+        "If damaged or ambiguous Latin prevents a decision, return uncertain. "
         "Return one JSON object with verdict (keep, flag, or uncertain) and findings "
         "(an array of objects with latin_quote, problem, and suggested_reading). "
-        "Give at most one material finding and keep each explanation brief. "
+        "Give at most one material finding. Explain the concrete difference in one sentence. "
         "Use verbatim spans from the target Latin for latin_quote. A keep verdict requires "
         "an empty findings array. Do not repeat the input or rewrite the passage.\n"
         f"Work: {row['location']}\nLatin: {row['latin']}\nEnglish: {row['english']}\n"
@@ -121,6 +126,7 @@ def main():
     source.add_argument("config", nargs="?")
     source.add_argument("--audit-sample", type=Path)
     parser.add_argument("--model", action="append", help="Repeat to get independent reviews")
+    parser.add_argument("--host", help="Ollama URL, such as http://127.0.0.1:11435")
     parser.add_argument("--limit", type=int, default=12, help="Random sample size, or 0 for all")
     parser.add_argument("--chapter", help="Case-insensitive regular expression for chapter titles")
     parser.add_argument("--min-verse-lines", type=int, default=0,
@@ -139,8 +145,8 @@ def main():
         chapter_filter = re.compile(args.chapter or "", re.I)
     except re.error as exc:
         parser.error(f"invalid chapter filter: {exc}")
-    rows = [r for r in passages(args.config, args.audit_sample, min_verse_lines=args.min_verse_lines)
-            if chapter_filter.search(r["location"])]
+    rows = list(passages(args.config, args.audit_sample,
+                         min_verse_lines=args.min_verse_lines, chapter_filter=chapter_filter))
     if not rows:
         parser.error("no bilingual passages found")
     if 0 < args.limit < len(rows):
@@ -156,7 +162,7 @@ def main():
     selected_reviews = []
     with args.output.open("a", encoding="utf-8") as out:
         for model in args.model or ["gemma4:26b"]:
-            reviewer = OllamaTranslator(model)
+            reviewer = OllamaTranslator(model, host=args.host) if args.host else OllamaTranslator(model)
             for row in rows:
                 request = prompt(row)
                 key = hashlib.sha256(("schema-v1\n" + model + "\n" + request).encode("utf-8")).hexdigest()

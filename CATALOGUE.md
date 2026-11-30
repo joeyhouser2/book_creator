@@ -4,7 +4,7 @@ Every finished book in `output/`, with its author, the date of the original
 work, and what it is. Page counts are read from the PDFs themselves, so they
 are what KDP would see.
 
-**88 books, 21,858 pages.** Development scraps are listed at the
+**85 books, 20,320 pages.** Development scraps are listed at the
 end and are not books.
 
 The division that matters commercially is **who made the English**. A book with
@@ -25,8 +25,6 @@ No disclosure, sellable as they stand.
 | **Der Messias** | Friedrich Gottlieb Klopstock | 1748–73 | G. H. C. Egestorff, 1826 | 773 | The German Paradise Lost, all twenty cantos in one volume, in hexameters that remade German as a poetic language. |
 | **Le Père Goriot** | Honoré de Balzac | 1835 | Ellen Marriage, 1896 | 725 | A retired merchant ruins himself for two daughters who will not be seen with him. |
 | **The Letters and Poems of Sidonius** | Sidonius Apollinaris | c. 456–485 | O. M. Dalton, 1915 (letters); machine translation (poems) | 704 | All nine books of letters and the 24 poems of the Gallo-Roman aristocrat who became bishop of Clermont as the Western empire fell. |
-| **Das Nibelungenlied (Middle High German)** | Anonymous | c. 1200 | George Henry Needler, 1904 | 658 | The same epic in its own Middle High German (Simrock's 1892 edition), strophe for strophe with Needler. |
-| **Das Nibelungenlied** | Anonymous | c. 1200 | George Henry Needler, 1904 | 574 | Siegfried's murder and Kriemhild's annihilating revenge: the central German heroic epic. The German is Simrock's 1827 modern rendering, not the poem's own language. |
 | **The Works of Ausonius, with Paulinus of Pella** | Decimus Magnus Ausonius | c. 365–395 | H. G. Evelyn-White, 1919–1921 | 538 | All twenty books of the Bordeaux professor and consul, from the Moselle to the Twelve Caesars, with the Eucharisticus of his grandson Paulinus of Pella. |
 | **Anabasis** | Xenophon | c. 370 BC | Carleton L. Brownson, 1921–22 | 537 | Ten thousand Greek mercenaries stranded in Persia march home — the original account of a fighting retreat. |
 | **The Latin Biblical Epics** | Juvencus, Proba, Sedulius, Arator | c. 330–544 | John Mason Neale, 1852, with revisions (opening stanzas of Sedulius’s Hymn II); machine translation (remaining passages) | 507 | The Christian Virgil, from Constantine to Justinian: the Gospels in hexameters, Proba's Virgilian cento, Sedulius' Easter Song, and Arator's Acts of the Apostles. |
@@ -130,7 +128,6 @@ translation. Same text, roughly half the pages.
 
 | Edition | Pages | Dual-language counterpart |
 |---|---:|---|
-| Das Nibelungenlied (English only) | 306 | das-nibelungenlied.pdf, 574 pp |
 | Os Lusíadas (English only) | 249 | os-lusiadas.pdf, 481 pp |
 | Gerusalemme Liberata (English only) | 430 | gerusalemme-liberata-volume-1.pdf, 415 pp |
 | La Légende des siècles (English only) | 257 | la-legende-des-siecles.pdf, 411 pp |

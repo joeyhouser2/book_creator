@@ -44,26 +44,6 @@ limit is 4,000 characters including tags.
 <p><i>Kudrun</i> is the other great heroic epic of medieval Germany, written a generation after the <i>Nibelungenlied</i> and in conscious answer to it. Kudrun, a Hegelingen princess, is carried off by Hartmut of Normandy on the eve of her wedding; for thirteen years she refuses him and is set to wash clothes on the shore by his mother, until her people's fleet at last arrives. Where Kriemhild avenges, Kudrun endures, and in the end reconciles.</p><p>This edition prints the Middle High German of Karl Bartsch's text with Arthur Nichols' 1889 English verse translation, strophe for strophe. The German was read from a scan by machine; strophes lost in the reading are marked as such beside their English rather than silently dropped.</p>
 ```
 
-## Das Nibelungenlied
-
-`das-nibelungenlied` · 574 pp
-
-752 characters
-
-```html
-<p>The <i>Nibelungenlied</i> is the national epic of medieval Germany: Siegfried, the dragon-slayer, wins Kriemhild of Burgundy and is murdered by Hagen at her brothers' court; Kriemhild, years later married to Etzel, king of the Huns, invites her kin to his hall and takes a revenge that destroys them all. Composed around 1200 by an unknown poet on the Danube, it is the source behind Wagner's <i>Ring</i> and one of the darkest and most powerful poems of the Middle Ages.</p><p>This edition sets Karl Simrock's celebrated modern German rendering beside George Henry Needler's 1904 English verse translation, which keeps the four-line Nibelungen strophe, strophe for strophe. For the poem in its own Middle High German, see the companion edition.</p>
-```
-
-## Das Nibelungenlied (Middle High German)
-
-`das-nibelungenlied-mhg` · 658 pp
-
-848 characters
-
-```html
-<p>The <i>Nibelungenlied</i> is the national epic of medieval Germany: Siegfried, the dragon-slayer, wins Kriemhild of Burgundy and is murdered by Hagen at her brothers' court; Kriemhild, years later married to Etzel, king of the Huns, invites her kin to his hall and takes a revenge that destroys them all. Composed around 1200 by an unknown poet on the Danube, it is the source behind Wagner's <i>Ring</i> and one of the darkest and most powerful poems of the Middle Ages.</p><p>This edition prints the poem in its own language, the Middle High German of Karl Simrock's 1892 edition, with George Henry Needler's 1904 English verse translation facing it strophe by strophe, all thirty-nine âventiuren. Needler keeps the long four-line Nibelungen strophe with its mid-line pause, so the English moves to the same rhythm as the German beside it.</p>
-```
-
 ## Os Lusíadas
 
 `os-lusiadas` · 481 pp
@@ -498,16 +478,6 @@ limit is 4,000 characters including tags.
 
 ```html
 <p>Claude Saumaise (Claudius Salmasius), the most learned scholar of seventeenth-century Europe, argued in <i>De modo usurarum</i> (1639) that lending at interest is lawful and necessary, against a thousand years of canon law, and backed the argument with the whole of ancient economic history. Its influence on Dutch and English thinking about credit was considerable.</p><p>This edition is an English rendering made by machine and restyled for readability. It is in English only; a small number of passages could not be translated and are marked in the text.</p><p><b>About the translation.</b> No English translation of this work has ever been published. This English was made by machine and restyled for readability, and is disclosed as such on the copyright page; it will contain errors.</p>
-```
-
-## Das Nibelungenlied
-
-`das-nibelungenlied-en` · 306 pp
-
-638 characters
-
-```html
-<p>The <i>Nibelungenlied</i> is the national epic of medieval Germany: Siegfried, the dragon-slayer, wins Kriemhild of Burgundy and is murdered by Hagen at her brothers' court; Kriemhild, years later married to Etzel, king of the Huns, invites her kin to his hall and takes a revenge that destroys them all. Composed around 1200 by an unknown poet on the Danube, it is the source behind Wagner's <i>Ring</i>.</p><p>This is George Henry Needler's complete 1904 English verse translation on its own, all thirty-nine adventures, in the poem's four-line strophe. Readers who want the German alongside will find it in the parallel edition.</p>
 ```
 
 ## Os Lusíadas

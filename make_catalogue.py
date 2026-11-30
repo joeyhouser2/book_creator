@@ -41,10 +41,6 @@ DATA = {
                              "A minstrel who fought in the ranks sings the Swiss victory over Charles the Bold, in his own Alemannic; Felton's English is from Longfellow's anthology."),
     "kudrun": ("Anonymous", "c. 1230–40", "Arthur Nichols, 1889",
                "A Hegelingen princess abducted and held for years, who endures rather than avenges — the Nibelungenlied's answer poem, and far gentler."),
-    "das-nibelungenlied": ("Anonymous", "c. 1200", "George Henry Needler, 1904",
-                           "Siegfried's murder and Kriemhild's annihilating revenge: the central German heroic epic. The German is Simrock's 1827 modern rendering, not the poem's own language."),
-    "das-nibelungenlied-mhg": ("Anonymous", "c. 1200", "George Henry Needler, 1904",
-                               "The same epic in its own Middle High German (Simrock's 1892 edition), strophe for strophe with Needler."),
     "os-lusiadas": ("Luís de Camões", "1572", "Richard Francis Burton, 1880",
                     "Vasco da Gama's voyage to India told as national epic, with the gods of Olympus taking sides."),
     "gerusalemme-liberata-volume-1": ("Torquato Tasso", "1581", "Edward Fairfax, 1600",
@@ -139,7 +135,6 @@ DATA = {
 
 # English-only companion editions
 EN_ONLY = {
-    "das-nibelungenlied-en": "das-nibelungenlied",
     "os-lusiadas-en": "os-lusiadas",
     "gerusalemme-liberata-en": "gerusalemme-liberata-volume-1",
     "la-legende-des-siecles-en": "la-legende-des-siecles",
@@ -151,6 +146,10 @@ FACSIMILE = {
     "warsofmarlboroug02tayl-facsimile": ("Frank Taylor", "1921",
                                          "Volume II, same edition."),
 }
+
+# Built, but taken out of the catalogue for now. Their configs, descriptions
+# and files are kept: move a slug back to DATA or EN_ONLY to list it again.
+SHELVED = {"das-nibelungenlied", "das-nibelungenlied-mhg", "das-nibelungenlied-en"}
 
 SCRAPS = {
     "caesar-b1-la": "Gallic War Book I, untitled run.",
@@ -422,7 +421,7 @@ if over:
 
 # A book built after this script was last touched would otherwise just vanish
 # from the catalogue, which is the one failure a catalogue must not have.
-known = set(DATA) | set(EN_ONLY) | set(FACSIMILE) | set(SCRAPS) | {
+known = set(DATA) | set(EN_ONLY) | set(FACSIMILE) | set(SCRAPS) | SHELVED | {
     s for s, c in CFG.items() if c["author"] == "Laurentius Rhodoman"}
 uncovered = sorted(p.stem for p in OUT.glob("*.pdf")
                    if not re.search(r"-cover(-\w+-paper)?$", p.stem) and p.stem not in known)
@@ -507,7 +506,7 @@ for slug in real:
     K.append(body)
     K.append("```")
     K.append("")
-unknown = sorted(set(desc) - set(real))
+unknown = sorted(set(desc) - set(real) - SHELVED)
 (REPO / "KDP.md").write_text("\n".join(K) + "\n", encoding="utf-8")
 print(f"wrote KDP.md - {len(real) - len(missing)} of {len(real)} books described")
 for s_ in missing:

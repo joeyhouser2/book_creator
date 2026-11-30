@@ -400,7 +400,7 @@ def _apply_mt_fixes(pairs_path: str | Path, beads: list[Bead], log) -> None:
     log(f"• Applied {applied} of {len(fixes)} hand correction(s) from {path.name}.")
 
 
-def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
+def _chapters_from_pairs(spec: BookSpec, log, *, include_chapter=None) -> list[Chapter]:
     """Build from a JSON file of sections a fetch script has already paired.
 
     Like the Perseus path, the structural pairing is exact and supplied from
@@ -417,6 +417,8 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
     # They are translated in one batch at the end (one model load).
     pending: list[Bead] = []
     for ch in data["chapters"]:
+        if include_chapter is not None and not include_chapter(ch.get("title", "")):
+            continue
         beads: list[Bead] = []
         src_all: list[str] = []
         tgt_all: list[str] = []
