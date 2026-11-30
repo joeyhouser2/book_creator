@@ -4,6 +4,7 @@
 
 books:
   - title: "Le Père Goriot"
+    slug: le-p-re-goriot    # the files were named before accents were folded
     author: "Honoré de Balzac"
     src_lang: fr
     tgt_lang: en
@@ -52,6 +53,7 @@ books:
     epub: true
 
   - title: "Eugénie Grandet"
+    slug: eug-nie-grandet
     author: "Honoré de Balzac"
     src_lang: fr
     tgt_lang: en

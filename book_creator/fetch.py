@@ -195,6 +195,18 @@ def strip_gutenberg_boilerplate(text: str) -> str:
     return text.strip()
 
 
+# Gutenberg's Balzac volumes end with a list of the characters who recur in the
+# rest of the Comedie humaine. It is not part of the novel, and aligned against
+# a French text that lacks it, it was printed among the last pages.
+_CHARACTER_APPENDIX = re.compile(
+    r"(?m)^[ \t]*ADDENDUM\s+(?=The following personages appear)")
+
+
+def strip_character_appendix(text: str) -> str:
+    found = _CHARACTER_APPENDIX.search(text)
+    return text[:found.start()].rstrip() if found else text
+
+
 def ocr_override(p: Path, *, log=None) -> str | None:
     """Text from an OCR run on this file, if one has been done.
 
@@ -371,5 +383,5 @@ def load_divisions(*, path: str | None = None, gid: int | None = None,
         if divisions and len(divisions) > 1:
             return divisions
 
-    text = load_text(path=path, gid=gid, log=log)
+    text = strip_character_appendix(load_text(path=path, gid=gid, log=log))
     return segment.detect_chapters(text, mode=mode, poem_titles=poem_titles)

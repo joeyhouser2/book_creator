@@ -772,6 +772,10 @@ _SID_POEMS = [
 
 
 SID_POEM_CORRECTIONS = {
+    "fortis eui laeva regebat": "fortis cui laeva regebat",
+    "constantis Iuli 115\n": "constantis Iuli\n",
+    "Phoebigenam sese gaudebat haberi, 125\n": "Phoebigenam sese gaudebat haberi,\n",
+    "caesis milibus ante cum ducentis 35\n": "caesis milibus ante cum ducentis\n",
     "â\x80\x93": "–",
     "Grraecia, ni pudor est: repÃ¤ratis": "Graecia, ni pudor est: reparatis",
     "pÅ\x8dnte sub ipso": "ponte sub ipso",

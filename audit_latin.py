@@ -110,12 +110,12 @@ def write_report(path, reviews):
             continue
         lines.extend(["", f"### {review['location']}", "",
                       f"{review['model']} · {review['verdict']}", "",
-                      f"- Latin: {review['latin']}",
-                      f"- English: {review['english']}"])
+                      f"- **Latin** {review['latin']}",
+                      f"- **English** {review['english']}"])
         for finding in review["findings"]:
-            lines.extend([f"- Evidence: {finding['latin_quote']}",
-                          f"- Issue: {finding['problem']}",
-                          f"- Suggested reading: {finding['suggested_reading']}"])
+            lines.extend([f"- **Evidence** {finding['latin_quote']}",
+                          f"- **Issue** {finding['problem']}",
+                          f"- **Suggested reading** {finding['suggested_reading']}"])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

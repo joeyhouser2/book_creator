@@ -51,8 +51,9 @@ books:
         Luetjohann's edition (Berlin, 1887). The English translation of the
         Letters by O. M. Dalton (1915) is in the public domain; it is set from
         Roger Pearse's transcription, with Dalton's notes and page numbers
-        omitted. The English of the Poems is a machine translation made for this edition with a locally run language model (Qwen 3.8, 27B), not a published human translation, and has not been
-        corrected by hand; the titles of the poems are this edition's own.
+        omitted. This edition uses machine translation for the poems, produced
+        with a locally run language model (Qwen 3.8, 27B), with selected
+        editorial corrections. This edition supplies the English poem titles.
     cover:
       style: band
       paper: cream

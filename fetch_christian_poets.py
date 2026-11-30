@@ -61,6 +61,7 @@ def page_lines(src: str) -> list[str]:
 # Slips in the Augustana's own OCR of its source edition. Arator reads "fi" as
 # "fm" throughout (sine fme, fmibus, fmdebat); no Latin word has "fm".
 AUG_TYPOS = {
+    "Miserabilis ille par aevum": "Miserabilis ille per aevum",
     "Aedibus in vestiis": "Aedibus in vestris",
     "tales deflevimum actus": "tales deflevimus actus",
     "Cum Iuda commuue tulit": "Cum Iuda commune tulit",
@@ -116,6 +117,7 @@ def latin_library(name: str) -> tuple[str, list[str]]:
         # full stop after "furcifer", halving the sentence for the translator.
         l = l.replace("Inpune tantas, furcifer.", "Inpune tantas, furcifer,")
         l = l.replace("Zo�llum", "Zoellum")
+        l = l.replace("Felix amoeni litotis", "Felix amoeni litoris")
         body.append(re.sub(r"\s+\d+$", "", l))
     return title, body
 

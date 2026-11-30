@@ -23,18 +23,45 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.platypus import TableStyle
 from reportlab.lib.styles import ParagraphStyle
 
-from . import decorations, fonts
+from . import clean, decorations, fonts
 from .model import Bead, Chapter, CopyrightSpec, DecorSpec, FontSpec
 
 _LANG_NAMES = {
     "la": "Latin", "fr": "French", "grc": "Ancient Greek", "el": "Greek",
     "de": "German", "it": "Italian", "es": "Spanish", "en": "English",
-    "xno": "Anglo-Norman",
+    "xno": "Anglo-Norman", "lat": "Latin", "pt": "Portuguese",
+    "ang": "Old English", "enm": "Middle English", "gmh": "Middle High German",
+    "oc": "Provençal", "gsw": "Alemannic German", "fro": "Old French",
+    "nl": "Dutch",
 }
 
 
 def _lang_name(code: str) -> str:
     return _LANG_NAMES.get(code, code.upper())
+
+
+def title_label(src_lang: str, tgt_lang: str, chapters: list[Chapter]) -> str:
+    """The title page's line under the author, naming what is actually printed."""
+    beads = [b for ch in chapters for b in ch.beads]
+    has_src = any(b.src_text.strip() for b in beads)
+    has_tgt = any(b.tgt_text.strip() for b in beads)
+    if has_tgt and not has_src:
+        return f"{_lang_name(tgt_lang)} edition"
+    if has_src and not has_tgt:
+        return f"{_lang_name(src_lang)} edition"
+    return f"{_lang_name(src_lang)}–{_lang_name(tgt_lang)} parallel edition"
+
+
+def _make_printable(chapters: list[Chapter], font: tuple[str, str, str]) -> None:
+    """Swap or drop characters the book's face would print as an empty box."""
+    regular, italic = font[0], font[1]
+    for ch in chapters:
+        for b in ch.beads:
+            for side, face in ((b.src, regular), (b.tgt, italic)):
+                if not isinstance(side, list):
+                    continue
+                side[:] = [clean.printable(s, lambda c: fonts.has_glyph(face, c))
+                           for s in side]
 
 
 class _BodyStart(Flowable):
@@ -292,11 +319,13 @@ def copyright_text(cr: CopyrightSpec, *, title: str, author: str,
             f"The original {lang} text by {_esc(author)} is in the public domain."
             + trans + " No copyright is claimed on these public-domain texts."
         )
-        src_line = ("Source texts: " + _esc(cr.source) if cr.source
-                    else "Source texts: Project Gutenberg (www.gutenberg.org).")
+        # No default source: naming Project Gutenberg on a book for sale
+        # brings its trademark licence, and a royalty, with it.
+        src_line = "Source texts: " + _esc(cr.source) if cr.source else ""
         if translation_note:
             src_line += " Translation: " + _esc(translation_note)
-        paras.append(src_line)
+        if src_line:
+            paras.append(src_line.strip())
 
     tail: list[str] = []
     if cr.publisher:
@@ -417,6 +446,7 @@ def _render_once(
     decor = decor or DecorSpec()
     copyright = copyright or CopyrightSpec()
     font = _register_font(font_spec)
+    _make_printable(chapters, font)
     gutter = _gutter_for_page_count(estimated_pages)
     opener_font = fonts.register(decor.opener_font)[0] if decor.opener_font else None
     st = _styles(font, first, opener_font, density)
@@ -442,7 +472,7 @@ def _render_once(
     story.append(Paragraph(_esc(author), st["sub"]))
     story.append(Spacer(1, 40))
     story.append(Paragraph(
-        edition_line or f"{src_lang.upper()} &ndash; {tgt_lang.upper()} parallel edition",
+        edition_line or _esc(title_label(src_lang, tgt_lang, chapters)),
         st["sub"],
     ))
 

@@ -146,7 +146,7 @@ limit is 4,000 characters including tags.
 
 ## The Latin Biblical Epics
 
-`latin-biblical-epics` · 507 pp
+`latin-biblical-epics` · 506 pp
 
 588 characters
 
@@ -256,7 +256,7 @@ limit is 4,000 characters including tags.
 
 ## Le Père Goriot
 
-`le-p-re-goriot` · 725 pp
+`le-p-re-goriot` · 753 pp
 
 626 characters
 
@@ -266,7 +266,7 @@ limit is 4,000 characters including tags.
 
 ## Eugénie Grandet
 
-`eug-nie-grandet` · 478 pp
+`eug-nie-grandet` · 495 pp
 
 549 characters
 
