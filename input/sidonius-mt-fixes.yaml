@@ -1,0 +1,58 @@
+# Hand corrections to the machine translation of input/sidonius.json (the
+# poems with no published translation), from the proofread report's flags.
+# See pipeline._apply_mt_fixes.
+
+- latin: "ducebant olidae marem capellae;"
+  english: "the rank-smelling she-goats led the he-goat;"
+
+- latin: "lutea depressus comebat tempora pecten."
+  english: "His combed hair shed saffron, and a comb, pressed down by his bent arm, dressed his yellow temples."
+
+- latin: illic te posito pugnabat ponte sub ipso
+  english: There, with you in position, Majorian fought on horseback beneath the bridge
+    itself. As it happened, on a nearby hill by the riverbank a barbarian wedding
+    rang out, and a young bride, her hair fair like her bridegroom’s, was marrying
+    amid Scythian dances.
+- latin: orbem sat potuit
+  english: Gaul might have brought its own strength to bear while Maximus seized the
+    panic-stricken city. She could have held the world, had she rebuilt all her dominion
+    under your leadership. Everyone knows which of us stirred up the fields of Belgica,
+    the Armorican coast, and the wrath of the Goths. In those great wars we yielded
+    to you, illustrious man.
+- latin: ast haec Teutonicas cruenta pugnas
+  english: Recently you rode swiftly to Phocaean Marseille and the Sextian baths,
+    two cities illustrious for their inscriptions and battles and the triumphs of
+    two consuls. The former saw Julian warfare and the fury of a naval battle under
+    Brutus. The latter was bloodied by battles against the Teutons and saw Marius
+    stand victorious as the Cimbrian fell.
+- latin: tumulis solidatas vita favillas, –
+  english: You also bade the ashes of the righteous rise with you for a time, when
+    salvation came swiftly bursting into their long-closed dwellings and life, poured
+    suddenly into them, shook the compacted ashes from their tombs. Grant me to praise
+    your Faustus and to give thanks that I am glad still to owe. Great priest, this
+    lyre of mine sings of you, though its plectrum is unequal to the task.
+
+- latin: valeat divisio regni
+  english: Fortunate enough to share Rome’s triumphs, we complain no longer. Farewell
+    to the division of the empire.
+- latin: currum Curii superare, Metelle
+  english: Nor you, Metellus, who managed to surpass Curius’s triumphal chariot by
+    parading a multitude of elephants before us, when the hulking dark herd hid the
+    white team and the procession concealed the man whose triumph it was.
+- latin: quartum post Ithacam redire lustrum
+  english: But even the volume of Smyrna tells too little of the man who came back
+    to his native Ithaca after four five-year spans.
+
+- latin: aggere composito statuunt ac torque coronant
+  english: The nobles rush together. With the soldiers surrounding him, they set him
+    on a mound they have raised, crown the reluctant man with a soldier’s torque,
+    and give him the emblems of sovereignty.
+- latin: mersabat pandas tempestas texta carinas
+  english: Here the folds billowed with artful effect, and in the unreal swell a woven
+    storm sank the curving hulls.
+- latin: et pro dimisso tantum pallere marito
+  english: Lynceus alone escaped, saved by Hypermestra’s kindness. You might see her
+    scarcely afraid for herself and pale only for the husband she had let go.
+- latin: laeta relaxatae fiant vineta catenae
+  english: Free your captives here, and along the ridges of the castle let the chains
+    you loosen become flourishing vineyards.

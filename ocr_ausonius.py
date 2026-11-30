@@ -384,7 +384,31 @@ def strip_page(lines: list[Line]) -> list[Line]:
                 cut = i
         if cut is not None:
             lines = lines[:cut]
+    # Footnotes the line heights miss (the OCR boxes are too noisy to show the
+    # smaller type): a block below a wider gap than the page's line spacing,
+    # that opens on a note number or is set closer than the text.
+    if len(lines) > 4:
+        pitch = statistics.median(b.top - a.top for a, b in zip(lines, lines[1:])
+                                  if b.top > a.top)
+        dens = statistics.median(_density(l) for l in lines)
+        cut = None
+        for i in range(len(lines) - 1, len(lines) // 3, -1):
+            if lines[i].top - lines[i - 1].top <= 1.3 * pitch:
+                continue
+            below = lines[i:cut]
+            noted = re.match(r"^[\d*†‡§]{1,2}\s+\S", below[0].text)
+            dense = statistics.mean(_density(l) for l in below) > 1.12 * dens
+            if noted or dense:
+                cut = i
+            else:
+                break
+        if cut is not None:
+            lines = lines[:cut]
     return lines
+
+
+def _density(ln: Line) -> float:
+    return 1000 * len(ln.text) / max(1, ln.right - ln.left)
 
 
 @dataclass

@@ -1,0 +1,112 @@
+# Hand corrections to the machine translation of input/biblical_epics.json,
+# from checking the proofread report's flags (output/*-proofread.md).
+# `latin` is a piece of one machine-translated passage; `english` replaces its
+# translation. See pipeline._apply_mt_fixes.
+
+- latin: "Huius inhaerebat thalamis dignissima coniunx."
+  english: "A most worthy wife was joined to him in marriage."
+
+- latin: "Namque illa in coeno pedibus subiecta iacebunt"
+  english: "For they will lie trampled underfoot in the mire, and the swine will turn and tear you with a savage wound."
+
+- latin: "Sic itidem coram genitore negabo negantem."
+  english: "So likewise, before my Father, I will deny the one who denies me."
+
+- latin: "Roboris augmentum frugemque internecat angens."
+  english: "Here the thorns and wild briars spring up faster in their strength, and choke the crop and kill it."
+
+- latin: "Sollicite vobis vitentur noxia farra"
+  english: "Take care to shun the harmful grain, and keep the fierce leaven away from your tables."
+
+- latin: "Informem rapuit ficus de vertice mortem."
+  english: "And, setting out to exact his own punishment with a noose, he took a hideous death from the top of a fig tree."
+
+- latin: "Vicerat ore diem, vestemque tuentibus ipsam"
+  english: "His face outshone the day, and before the eyes of those who watched, the very garment that covered the Lord shone white as snow."
+
+- latin: "Haec quoque lux operis quid praeferat, edere pergam."
+  english: "What this light, too, of the work displays, I shall go on to set forth."
+
+- latin: "Arva tremunt concussa locis, tu fixior haeres."
+  english: "The fields tremble, shaken where they lie; you cling more fixedly still."
+
+# Acts 3: claudus is a lame man, not "Claudius"; octo lustra is forty years.
+- latin: "Claudus erat, cui prima dies exordia vitae,"
+  english: "There was a lame man, whose first day had given him the beginning of life together with the ruin of his limbs; he had borne a weakness as old as himself for forty years. To him, with John beside him, Peter said: “Look at us.” Hope mocked his greedy wish, and in refusing it prepared better things. How often does what was despaired of help the burdened, and prosperity sprung from an ill-omened seed, hiding a happy end behind sad beginnings, come to answer their prayers! The needy man will rejoice"
+- latin: "Et iam bissenos aevi comprenderat annos,"
+  english: >-
+    He had already reached the age of twelve. His parents, keeping the rite
+    of Passover as was their custom, used to bring the boy to the temple
+    every year for the joyful feast.
+- latin: "Sed facite, o miseri, fructum, si paenitet, aptum,"
+  english: >-
+    But bear fitting fruit, you wretched people, if you repent, and let
+    no confidence in your ancestry make you proud.
+
+- latin: Aedibus in vestris dulcem complectere natum.
+  english: Christ replied, “Unless power makes all this credible through signs, there
+    will be no faith. But go, and embrace your dear son alive and well in your own
+    house.”
+- latin: Cum Iuda commune tulit, qui, gutture pendens,
+  english: Who would doubt what Peter says? You who rightly come to the waters, stand
+    here. What the image of the Church declares is enough to hold back its enemies.
+    Bitter divider, fear the judgment at the end! The author of your crime and error,
+    wretched Arius, fell with his belly burst, fallen still further in mind. Struck
+    down, he met the same death as Judas, who died hanging by the throat with his
+    entrails spilled. Their punishment does not divide them,
+
+- latin: sine fine tenebis
+  english: There they can suffer no misfortune. No mishap wears away lasting riches
+    there. You will hold forever what you make the Lord owe you. Now, learned reader,
+    look upon the acts of devotion and consider carefully what it means for a display
+    of gleaming metal, which the holy hands are under no obligation to take, to be
+    laid at their feet;
+- latin: Austri nactus opem
+  english: The traveler had set sail from the eastern shore with the aid of the south
+    wind. As its breath freshened, the passage was fair and the ship cut through the
+    waters with the wings of its sail spread wide. But when have the treacherous winds
+    ever kept anything calm? Soon blasts from the east broke the stillness, and the
+    blue sea’s false peace whitened in swelling waves. The sea rages on every side,
+    raising its masses of water from the angry deep
+
+- latin: quae semina vitas
+  english: 'Woe to you, barren Judaea! You shun the seed and so cannot bear fruit.
+    To you Paul spoke as a teacher: “It was fitting that you, of all people, should
+    know these things. But this light will belong to others, as the Scriptures declare;”'
+- latin: et electis succumbere tartara servis
+  english: Through you light returns to others in turn, granted also by your example.
+    You compel the underworld, long since subdued, to yield to the chosen servants.
+- latin: Aedificasse Noe, quem iustum dicit Hebraeus
+  english: Noah’s ark is described as having three decks, an image of the Church.
+    Humans occupied the first, livestock the second, and wild animals the third. The
+    rectangular ark bore them all over the waters. So now in the baptismal font there
+    is one salvation for all, though one place cannot suit all ways of life. For Noah,
+    whom the Hebrew calls righteous, is said to have built nests in the ark
+- latin: Discipulis haerere iubet
+  english: Going on from there to the tollhouse, he saw Matthew sitting in the midst
+    of the gathering. At once he told him to join the disciples. Matthew made no objection,
+    obeyed Christ’s command and followed gladly.
+- latin: Nam patria impletur cuicumque voluntas
+  english: 'He answered his mother’s message in these words: “Here with me sit my
+    mother and my sister in the flesh. Whoever fulfills my Father’s will joins his
+    own flesh to mine by ties of blood;”'
+- latin: Aeris aut pestes prosternere corpora parcent
+  english: The first battles will not immediately bring the end. Nations will carry
+    their standards against nations and kings against kings. Then diseases will not
+    spare the air from corruption, nor plagues spare bodies from being struck down.
+- latin: Corpus ad extremum munus deposcere Christi
+  english: Evening had begun to follow the setting sun. Then a man more righteous
+    than the other leaders dared to ask for Christ’s body, to pay it the last honors.
+- latin: Musaeum ante omnes vestrum cecinisse per orbem
+  english: For as I turn the records of men of old, I recall that Musaeus sang before
+    all of you throughout your world of things that are, things that were, and things
+    that are soon to come.
+- latin: Ast ubi bis senos aetatis contigit annos
+  english: When he reached twelve years of age, having lived that span in the flesh
+    and undergone the passage of time in his humanity, he seemed wiser at heart than
+    the elders. Among the teachers of the Law he sat with the authority of a seasoned
+    master.
+- latin: quam reduci contemnere carne pararet
+  english: It was surely under divine direction that he touched the bitter wine mixed
+    with gall to his lips and took it away. He was about to taste bitter death for
+    a little while, then defy it in his risen flesh.

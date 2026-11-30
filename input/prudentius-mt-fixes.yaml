@@ -1,0 +1,46 @@
+# Hand corrections to the machine translation of input/prudentius.json, from
+# the proofread report's flags. See pipeline._apply_mt_fixes.
+
+# Peristephanon XIV: the youth struck blind for looking at Agnes, not Agnes.
+- latin: "Tollunt sodales seminecem solo"
+  english: "His companions lift him, half-dead, from the ground and mourn him with funeral words."
+
+# Peristephanon II: furcifer is "gallows-bird", an insult, not one who wields a fork.
+- latin: "Inpune tantas, furcifer,"
+  english: "Gallows-bird, do you think you have spun such tricks with a mime's mockery and gone unpunished, while you dance out your farce like a buffoon?"
+
+- latin: Scriberis ecce mihi
+  english: Look, Lord, you are being inscribed on me. How gladly I read these letters
+    that record your triumphs, Christ! The very purple of the blood drawn from me
+    speaks your holy name.
+
+- latin: Vrbani tibi concinatur
+  english: Let Urban’s death also be sung to you, and let the song ring out for Julia
+    and Quintilian together.
+- latin: hostem coquebant inrita
+  english: But the futile poisons of his gall tormented the enemy of the Christian
+    name, and in their fury they had burned out his spiteful heart.
+- latin: exoletum qui tyranno pertulit
+  english: What does that little image of the attendant bird, always attached to Jupiter,
+    mean? It is of course the swift armor-bearer and procurer who carried the boy
+    to the tyrant.
+- latin: ut stultus esset saeculi prudens dei
+  english: You call this foolish, sophists of this age. But the highest Father chose
+    the foolish things of the world so that the one wise in God’s eyes might be a
+    fool in the eyes of the age.
+- latin: amore Christi contumax doloribus
+  english: Only the mother is free of these laments. Her brow alone shines with serene
+    joy. In the hearts of the devout stands a stronger devotion, defiant of grief
+    through love of Christ, and it steels the feelings of tender affection.
+- latin: Christum loquenti lingua numquam defuit
+  english: 'Romanus sighed deeply and gave voice to a long, groaning lament. Then
+    he began: “A tongue has never failed anyone who speaks of Christ. There is no
+    need to ask what organ shapes the words when the giver of words himself is proclaimed.”'
+- latin: Praefixit tabulas diues manus aequore leui
+  english: A lavish hand fixed shining panels to the smooth surface, bright as a curved
+    mirror. It was not content to clad the entrance in Parian stone and spent a fortune
+    adorning the work.
+- latin: hilares pulso certamine turmae
+  english: With the conflict driven away, the chaste ranks rejoiced to see the Thunderer’s
+    face smiling down on them. From heaven’s citadel Christ rejoiced in his victors
+    and opened the depths of his Father’s realm to his servants.

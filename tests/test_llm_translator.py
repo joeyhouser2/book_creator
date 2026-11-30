@@ -21,6 +21,19 @@ def test_cache_key_depends_on_context():
     assert a.model_name != b.model_name and b.model == "m"
 
 
+def test_lacuna_dots_become_an_ellipsis_and_a_loop_is_not_fatal(monkeypatch):
+    tr = lt.OllamaTranslator("m")
+    seen = []
+    monkeypatch.setattr(tr, "_chat", lambda p: seen.append(p) or "Your sad image, father …")
+    tr(["tua tristis imago . . . . . . . ."])
+    assert ". . . ." not in seen[0] and "imago …" in seen[0]
+
+    def loop(_p):
+        raise lt.Looped()
+    monkeypatch.setattr(tr, "_chat", loop)
+    assert tr(["Arma virumque cano."]) == ["[not translated]"]
+
+
 def test_retries_a_reply_that_is_not_a_translation(monkeypatch):
     tr = lt.OllamaTranslator("m", context="x")
     replies = iter(["", "The sea is wide."])

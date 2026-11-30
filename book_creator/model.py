@@ -307,8 +307,8 @@ class BookSpec:
     # pairing is exact and only the sentences inside a section need aligning:
     #   {"chapters": [{"title": "Book I", "sections": [
     #       {"src": "...", "tgt": "...", "heading": false}, ...]}]}
-    # A `heading` section prints as one centred heading bead, unaligned. See
-    # pipeline._chapters_from_pairs.
+    # A `heading` section prints as one centred heading bead. A `paired`
+    # section preserves an editorially matched span of verse on both sides.
     pairs_path: str | None = None
     # Which of the latin repo's models machine-translates this book, when not
     # the default for its language: "models/nllb-latin-patristic" reads

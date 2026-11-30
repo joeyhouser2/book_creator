@@ -366,3 +366,19 @@ def test_subdivide_never_cuts_mid_paragraph():
     out = segment.subdivide([("T", "\n\n".join(paras))], 300)
     rejoined = "\n\n".join(b for _, b in out)
     assert rejoined.replace("\n\n", " ") == "\n\n".join(paras).replace("\n\n", " ")
+
+
+def test_mt_fixes_replace_one_passage_and_skip_ambiguous(tmp_path):
+    from book_creator import pipeline
+    from book_creator.model import Bead
+    pairs = tmp_path / "book.json"
+    pipeline.mt_fixes_path(pairs).write_text(
+        '- latin: "olidae marem"\n  english: "the she-goats led the he-goat;"\n'
+        '- latin: "capellae"\n  english: "wrong"\n', encoding="utf-8")
+    a = Bead(src=["ducebant olidae marem capellae;"], tgt=["Olives led the mare."])
+    b = Bead(src=["pascebant capellae."], tgt=["The goats grazed."])
+    msgs = []
+    pipeline._apply_mt_fixes(pairs, [a, b], msgs.append)
+    assert a.tgt == ["the she-goats led the he-goat;"]
+    assert b.tgt == ["The goats grazed."]
+    assert any("matches 2" in m for m in msgs)

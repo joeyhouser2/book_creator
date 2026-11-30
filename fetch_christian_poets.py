@@ -6,15 +6,14 @@ In date order:
   Juvencus, Evangeliorum libri IV (c. 330)         Bibliotheca Augustana
   Proba, Cento Vergilianus (c. 360)                Bibliotheca Augustana
   Prudentius, Cathemerinon (c. 400)                Latin and English from
-      R. Martin Pope, The Hymns of Prudentius (London: Dent, 1905),
+      R. Martin Pope and R. F. Davis, The Hymns of Prudentius (London: Dent, 1905),
       Project Gutenberg #14959
   Prudentius, Peristephanon, Psychomachia          The Latin Library
   Sedulius, Carmen Paschale, two hymns (c. 430)    Bibliotheca Augustana
   Arator, De actibus apostolorum (544)             Bibliotheca Augustana
 
-Only the Cathemerinon has a published English translation old enough to
-print; every other chapter is marked `"translate": true` and gets its English
-from the latin repo's model when the book is built (see BookSpec.mt_model).
+The Cathemerinon and collated Prudentius and Sedulius passages use published English.
+Other passages receive English from the model configured in BookSpec.mt_model.
 
     python fetch_christian_poets.py     # writes input/prudentius.json, input/biblical_epics.json
 """
@@ -59,6 +58,26 @@ def page_lines(src: str) -> list[str]:
 
 # --- Bibliotheca Augustana ---------------------------------------------------
 
+# Slips in the Augustana's own OCR of its source edition. Arator reads "fi" as
+# "fm" throughout (sine fme, fmibus, fmdebat); no Latin word has "fm".
+AUG_TYPOS = {
+    "Aedibus in vestiis": "Aedibus in vestris",
+    "tales deflevimum actus": "tales deflevimus actus",
+    "Cum Iuda commuue tulit": "Cum Iuda commune tulit",
+    "digmis tantum poterit cogm)soere lectox": "dignis tantum poterit cognoscere lector",
+    "miracula tsmta": "miracula tanta",
+    "PoIluta": "Polluta",
+    "lngredimur": "Ingredimur",
+    "vitampro": "vitam pro",
+}
+
+
+def fix_aug(s: str) -> str:
+    for bad, good in AUG_TYPOS.items():
+        s = s.replace(bad, good)
+    return s.replace("fm", "fin")
+
+
 def augustana(path: str) -> list[str]:
     """The verse of one Augustana page. Each line of verse is an <h3> (its
     number, every fifth line, an <h6> in the next cell); titles -- the book's,
@@ -69,7 +88,7 @@ def augustana(path: str) -> list[str]:
     for m in re.finditer(r"(?is)<h3[^>]*>(.*?)</h3>", src):
         s = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).replace("\xa0", " ")
         s = re.sub(r"\s*\|\s*", " ", s).replace("�", "")
-        s = re.sub(r"\s{2,}", " ", s).strip()
+        s = fix_aug(re.sub(r"\s{2,}", " ", s).strip())
         if not s or s.startswith("[") and s.endswith("]"):
             continue
         # A bracketed passage over several lines (the quatrain on the four
@@ -93,6 +112,10 @@ def latin_library(name: str) -> tuple[str, list[str]]:
     for l in lines[i + 1:]:
         if l in ("Prudentius", "The Latin Library", "The Classics Page", "Christian Latin"):
             break
+        # Peristephanon II 317: the page stops the prefect's question with a
+        # full stop after "furcifer", halving the sentence for the translator.
+        l = l.replace("Inpune tantas, furcifer.", "Inpune tantas, furcifer,")
+        l = l.replace("Zo�llum", "Zoellum")
         body.append(re.sub(r"\s+\d+$", "", l))
     return title, body
 
@@ -128,6 +151,54 @@ def pope() -> list[tuple[str, list[str], str, list[str]]]:
         else:
             i += 1
     return out
+
+
+LACUNA = re.compile(r"^[*\s]+$")
+
+
+def cathemerinon_pairs(la: list[str], en: list[str], name: str) -> list[dict]:
+    """One hymn's Latin and English, paired by their known correspondence.
+
+    Pope translates line for line, so English line n renders Latin line n:
+    each Latin sentence is paired with exactly its lines, rather than letting
+    the aligner guess where a rhymed stanza that runs a clause over ends.
+    Davis renders Hymn VII's five-line stanzas in six lines each, so there
+    each Latin stanza takes six English lines. A row of asterisks (a lacuna,
+    marked in both) is its own pair, and the runs between are paired apart."""
+    from book_creator import segment
+
+    def runs(lines):
+        out, cur = [], []
+        for l in lines:
+            if LACUNA.match(l):
+                out += [cur, [l]]
+                cur = []
+            else:
+                cur.append(l)
+        return out + [cur]
+
+    rl, re_ = runs(la), runs(en)
+    if len(rl) != len(re_):
+        print(f"  {name}: lacunae do not match -- aligned by sentence")
+        return [{"verse": True, "tgt_verse": True, "src": "\n".join(la), "tgt": "\n".join(en)}]
+    secs = []
+    for a, b in zip(rl, re_):
+        if not a and not b:
+            continue
+        if len(a) == len(b):
+            k = 0
+            for g in segment.sentence_groups(a):
+                secs.append({"verse": True, "tgt_verse": True, "src": "\n".join(g),
+                             "tgt": "\n".join(b[k:k + len(g)])})
+                k += len(g)
+        elif len(a) % 5 == 0 and len(b) == len(a) // 5 * 6:
+            for j in range(len(a) // 5):
+                secs.append({"verse": True, "tgt_verse": True, "src": "\n".join(a[5 * j:5 * j + 5]),
+                             "tgt": "\n".join(b[6 * j:6 * j + 6])})
+        else:
+            print(f"  {name}: {len(a)} Latin lines, {len(b)} English -- aligned by sentence")
+            secs.append({"verse": True, "tgt_verse": True, "src": "\n".join(a), "tgt": "\n".join(b)})
+    return secs
 
 
 SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to", "with",
@@ -173,6 +244,31 @@ def mt_chapter(title: str, la_head: str, en_head: str, lines: list[str]) -> dict
         {"verse": True, "src": "\n".join(lines)}]}
 
 
+def apply_published_verse(chapter: dict, filename: str, hymn: int) -> None:
+    """Insert collated verse while preserving every line of the Latin edition."""
+    path = ROOT / "input" / filename
+    pairs = json.loads(path.read_text(encoding="utf-8"))[str(hymn)]
+    heading, body = chapter["sections"]
+    lines = body["src"].splitlines()
+    sections = [heading]
+    cursor = 0
+    for pair in pairs:
+        start, end = pair["first"] - 1, pair["last"]
+        if (not cursor <= start < end <= len(lines)
+                or lines[start] != pair["opening"] or lines[end - 1] != pair["closing"]):
+            raise ValueError(f"Latin text changed in {chapter['title']}, line {start + 1}")
+        if cursor < start:
+            sections.append(dict(verse=True, src="\n".join(lines[cursor:start])))
+        sections.append(dict(verse=True, tgt_verse=True, paired=True,
+                             src="\n".join(lines[start:end]), tgt=pair["english"]))
+        cursor = end
+    if cursor < len(lines):
+        sections.append(dict(verse=True, src="\n".join(lines[cursor:])))
+    if all(section.get("tgt") for section in sections):
+        chapter.pop("translate", None)
+    chapter["sections"] = sections
+
+
 def build() -> dict:
     ch: list[dict] = []
 
@@ -194,17 +290,23 @@ def build() -> dict:
     # Prudentius: the Cathemerinon, with Pope's verse translation
     for la_t, la, en_t, en in pope():
         la_h, en_h = title_case(la_t), title_case(en_t)
-        ch.append({"title": f"Prudentius, Cathemerinon: {en_h}", "sections": [
-            {"heading": True, "src": f"Cathemerinon. {la_h}", "tgt": f"Hymns for Every Day. {en_h}"},
-            {"verse": True, "tgt_verse": True, "src": "\n".join(la), "tgt": "\n".join(en)}]})
+        # The Temple Classics colophon follows the English epilogue.
+        cut = next((i for i, l in enumerate(en) if l.startswith("_This edition of the_")), None)
+        en = en[:cut] if cut is not None else en
+        head = {"heading": True, "src": f"Cathemerinon. {la_h}",
+                "tgt": f"Hymns for Every Day. {en_h}"}
+        ch.append({"title": f"Prudentius, Cathemerinon: {en_h}",
+                   "sections": [head] + cathemerinon_pairs(la, en, en_h)})
 
-    # Prudentius: Peristephanon and Psychomachia (machine translation)
+    # Thackeray (1890), collated from katholikon.org/prudentius/crowns-of-martyrdom.
     for n in range(1, 15):
         la_t, body = latin_library(f"prud{n}.shtml")
         ch.append(mt_chapter(f"Prudentius, Peristephanon {ROMAN[n - 1]}: {PERISTEPHANON[n - 1]}",
                              f"Peristephanon {ROMAN[n - 1]}. {title_case(la_t)}",
                              f"The Crowns of the Martyrs {ROMAN[n - 1]}. {PERISTEPHANON[n - 1]}",
                              body))
+        if n in (3, 12):
+            apply_published_verse(ch[-1], "prudentius-thackeray.json", n)
     _, psy = latin_library("prud.psycho.shtml")
     ch.append(mt_chapter("Prudentius, Psychomachia: The Battle for the Soul", "Psychomachia",
                          "The Battle for the Soul", psy))
@@ -222,6 +324,8 @@ def build() -> dict:
     ch.append(mt_chapter("Sedulius, Hymn II: A solis ortus cardine",
                          "Hymnus II. A solis ortus cardine",
                          "Hymn II. From the Sun's Rising", augustana("Lspost05/Sedulius/sed_hym2.html")))
+    # Neale, Hymnal Noted (1852), opening seven stanzas, before the added doxology.
+    apply_published_verse(ch[-1], "sedulius-neale.json", 2)
 
     # Arator
     ch.append(mt_chapter("Arator, The Acts of the Apostles: To Pope Vigilius",

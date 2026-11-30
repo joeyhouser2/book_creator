@@ -1,0 +1,53 @@
+{
+  "2": [
+    {
+      "first": 1,
+      "last": 4,
+      "opening": "A solis ortus cardine",
+      "closing": "Natum Maria virgine.",
+      "english": "From lands that see the sun arise,\nTo earth's remotest boundaries,\nThe Virgin-born to-day we sing,\nThe Son of Mary, Christ the King."
+    },
+    {
+      "first": 5,
+      "last": 8,
+      "opening": "Beatus auctor saeculi",
+      "closing": "Non perderet quos condidit.",
+      "english": "Blest Author of this earthly frame,\nTo take a servant's form He came,\nThat liberating flesh by flesh,\nWhom He had made might live afresh."
+    },
+    {
+      "first": 9,
+      "last": 12,
+      "opening": "Clausae parentis viscera",
+      "closing": "Secreta quae non noverat.",
+      "english": "In that chaste parent's holy womb\nCelestial grace hath found its home :\nAnd she, as earthly bride unknown,\nYet calls that Offspring blest her own."
+    },
+    {
+      "first": 13,
+      "last": 16,
+      "opening": "Domus pudici pectoris",
+      "closing": "Verbo creavit filium.",
+      "english": "The dwelling of her chaste breast\nSuddenly becomes God's temple.\nUntouched, knowing no man,\nBy the Word she conceived a son."
+    },
+    {
+      "first": 17,
+      "last": 20,
+      "opening": "Enixa est puerpera",
+      "closing": "Clausus Iohannes senserat.",
+      "english": "That Son, that Royal Son she bore,\nWhom Gabriel's voice had told afore :\nWhom, in His Mother yet conceal'd,\nThe Infant Baptist had reveal'd."
+    },
+    {
+      "first": 21,
+      "last": 24,
+      "opening": "Faeno iacere pertulit,",
+      "closing": "Per quem nec ales esurit.",
+      "english": "The manger and the straw He bore,\nThe cradle did He not abhor:\nBy milk in infant portions fed,\nWho gives e'en fowls their daily bread."
+    },
+    {
+      "first": 25,
+      "last": 28,
+      "opening": "Gaudet chorus caelestium,",
+      "closing": "Pastor creatorque omnium.",
+      "english": "The heavenly choir rejoices,\nAnd angels sing of God.\nTo shepherds is revealed\nThe Shepherd and Creator of all."
+    }
+  ]
+}

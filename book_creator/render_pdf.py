@@ -233,6 +233,8 @@ def _styles(fonts: tuple[str, str, str], first: str, opener_font: str | None = N
     )
     toc0 = ParagraphStyle(
         "toc0", fontName=font, fontSize=11.5, leading=20,
+        # Wrap long titles before they reach the page-number column.
+        rightIndent=36,
     )
     music_caption = ParagraphStyle(
         "music_caption", fontName=italic, fontSize=8.5, leading=11,

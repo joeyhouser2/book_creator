@@ -50,6 +50,8 @@ _DEFAULT_MOTIF = {"name": "", "color": "#5a4a2c"}
 def cover_dimensions(trim, pages: int, paper: str = "white") -> tuple[float, float, float]:
     """Return (full_width_in, full_height_in, spine_in)."""
     tw, th = trim
+    # KDP counts both sides of the last sheet when the manuscript ends on a recto.
+    pages += pages % 2
     spine = max(0.06, pages * _PAPER_THICKNESS.get(paper, 0.002252))
     full_w = 2 * BLEED + 2 * tw + spine
     full_h = 2 * BLEED + th

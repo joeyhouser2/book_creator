@@ -21,6 +21,8 @@ import hashlib
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -41,6 +43,10 @@ def clean(out: str) -> str:
     return out
 
 
+class Looped(RuntimeError):
+    """The model repeated itself until Ollama aborted the reply."""
+
+
 class OllamaTranslator:
     """A callable translator: list of Latin passages -> list of English."""
 
@@ -59,16 +65,47 @@ class OllamaTranslator:
         return OllamaTranslator(self.model, context=context, host=self.host,
                                 workers=self.workers, timeout=self.timeout)
 
-    def _chat(self, prompt: str) -> str:
+    def _chat(self, prompt: str, *, json_format: bool | dict = False,
+              max_tokens: int | None = None) -> str:
         body = {"model": self.model, "stream": False, "think": False,
                 "options": {"temperature": 0, "num_ctx": 4096},
                 "messages": [{"role": "user", "content": prompt}]}
+        if json_format:
+            body["format"] = "json" if json_format is True else json_format
+        if max_tokens is not None:
+            body["options"]["num_predict"] = max_tokens
         req = urllib.request.Request(f"{self.host}/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as r:
-            return json.load(r)["message"]["content"]
+        # Ollama answers 500 now and then on a long run (a model reload, memory
+        # pressure from another job on the GPU): wait and ask again rather than
+        # lose hours of a book's translation to one bad reply.
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    return json.load(r)["message"]["content"]
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+                if attempt == 5:
+                    raise
+                code = getattr(exc, "code", None)
+                if code is not None and code < 500:
+                    raise
+                if code == 500 and b"repeat limit" in (exc.read() or b""):
+                    # The model looped and Ollama stopped it: asking again
+                    # with the same input loops again.
+                    raise Looped() from exc
+                time.sleep(10 * (attempt + 1))
+        raise AssertionError("unreachable")
 
     def one(self, text: str) -> str:
+        # An editor's row of dots for a lacuna (". . . . . .") sets the model
+        # copying dots until Ollama aborts it: send an ellipsis instead.
+        text = re.sub(r"(?:\.\s*){4,}", "… ", text).strip()
+        try:
+            return self._one(text)
+        except Looped:
+            return "[not translated]"
+
+    def _one(self, text: str) -> str:
         ctx = f" ({self.context})" if self.context else ""
         out = clean(self._chat(PROMPT.format(ctx=ctx, src=text)))
         if not out or not 0.3 <= len(out) / max(1, len(text)) <= 4:

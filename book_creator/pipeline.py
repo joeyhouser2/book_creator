@@ -369,6 +369,37 @@ def _chapters_from_perseus(spec: BookSpec, log) -> list[Chapter]:
     return chapters
 
 
+def mt_fixes_path(pairs_path: str | Path) -> Path:
+    """input/<book>.json -> input/<book>-mt-fixes.yaml"""
+    p = Path(pairs_path)
+    return p.with_name(f"{p.stem}-mt-fixes.yaml")
+
+
+def _apply_mt_fixes(pairs_path: str | Path, beads: list[Bead], log) -> None:
+    """Hand corrections to machine translation, kept beside the pairs file.
+
+    Each entry names a passage by a piece of its Latin (`latin`) that occurs in
+    exactly one machine-translated passage, and gives the English to print
+    (`english`). They live in the repository, not in the translation cache, so
+    clearing the cache or changing the model never brings a known error back.
+    """
+    path = mt_fixes_path(pairs_path)
+    if not path.exists():
+        return
+    import yaml
+    fixes = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    applied = 0
+    for fx in fixes:
+        hits = [b for b in beads if fx["latin"] in " ".join(b.src)]
+        if len(hits) != 1:
+            log(f"  ⚠  {path.name}: {fx['latin']!r} matches {len(hits)} "
+                "machine-translated passages, not one; not applied.")
+            continue
+        hits[0].tgt = [fx["english"].strip()]
+        applied += 1
+    log(f"• Applied {applied} of {len(fixes)} hand correction(s) from {path.name}.")
+
+
 def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
     """Build from a JSON file of sections a fetch script has already paired.
 
@@ -409,6 +440,14 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
                     beads.append(bead)
                     pending.append((bead, ch.get("title", "")))
                     src_all.extend(u)
+                continue
+            if sec.get("paired"):
+                # The editor has established the full verse span on each side.
+                src = sec["src"].splitlines()
+                tgt = sec["tgt"].splitlines()
+                beads.append(Bead(src=src, tgt=tgt, lines=True))
+                src_all.extend(src)
+                tgt_all.extend(tgt)
                 continue
             tgt_lines_of: dict[str, list[list[str]]] = {}
             if sec.get("tgt_verse"):
@@ -479,12 +518,16 @@ def _chapters_from_pairs(spec: BookSpec, log) -> list[Chapter]:
             if title:
                 from . import llm_translator
                 tr = translator.for_context(llm_translator.context_for(title, spec.author))
-            english = mt_cache.translate(tr, [" ".join(b.src) for b in beads_], log=log)
+            # An LLM takes seconds a passage: commit every few dozen, so a
+            # failure late in a long chapter loses minutes, not the chapter.
+            english = mt_cache.translate(tr, [" ".join(b.src) for b in beads_], log=log,
+                                         chunk=24 if title else 250)
             if len(english) != len(beads_):
                 raise ValueError(f"translator returned {len(english)} items for "
                                  f"{len(beads_)} inputs")
             for bead, text in zip(beads_, english):
                 bead.tgt = [text]
+        _apply_mt_fixes(spec.pairs_path, [b for b, _t in pending], log)
     total = sum(len(c.beads) for c in chapters)
     log(f"• {len(chapters)} chapter(s), {total} bead(s) from {spec.pairs_path}.")
     return chapters

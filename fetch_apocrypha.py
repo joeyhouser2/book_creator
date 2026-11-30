@@ -400,6 +400,7 @@ FIXED: Counter = Counter()
 
 
 def fix_confusions(text: str) -> str:
+    text = text.replace("son oi Carpianus", "son of Carpianus")
     lex = _english()
 
     def fix(m: re.Match) -> str:
@@ -434,6 +435,20 @@ def fix_confusions(text: str) -> str:
 
 # --- the whole book ------------------------------------------------------------
 
+# Read against the scan of James's printed page 442.
+OCR_PAGE_CORRECTIONS = {
+    442: {
+        "high-priestly _ robe": "high-priestly robe",
+        "that day. f": "that day.",
+        "like you. 81": "like you. 31",
+        "82 And John was there": "32 And John was there",
+        "onandall": "on and all",
+        "a-sore disease": "a sore disease",
+        "have Tnot": "have I not",
+    },
+}
+
+
 def page_blocks() -> dict[int, list[Block]]:
     ws = ws_pages()
     need = ocr_pages()
@@ -453,6 +468,8 @@ def page_blocks() -> dict[int, list[Block]]:
         if oa.tsv_path(ITEM, leaf(n), "eng").exists():
             lines = oa.merged(ITEM, leaf(n), lines, lex, "eng")
         out[n] = [(k, fix_confusions(t)) for k, t in ocr_blocks(lines, norms)]
+        for old, new in OCR_PAGE_CORRECTIONS.get(n - OFFSET, {}).items():
+            out[n] = [(kind, text.replace(old, new)) for kind, text in out[n]]
     return out
 
 

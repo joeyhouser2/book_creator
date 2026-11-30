@@ -709,12 +709,42 @@ def _sid_english(page: str) -> list[dict]:
                 for x in re.split(r"(?is)<br\s*/?>", parts[0])]
         head = [h for h in head if h]
         secs = {}
+        # A letter of one section has no "[1]": its text runs on after the
+        # date, opening on Dalton's capitalised first word ("A.D. 473 THE
+        # bearer is ..."). Cut it off the heading and make it section 1.
+        body = ""
+        for j, h in enumerate(head[1:], 1):
+            m = re.match(r"(.*?)\s+([A-Z][A-Z']+\b.*)", h)
+            if m and len(h) > 60:
+                head, body = head[:j] + [m.group(1)], " ".join([m.group(2)] + head[j + 1:])
+                break
         for i in range(1, len(parts), 2):
             paras = re.split(r"(?is)</P>\s*<P[^>]*>", parts[i + 1])
             secs[int(parts[i])] = "\n".join(
-                t for t in (_sid_text(x).replace("*", "") for x in paras) if t)
+                t for t in (_dalton_text(x) for x in paras)
+                if t and not _DALTON_NOTE.match(t))
+        if body and 1 not in secs:
+            rest = re.split(r"(?is)</P>\s*<P[^>]*>", parts[0])[1:] if len(parts) == 1 else []
+            secs[1] = "\n".join([_DALTON_TAIL.sub("", body)] + [t for t in (_dalton_text(x)
+                                                      for x in rest)
+                                          if t and not _DALTON_NOTE.match(t)])
         letters.append({"num": num, "head": head, "secs": secs})
     return letters
+
+
+def _dalton_text(fragment: str) -> str:
+    return _DALTON_TAIL.sub("", _sid_text(fragment).replace("*", ""))
+
+
+# Dalton's note on who else has translated a letter. The transcription runs
+# it on after the letter's "Farewell." ("Translated by Hodgkin, ii. 352"), or
+# sets it as a paragraph of its own. Not part of the letter: cut it to the end
+# of its paragraph.
+_DALTON_TAIL = re.compile(r"(?<=[.!?])\s+(?:The \w+ part |Most of this letter is |"
+                          r"Part of this letter is |The poem (?:partly |is )?|Partly |Also )?"
+                          r"[Tt]ranslated (?:by|into|in) .*$")
+_DALTON_NOTE = re.compile(r"\W*(?:The first part |Most of this letter is |Part of this letter is |"
+                          r"Partly |Also )?(?:translated|Translated) (?:by|in) ")
 
 
 def _cap(t: str) -> str:
@@ -739,6 +769,16 @@ _SID_POEMS = [
     "To His Brother-in-Law Ecdicius", "Fish Caught by Night",
     "The Castle of Pontius Leontius", "To Consentius", "Farewell to His Book",
 ]
+
+
+SID_POEM_CORRECTIONS = {
+    "â\x80\x93": "–",
+    "Grraecia, ni pudor est: repÃ¤ratis": "Graecia, ni pudor est: reparatis",
+    "pÅ\x8dnte sub ipso": "ponte sub ipso",
+    "orbem sÃ¤t potuit": "orbem sat potuit",
+    "BÃ¼rge, tibi": "Burge, tibi",
+    "Ã¤st haec Teutonicas": "ast haec Teutonicas",
+}
 
 
 def _sid_poems(page: str) -> list[dict]:
@@ -773,7 +813,10 @@ def _sid_poems(page: str) -> list[dict]:
                                lambda g: " " + g.group(1).upper(), prose)
                 sections.append({"src": _cap(prose)})
             else:
-                sections.append({"src": "\n".join(lines), "verse": True})
+                verse = "\n".join(lines)
+                for damaged, corrected in SID_POEM_CORRECTIONS.items():
+                    verse = verse.replace(damaged, corrected)
+                sections.append({"src": verse, "verse": True})
         if not title_lines and sections:
             # XXII: the bold closes straight after "CARMEN XXII"; its title,
             # the salutation, is the paragraph that follows.

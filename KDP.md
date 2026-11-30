@@ -146,52 +146,52 @@ limit is 4,000 characters including tags.
 
 ## The Letters and Poems of Sidonius
 
-`sidonius-letters-and-poems` · 706 pp
+`sidonius-letters-and-poems` · 704 pp
 
-880 characters
+495 characters
 
 ```html
-<p>Gaius Sollius Apollinaris Sidonius (c. 430–c. 486) was born into the Gallo-Roman aristocracy of Lyon, married the daughter of the emperor Avitus, spoke verse panegyrics on him and on two of his successors, served as prefect of Rome, and ended as bishop of Clermont, holding the city against the Visigoths until the empire gave it away. His nine books of letters are the fullest picture we have of Roman Gaul in its last generation: a morning at the court of the Gothic king Theodoric, life on a country estate, the election of bishops, treason trials, a siege. His poems are the verse of the same world, from imperial panegyrics to wedding songs and lines on his own baths.</p><p>This edition prints the Latin of the letters with O. M. Dalton's translation (1915) facing it, section by section, and the Latin of the poems with a new English rendering made for this edition.</p>
+<p>A Roman aristocrat becomes a bishop as imperial authority recedes from Gaul. Sidonius Apollinaris writes about Gothic rulers, country estates, friendships, church appointments, and the siege of Clermont. His poems reveal another side of the same world in imperial panegyrics, wedding songs, and verse for friends.</p><p>This Latin–English edition pairs the letters with O. M. Dalton's 1915 translation and includes an AI-generated English rendering of the poems prepared for this edition.</p>
 ```
 
 ## The Works of Ausonius, with Paulinus of Pella
 
-`ausonius-works` · 557 pp
+`ausonius-works` · 538 pp
 
-948 characters
+499 characters
 
 ```html
-<p>Decimus Magnus Ausonius (c. 310–c. 395) taught rhetoric at Bordeaux for thirty years, was summoned to Trier to tutor the young emperor Gratian, and rose with his pupil to the consulship in 379. He wrote verse about everything in his world: his own day from waking to supper, his parents, uncles and aunts, the professors who were his colleagues, the river Moselle and its fish, the great cities of the empire, the twelve Caesars, the heroes of Troy, and the number three. His letters in verse to his pupil Paulinus of Nola, who left the world for the Church, are the last exchange between the old Roman culture and the new Christian one.</p><p>This edition prints all twenty books in H. G. Evelyn-White's arrangement, the Latin with his translation (1919–1921) facing it piece by piece, with the doubtful pieces and the Eucharisticus of Ausonius' grandson Paulinus of Pella, a verse memoir of a rich young man ruined by the Gothic invasions.</p>
+<p>Ausonius writes about the things that filled a late Roman life: family, teaching, friendship, childhood memories, and the fish of the Moselle. His verse ranges from playful epigrams to commemorations of the people and places he knew. The volume also includes the Eucharisticus of Paulinus of Pella, a verse account of his changing fortunes in a period of upheaval.</p><p>The Latin appears alongside H. G. Evelyn-White's English translation, following the arrangement of the 1919–1921 edition.</p>
 ```
 
 ## The Latin Biblical Epics
 
-`latin-biblical-epics` · 497 pp
+`latin-biblical-epics` · 507 pp
 
-722 characters
+588 characters
 
 ```html
-<p>When the Roman empire became Christian, its poets set out to give the new faith an epic to match Virgil's. This volume gathers four of them, from Constantine to Justinian. Juvencus (c. 330) retold the four Gospels in Virgilian hexameters. The Roman noblewoman Proba (c. 360) told the Creation, the Fall and the life of Christ entirely in lines and half-lines cut from Virgil. Sedulius (c. 430) made the Gospel story an Easter epic, and his hymn A solis ortus cardine is still sung at Christmas. Arator's Acts of the Apostles was read aloud in Rome in 544 over several days, the audience calling for passages again and again.</p><p>The Latin is printed throughout, with a new English rendering made for this edition.</p>
+<p>Four late-antique poets recast biblical stories in Latin verse. Juvencus retells the Gospels in hexameters. Proba joins lines and fragments from Virgil into a poem about creation and the life of Christ. Sedulius draws on biblical episodes in his Easter Song and hymns, while Arator turns the Acts of the Apostles into an epic of the early Church.</p><p>The opening seven stanzas of Sedulius’s hymn <em>A solis ortus cardine</em> use John Mason Neale’s 1852 verse with selected revisions. The remaining passages are paired with AI-generated English renderings made for this edition.</p>
 ```
 
 ## The Apocryphal New Testament
 
 `apocryphal-new-testament` · 788 pp
 
-946 characters
+555 characters
 
 ```html
-<p>Beside the four Gospels the early Church told many more stories of Jesus, his mother and his apostles. This is M. R. James's classic 1924 collection of them, the standard English translation for most of a century: the Book of James on Mary's birth and girlhood in the Temple; the Infancy Gospel of Thomas, where the boy Jesus makes sparrows of clay that fly away; the Gospel of Nicodemus and Christ's descent into Hell; the Gospel of Bartholomew; the Assumption of the Virgin; the long apostolic romances of John, Paul and Thecla, Peter and Simon Magus, Andrew, and Thomas in India; the letters of Christ and Abgarus and of Paul and Seneca; and the Apocalypses of Peter and Paul, with their tours of Heaven and Hell.</p><p>James, Provost of Eton and the great scholar of these texts (and the author of the famous ghost stories), introduces each work in his own words, and his introductions and notes are printed here in full. English only.</p>
+<p>The child Jesus brings clay birds to life, Thomas travels to India, and Peter and Paul encounter visions of the world beyond. These stories belong to the diverse body of early Christian writings gathered by M. R. James in his 1924 Apocryphal New Testament.</p><p>This English-language edition presents James's translations and editorial material across infancy and passion gospels, apostolic acts, letters, and apocalypses. It includes the Book of James, the Infancy Gospel of Thomas, the Gospel of Nicodemus, and the Apocalypses of Peter and Paul.</p>
 ```
 
 ## The Poems of Prudentius
 
-`prudentius-poems` · 399 pp
+`prudentius-poems` · 405 pp
 
-818 characters
+758 characters
 
 ```html
-<p>Aurelius Prudentius Clemens (348–c. 405) gave up a career as a provincial governor and courtier of Theodosius to write poetry for the Church, and became the finest Christian poet of antiquity. The Cathemerinon gives hymns for every hour of the Christian's day, from cockcrow to the burial of the dead; the Peristephanon, "the crowns of the martyrs", sings the saints of Spain and Rome — Laurence on his gridiron, the child Eulalia, Hippolytus torn by horses, Agnes; and the Psychomachia sets the Virtues and the Vices to fight it out in epic single combat, the poem that taught the Middle Ages allegory.</p><p>The Latin is printed throughout. The daily hymns face R. Martin Pope's verse translation (1905), stanza by stanza; the Peristephanon and Psychomachia face a new English rendering made for this edition.</p>
+<p>Prudentius brings the forms of Roman poetry to Christian worship, martyrdom, and moral conflict. The Cathemerinon marks the rhythms of the day with hymns for occasions from cockcrow to sleep. The Peristephanon tells the stories of martyrs including Laurence, Eulalia, and Agnes. In the Psychomachia, personified Virtues and Vices meet in battle over the soul.</p><p>This Latin–English edition uses the 1905 verse translations of R. Martin Pope and R. F. Davis for the Cathemerinon. The English for selections from the hymn to Eulalia and the full hymn to Peter and Paul is based on F. St. John Thackeray’s 1890 verse, with selected revisions. Other passages in the Peristephanon and the Psychomachia use AI-generated English prepared for this edition.</p>
 ```
 
 ## Ode to Plato
@@ -274,26 +274,6 @@ limit is 4,000 characters including tags.
 <p>Eutropius, a eunuch and former slave, rose to be the most powerful man at the eastern court and in 399 the first eunuch ever named consul. Claudian, writing for Stilicho in the West, answered with two books of invective: Roman political abuse at its most savage and most brilliant.</p><p>This edition prints Claudian's Latin with Maurice Platnauer's 1922 Loeb translation.</p>
 ```
 
-## Le Rouge et le Noir
-
-`le-rouge-et-le-noir` · 0 pp
-
-693 characters
-
-```html
-<p>Julien Sorel, a carpenter's son from the Franche-Comté with a head full of Napoleon, sets out to rise in the France of the Restoration, where the army (the red) is closed to men like him and the Church (the black) is not. He becomes tutor in a provincial mayor's household, seminarian, and secretary to a Parisian marquis, advancing by calculation and undone by the sincerity of his passions. Stendhal's 1830 "chronicle" is one of the founding works of the modern psychological novel.</p><p>This parallel edition prints Stendhal's French with Horace B. Samuel's 1916 English translation, paragraph by paragraph, for students of French and for readers who want the original within reach.</p>
-```
-
-## Notre-Dame de Paris
-
-`notre-dame-de-paris` · 0 pp
-
-785 characters
-
-```html
-<p>Victor Hugo wrote <i>Notre-Dame de Paris</i> to save a building. In 1831 the great Gothic cathedrals of France were being neglected, defaced and pulled down, and Hugo's novel of fifteenth-century Paris made the cathedral itself its central character: the stone world in which the bell-ringer Quasimodo, the dancer Esmeralda and the archdeacon Claude Frollo are bound together by love, obsession and cruelty.</p><p>This parallel edition prints Hugo's French with Isabel F. Hapgood's 1888 English translation, paragraph by paragraph, so the reader of either language can move between them without losing the place. It is a companion for students of French, for readers returning to Hugo in the original, and for anyone who wants to see what a translation keeps and what it cannot.</p>
-```
-
 ## Le Père Goriot
 
 `le-p-re-goriot` · 725 pp
@@ -316,32 +296,22 @@ limit is 4,000 characters including tags.
 
 ## Buch der Lieder
 
-`buch-der-lieder` · 457 pp
+`buch-der-lieder` · 419 pp
 
-618 characters
+636 characters
 
 ```html
-<p>Heinrich Heine's <i>Buch der Lieder</i> (1827) became the most widely read and most often set book of poems in German. Schumann's <i>Dichterliebe</i>, Schubert's late songs and hundreds of other settings come from it; "Die Lorelei" and "Du bist wie eine Blume" passed into folk memory. Its lyrics of love and disillusion, sweet and then suddenly ironic, made Heine famous across Europe.</p><p>This edition prints the complete German text with the translations of Emma Lazarus (1887), the American poet of "The New Colossus", facing the poems she rendered, roughly 125 of the 227. The rest stand in German alone.</p>
+<p>Heinrich Heine's <i>Buch der Lieder</i> (1827) became the most widely read and most often set book of poems in German. Schumann's <i>Dichterliebe</i>, Schubert's late songs and hundreds of other settings come from it; "Die Lorelei" and "Du bist wie eine Blume" passed into folk memory. Its lyrics of love and disillusion, sweet and then suddenly ironic, made Heine famous across Europe.</p><p>This edition prints the German text with the translations of Emma Lazarus (1881), the American poet of "The New Colossus". She translated a selection: 117 of the 239 poems are followed by her English, and the rest stand in German alone.</p>
 ```
 
 ## Les Fleurs du Mal
 
-`les-fleurs-du-mal` · 244 pp
+`les-fleurs-du-mal` · 273 pp
 
-470 characters
-
-```html
-<p><i>Les Fleurs du mal</i> (1857) is the book from which modern poetry descends. Baudelaire was prosecuted for offending public morals the year it appeared, and six poems were banned; the rest, on the city, on erotic love and on spleen and boredom, opened the way for Verlaine, Rimbaud, Mallarmé and the Symbolists.</p><p>This edition prints Baudelaire's French with the 1909 English verse translations of the composer Cyril Scott facing the 55 poems he translated.</p>
-```
-
-## The Gallic War
-
-`the-gallic-war` · 0 pp
-
-416 characters
+540 characters
 
 ```html
-<p>Book I of Caesar's <i>Commentaries on the Gallic War</i>: the migration of the Helvetii, Caesar's pursuit and victory at Bibracte, and his campaign against the German king Ariovistus. The plainest and most famous Latin prose of all, and the first Latin many readers ever learn.</p><p>This edition prints Caesar's Latin with the English translation of W. A. McDevitte and W. S. Bohn (1869), passage by passage.</p>
+<p><i>Les Fleurs du mal</i> (1857) is the book from which modern poetry descends. Baudelaire was prosecuted for offending public morals the year it appeared, and six poems were banned; the rest, on the city, on erotic love and on spleen and boredom, opened the way for Verlaine, Rimbaud, Mallarmé and the Symbolists.</p><p>This edition prints Baudelaire's French with the 1909 English verse translations of the composer Cyril Scott. Scott translated a selection: 54 poems are followed by his English, and the rest appear in French only.</p>
 ```
 
 ## Hesperis

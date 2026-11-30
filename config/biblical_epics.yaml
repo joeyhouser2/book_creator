@@ -2,8 +2,8 @@
 # (c. 430), Arator (544). Volume IV of the late-antique set (I: Sidonius;
 # II: Ausonius; III: Prudentius; V: the New Testament Apocrypha, English only).
 #
-# Latin: Bibliotheca Augustana. None of these has a public-domain English
-# translation, so all are machine-translated with a local LLM
+# Latin: Bibliotheca Augustana. Sedulius Hymn II opens with Neale’s
+# published English. The other passages use a local LLM
 # (qwen3.8:27b through Ollama; see eval_mt.py), a sentence at a time.
 #
 #   python fetch_christian_poets.py
@@ -23,7 +23,7 @@ books:
     first: src
     trim: [6.0, 9.0]
     translation_pd_confirmed: true
-    translation_source_note: "Machine translation made for this edition."
+    translation_source_note: "Sedulius, Hymn II, stanzas 1–7: John Mason Neale, Hymnal Noted (1852), public domain, with selected passages revised against the Latin. Remaining passages: machine translation made for this edition."
     font: Cardo
     decorations:
       margin: corners
@@ -34,15 +34,16 @@ books:
       holder: "Joey Houser"
       year: 2026
       isbn: ""
-      translator: ""
+      translator: "John Mason Neale (Sedulius, Hymn II, stanzas 1–7)"
       rights: >-
         This edition's typography, arrangement, and design are copyright
         &copy; 2026 Joey Houser. The Latin texts are in the public domain;
-        they are set from the Bibliotheca Augustana. The English is a machine translation made for this edition with a locally run language model (Qwen 3.8, 27B), not a published human translation,
-        and has not been corrected by hand; the chapter titles are this
-        edition's own.
+        they are set from the Bibliotheca Augustana. The opening seven stanzas of Sedulius’s
+        Hymn II use John Mason Neale’s public-domain verse from Hymnal Noted
+        (1852). The English of stanzas 4 and 7 has been revised against the Latin for this edition. The other passages use machine translation produced with
+        Qwen 3.8 (27B), with selected editorial corrections.
     cover:
       style: band
       paper: cream
-      blurb: "When the empire became Christian its poets set out to make a Christian Virgil. Juvencus put the four Gospels into hexameters under Constantine; the Roman noblewoman Proba told the Creation and the life of Christ in lines cut from Virgil himself; Sedulius made the Easter story an epic, and his hymn A solis ortus cardine is sung still; Arator's Acts of the Apostles was read aloud in Rome in 544 to an audience that called for passages again and again. The Latin throughout, with a new English rendering."
+      blurb: "When the empire became Christian its poets set out to make a Christian Virgil. Juvencus put the four Gospels into hexameters under Constantine; the Roman noblewoman Proba told the Creation and the life of Christ in lines cut from Virgil himself; Sedulius made the Easter story an epic, and his hymn A solis ortus cardine is sung still; Arator's Acts of the Apostles was read aloud in Rome in 544 to an audience that called for passages again and again. The Latin throughout, with English renderings prepared for this edition and John Mason Neale’s verse for the opening stanzas of Sedulius’s hymn."
     epub: true
