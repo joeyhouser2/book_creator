@@ -2,11 +2,12 @@
 #
 # Both texts number their 1,705 strophes the same way, and Nichols divides the
 # poem into 32 tales. python fetch_kudrun.py writes input/kudrun_mhg.txt (from
-# Bartsch's 1865 edition, OCR'd with Tesseract's `lat` model, gaps filled from
-# Google's OCR of the same scan) and input/kudrun_en.txt (Nichols, PG 46109),
+# archive.org's OCR of the University of Toronto's copy of Bartsch's edition,
+# matched strophe by strophe; where it cannot be matched, Tesseract's reading
+# of the 1865 scan, tidied) and input/kudrun_en.txt (Nichols, PG 46109),
 # both cut at Nichols' tale boundaries so each division pairs exactly.
-# 57 strophes the OCR lost are printed as "[strophe lost to OCR]" beside their
-# English rather than dropped.
+# 106 strophes neither reading recovered are printed as "[strophe lost to OCR]"
+# beside their English rather than dropped. See kudrun_toronto.py.
 #
 # Run with:  python make_book.py config/kudrun.yaml
 
@@ -39,8 +40,10 @@ books:
         This edition's typography, arrangement, and design are copyright
         &copy; 2026 Joey Houser. The Middle High German text of <i>Kudrun</i>
         is anonymous and in the public domain; it is set from Karl Bartsch's
-        1865 edition from machine-read text that has not been proofread, and
-        57 of its 1,705 strophes the reading lost are marked as such. The
+        edition (Leipzig, Brockhaus, in the University of Toronto's copy) from
+        machine-read text that has not been proofread, so single words may be
+        misread, and 106 of its 1,705 strophes the reading lost are marked as
+        such. The
         English translation by Arthur Nichols (1889) is in the public domain.
     cover:
       paper: white

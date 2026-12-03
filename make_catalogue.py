@@ -332,6 +332,40 @@ for slug, (author, year, _t, summary) in sorted(mach, key=lambda kv: -pages(kv[0
     A(f"| **{md_escape(t)}** | {md_escape(author)} | {year} | {pages(slug)} "
       f"| {md_escape(summary)} |")
 
+# What was done to the text of the books whose source is a scan or whose English
+# was redone, kept by hand: nothing in a build records it. Update the line when
+# a correction pass changes what a reader would find. (Dated, so a stale line shows.)
+TEXT_STATUS = {
+    "kudrun": "German re-read from the Toronto copy of Bartsch, matched strophe by strophe "
+              "(kudrun_toronto.py); 106 of 1,705 strophes lost and marked; not proofread. (Dec 2026)",
+    "ausonius-works": "Latin: scan debris and scan-shaped word errors repaired (clean_ausonius.py); "
+                      "26 footnote paragraphs removed from the English, most footnotes remain. (Dec 2026)",
+    "anglorum-praelia": "Latin: running heads, marginal notes and page numbers removed, long-s slips repaired "
+                        "(clean_ocland.py); single-word errors remain; English has [...] gaps and dagger-marked "
+                        "machine fill. (Dec 2026)",
+    "der-messias": "English is Egestorff's 1826 verse, OCR with a vote between two readings; word errors remain "
+                   "(misread words remain); 135 'donot'/'eachother' spacing slips fixed in the text "
+                   "(clean_messias.py) but the PDF not yet rebuilt; holes dagger-marked. (Dec 2026)",
+    "parthenopeus": "English newly translated passage by passage (AI-assisted, not checked by a classicist); "
+                    "Latin damaged in places and bracketed in the English. (Dec 2026)",
+    "astronomicon": "English newly translated passage by passage (AI-assisted, not checked by a classicist); "
+                    "Latin OCR-damaged, gaps bracketed. (Dec 2026)",
+    "argonauticon": "English newly translated passage by passage (AI-assisted, not checked by a classicist); "
+                    "printed gaps and the broken-off ending noted. (Dec 2026)",
+    "de-hortis-hesperidum": "English newly translated passage by passage (AI-assisted, not checked by a classicist). (Dec 2026)",
+    "hesperis": "English newly translated passage by passage (AI-assisted, not checked by a classicist). (Dec 2026)",
+}
+A("")
+A("## Text status")
+A("")
+A("What was done to the text of books built from scans, or whose English was redone.")
+A("Page counts are the PDF's own; nothing here is a claim that the text is proofread.")
+A("")
+A("| Work | Pages | Status |")
+A("|---|---:|---|")
+for slug, note in TEXT_STATUS.items():
+    A(f"| **{md_escape(title_of(slug))}** | {pages(slug)} | {md_escape(note)} |")
+
 rr = rhodoman_rows()
 A("")
 A(f"## Laurentius Rhodoman — {len(rr)} books, {sum(r[2] for r in rr):,} pages")

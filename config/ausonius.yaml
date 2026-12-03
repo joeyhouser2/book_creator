@@ -11,6 +11,7 @@
 # book, so the aligner only works inside one piece.
 #
 #   python ocr_ausonius.py
+#   python clean_ausonius.py     # debris marks, scan-shaped word errors, footnote paragraphs
 #   python make_book.py config/ausonius.yaml
 
 books:

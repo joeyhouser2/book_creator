@@ -4,7 +4,7 @@ Every finished book in `output/`, with its author, the date of the original
 work, and what it is. Page counts are read from the PDFs themselves, so they
 are what KDP would see.
 
-**85 books, 20,364 pages.** Development scraps are listed at the
+**85 books, 20,233 pages.** Development scraps are listed at the
 end and are not books.
 
 The division that matters commercially is **who made the English**. A book with
@@ -28,9 +28,9 @@ No disclosure, sellable as they stand.
 | **The Works of Ausonius, with Paulinus of Pella** | Decimus Magnus Ausonius | c. 365–395 | H. G. Evelyn-White, 1919–1921 | 538 | All twenty books of the Bordeaux professor and consul, from the Moselle to the Twelve Caesars, with the Eucharisticus of his grandson Paulinus of Pella. |
 | **Anabasis** | Xenophon | c. 370 BC | Carleton L. Brownson, 1921–22 | 537 | Ten thousand Greek mercenaries stranded in Persia march home — the original account of a fighting retreat. |
 | **The Latin Biblical Epics** | Juvencus, Proba, Sedulius, Arator | c. 330–544 | John Mason Neale, 1852, with revisions (opening stanzas of Sedulius’s Hymn II); machine translation (remaining passages) | 506 | The Christian Virgil, from Constantine to Justinian: the Gospels in hexameters, Proba's Virgilian cento, Sedulius' Easter Song, and Arator's Acts of the Apostles. |
-| **Kudrun** | Anonymous | c. 1230–40 | Arthur Nichols, 1889 | 501 | A Hegelingen princess abducted and held for years, who endures rather than avenges — the Nibelungenlied's answer poem, and far gentler. |
 | **Eugénie Grandet** | Honoré de Balzac | 1833 | Katharine Prescott Wormeley | 495 | A miser's daughter in provincial Saumur, whose one act of generosity costs her everything. |
 | **Os Lusíadas** | Luís de Camões | 1572 | Richard Francis Burton, 1880 | 481 | Vasco da Gama's voyage to India told as national epic, with the gods of Olympus taking sides. |
+| **Kudrun** | Anonymous | c. 1230–40 | Arthur Nichols, 1889 | 479 | A Hegelingen princess abducted and held for years, who endures rather than avenges — the Nibelungenlied's answer poem, and far gentler. |
 | **Gerusalemme Liberata, Volume 2** | Torquato Tasso | 1581 | Edward Fairfax, 1600 | 426 | Cantos 11–20: Armida's enchantments, Tancred and Clorinda, and the city's fall. |
 | **Buch der Lieder** | Heinrich Heine | 1827 | Emma Lazarus, 1881 | 419 | The songbook that became the most-set body of lyric in European music. 117 of 239 poems have a Lazarus version. |
 | **Gerusalemme Liberata, Volume 1** | Torquato Tasso | 1581 | Edward Fairfax, 1600 | 415 | The First Crusade's siege of Jerusalem, cantos 1–10, in Fairfax's Elizabethan ottava rima. |
@@ -63,19 +63,36 @@ translation exists at all, in or out of copyright.
 | **La Araucana, Parts Two and Three** | Alonso de Ercilla | 1578, 1589 | 580 | Cantos 16–37, including Caupolicán's death and Ercilla's own disillusion. |
 | **La Franciade** | Pierre de Ronsard | 1572 | 444 | France descended from a surviving son of Hector: the national epic Ronsard abandoned after four books. |
 | **Der letzte Ritter, with the Murtenlied** | Anastasius Grün; Veit Weber | 1830; 1476 | 433 | Der letzte Ritter with Weber's Murtenlied appended: one volume, the Romanzen in machine English and the song in Felton's 1845 ballad. |
-| **Hesperis** | Basinio da Parma | c. 1455 | 424 | Sigismondo Malatesta's wars in 13 Virgilian books: the first large-scale Neo-Latin epic ever finished, never before in English. |
 | **Der letzte Ritter** | Anastasius Grün | 1830 | 415 | Twenty Romanzen on Maximilian I from his cradle to his funeral at Wels: the cycle that made Grün's name, and the last-knight myth as Vormärz Austria wanted it. |
 | **La Légende des siècles** | Victor Hugo | 1859–83 | 411 | History as a succession of visions from Eve to the Day of Judgement. |
 | **La Araucana, Part One** | Alonso de Ercilla | 1569 | 409 | Cantos 1–15 of the Araucanian war, written by a soldier who fought in it and admired the enemy. |
 | **Africa** | Francesco Petrarca | 1338–43 | 386 | Scipio against Hannibal, the Latin epic Petrarch was crowned laureate for and never finished. |
+| **Hesperis** | Basinio da Parma | c. 1455 | 365 | Sigismondo Malatesta's wars in 13 Virgilian books: the first large-scale Neo-Latin epic ever finished, never before in English. |
 | **La Henriade** | Voltaire | 1723 | 311 | Henri IV ending the wars of religion, Voltaire's bid to give France its Aeneid. |
 | **Urania** | Giovanni Pontano | pub. 1505 | 294 | Five books on the stars and their influence, the most ambitious Latin astronomical poem of the Renaissance. |
 | **Meleagris** | Basinio da Parma | c. 1450s | 145 | The Calydonian boar hunt in three books. |
-| **Argonauticon** | Basinio da Parma | c. 1450s | 125 | An unfinished Latin epic of Jason and the Argonauts. |
-| **Parthenopeus** | Giovanni Pontano | c. 1457 | 85 | Youthful love elegies to his Naples, in the manner of Ovid and Propertius. |
-| **Astronomicon** | Basinio da Parma | c. 1450s | 79 | A didactic poem on the constellations and planets, after Manilius. |
-| **De hortis Hesperidum** | Giovanni Pontano | 1501 | 59 | On growing citrus: a Virgilian georgic for the orange groves of Campania. |
+| **Argonauticon** | Basinio da Parma | c. 1450s | 108 | An unfinished Latin epic of Jason and the Argonauts. |
+| **Parthenopeus** | Giovanni Pontano | c. 1457 | 71 | Youthful love elegies to his Naples, in the manner of Ovid and Propertius. |
+| **Astronomicon** | Basinio da Parma | c. 1450s | 67 | A didactic poem on the constellations and planets, after Manilius. |
+| **De hortis Hesperidum** | Giovanni Pontano | 1501 | 52 | On growing citrus: a Virgilian georgic for the orange groves of Campania. |
 | **Greek Epigrams** | Angelo Poliziano | 1470s | 32 | The first book of original ancient-style Greek verse composed in the West. |
+
+## Text status
+
+What was done to the text of books built from scans, or whose English was redone.
+Page counts are the PDF's own; nothing here is a claim that the text is proofread.
+
+| Work | Pages | Status |
+|---|---:|---|
+| **Kudrun** | 479 | German re-read from the Toronto copy of Bartsch, matched strophe by strophe (kudrun_toronto.py); 106 of 1,705 strophes lost and marked; not proofread. (Dec 2026) |
+| **The Works of Ausonius, with Paulinus of Pella** | 538 | Latin: scan debris and scan-shaped word errors repaired (clean_ausonius.py); 26 footnote paragraphs removed from the English, most footnotes remain. (Dec 2026) |
+| **Anglorum Praelia** | 235 | Latin: running heads, marginal notes and page numbers removed, long-s slips repaired (clean_ocland.py); single-word errors remain; English has [...] gaps and dagger-marked machine fill. (Dec 2026) |
+| **Der Messias** | 773 | English is Egestorff's 1826 verse, OCR with a vote between two readings; word errors remain (run-together words, broken words); three holes dagger-marked. (Dec 2026) |
+| **Parthenopeus** | 71 | English newly translated passage by passage (AI-assisted, not checked by a classicist); Latin damaged in places and bracketed in the English. (Dec 2026) |
+| **Astronomicon** | 67 | English newly translated passage by passage (AI-assisted, not checked by a classicist); Latin OCR-damaged, gaps bracketed. (Dec 2026) |
+| **Argonauticon** | 108 | English newly translated passage by passage (AI-assisted, not checked by a classicist); printed gaps and the broken-off ending noted. (Dec 2026) |
+| **De hortis Hesperidum** | 52 | English newly translated passage by passage (AI-assisted, not checked by a classicist). (Dec 2026) |
+| **Hesperis** | 365 | English newly translated passage by passage (AI-assisted, not checked by a classicist). (Dec 2026) |
 
 ## Laurentius Rhodoman — 32 books, 829 pages
 

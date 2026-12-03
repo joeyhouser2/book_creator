@@ -241,6 +241,10 @@ def main() -> int:
     filled = [n for n in backup if n not in strophes]
     for n in filled:
         strophes[n] = backup[n]
+    # A second, cleaner reading (Toronto's copy of Bartsch) replaces the first
+    # wherever it can be matched strophe for strophe; see kudrun_toronto.py.
+    from kudrun_toronto import improve
+    strophes = improve(strophes)
     # Division boundaries come from Nichols, not from Bartsch's headings: the
     # strophe numbering is shared (1,705 each), Nichols' 32 'Tale the ...'
     # headings give the first stanza of each exactly, and Bartsch's running

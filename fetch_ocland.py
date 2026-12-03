@@ -75,7 +75,10 @@ def sharrock() -> tuple[list[str], int]:
 def latin() -> list[str]:
     raw = [l.strip() for l in LATIN.read_text(encoding="utf-8").splitlines() if l.strip()]
     start = next(i for i, l in enumerate(raw) if POEM_STARTS.match(l))
-    return raw[start:]
+    # Running heads, marginal notes, page numbers out; ornamental capitals and
+    # long-s slips repaired (clean_ocland.py).
+    from clean_ocland import clean
+    return clean(raw[start:])
 
 
 def main() -> int:

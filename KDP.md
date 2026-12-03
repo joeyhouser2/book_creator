@@ -36,7 +36,7 @@ limit is 4,000 characters including tags.
 
 ## Kudrun
 
-`kudrun` · 501 pp
+`kudrun` · 479 pp
 
 741 characters
 
@@ -296,7 +296,7 @@ limit is 4,000 characters including tags.
 
 ## Hesperis
 
-`hesperis` · 424 pp
+`hesperis` · 365 pp
 
 859 characters
 
@@ -316,7 +316,7 @@ limit is 4,000 characters including tags.
 
 ## Argonauticon
 
-`argonauticon` · 125 pp
+`argonauticon` · 108 pp
 
 593 characters
 
@@ -326,7 +326,7 @@ limit is 4,000 characters including tags.
 
 ## Astronomicon
 
-`astronomicon` · 79 pp
+`astronomicon` · 67 pp
 
 622 characters
 
@@ -356,7 +356,7 @@ limit is 4,000 characters including tags.
 
 ## Parthenopeus
 
-`parthenopeus` · 85 pp
+`parthenopeus` · 71 pp
 
 580 characters
 
@@ -366,7 +366,7 @@ limit is 4,000 characters including tags.
 
 ## De hortis Hesperidum
 
-`de-hortis-hesperidum` · 59 pp
+`de-hortis-hesperidum` · 52 pp
 
 629 characters
 
