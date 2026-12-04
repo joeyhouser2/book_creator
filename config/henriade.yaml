@@ -1,28 +1,16 @@
-# Voltaire, La Henriade, French with a machine-made English.
+# Voltaire, La Henriade, French with the anonymous English rhymed translation of 1797.
 #
-# The first edition of this book was Opus-MT, a line at a time. It reads modern
-# French only and has no view past the end of a line, which in alexandrines that
-# run on is a long way short of a sentence: it truncated lines ("Il quitte le
-# pillage. Henri, plein de l'ardeur" came out as "He's leaving the looting."),
-# rendered "trépas" as "trip" and "tison" as "lion", and anglicised the names.
-# A chat model given the poem's subject and batches of lines does better on all
-# three. Run with:  python make_book.py config/henriade.yaml
+# This replaces a machine translation (Opus-MT, then a local chat model). The
+# 1797 version (The Henriade, an Epic Poem in Ten Cantos, translated from the
+# French of Voltaire into English rhyme, Burton and Co.) is public domain. It is
+# a free version: a few passages are added and a few sentiments left out, and it
+# runs about 4,200 lines to the French's 4,386, so the sides pair by passage.
+# python fetch_henriade_en.py writes input/henriade_en.txt from the Google scan
+# of that book on archive.org; its OCR has been cleaned of notes, page heads and
+# margin numbers but not proofread.
 #
 # input/henriade_fr.txt is written by: python fetch_sources.py henriade
-
-translators:
-  fr:
-    ollama: "qwen3:14b"
-    batch: 12
-    context: >-
-      This is Voltaire's La Henriade (1723), an epic in ten chants in
-      alexandrine couplets on Henri IV and the French wars of religion, ending
-      with the Saint Bartholomew's Day massacre and the siege of Paris. Names
-      are those of the sixteenth-century court: the Guises, Joyeuse, Épernon,
-      Quélus, Saint-Mégrin, Mayenne, Turenne, Mornay, Gabrielle d'Estrées,
-      Jacques Clément. Keep proper names in their French form. Each line is one
-      verse; a sentence often runs across several, so translate for the sense
-      but keep one English line to each French line.
+# Run with:  python make_book.py config/henriade.yaml
 
 books:
   - title: "La Henriade"
@@ -30,15 +18,17 @@ books:
     src_lang: fr
     tgt_lang: en
     src_path: "input/henriade_fr.txt"
+    tgt_path: "input/henriade_en.txt"
     mode: verse
     verse_align: line
-    translate: true
-    # The model is consistent line by line but not across the poem: the king is
-    # Henry in 21 lines and Henri in 20, and the Medici are Médicis in four.
-    tgt_replace:
-      Henri: Henry
-      Médicis: Medici
-      Medicis: Medici
+    aligner: embed
+    align_block: 6
+    # The English runs a little shorter than the French and adds and drops passages;
+    # a block cut by count drifts, so re-cut it line by line from a translation
+    # model's evidence (book_creator/align_lines.py; GPU once, then cached).
+    recut: true
+    translation_pd_confirmed: true
+    translation_source_note: "Anonymous, The Henriade, translated from the French of Voltaire into English rhyme (London: Burton and Co., 1797) — public domain."
     first: src
     trim: [6.0, 9.0]
     font: Cardo
@@ -47,14 +37,18 @@ books:
       holder: "Joey Houser"
       year: 2026
       isbn: ""
+      translator: "Anonymous"
       source: "fr.wikisource.org (La Henriade, Chants I&ndash;X)"
       rights: >-
         This edition's typography, arrangement, and design are copyright
         &copy; 2026 Joey Houser. The French text of Voltaire's <i>La
         Henriade</i> is in the public domain; it is set from fr.wikisource.org.
-        The English is a machine translation made for this edition, not a
-        published human translation, and will contain errors.
+        The English is the anonymous rhymed translation published in London in
+        1797 (Burton and Co.), also in the public domain, set from a scan of
+        that book by machine reading that has not been proofread, so single
+        words may be misread. It is a free version, with passages added and
+        left out, and does not follow the French line for line.
     cover:
       paper: white
-      blurb: "Voltaire's epic of Henri IV and the wars of religion, in ten chants, in the original French with a machine-made English translation."
+      blurb: "Voltaire's epic of Henri IV and the wars of religion, in ten chants, in the original French facing the anonymous English rhymed translation of 1797."
     epub: true

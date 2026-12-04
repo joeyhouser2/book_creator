@@ -64,3 +64,6 @@ cache/latin_vocab.tsv
 # Rhodoman: the site (rhodomanologia.de) states no licence, so its text is not redistributed.
 # python fetch_rhodoman.py regenerates it from cache/rhodoman/html/.
 input/rhodoman/
+
+# secrets
+.env

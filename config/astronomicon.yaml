@@ -1,8 +1,8 @@
-# Basinio da Parma, Astronomicon, Latin with a machine English.
+# Basinio da Parma, Astronomicon, Latin with a new English translation.
 #
 # No translation exists in the public domain (Smets's annotated English with
-# facing Latin is forthcoming from Brill), so the English is generated with the
-# latin repo's fine-tuned NLLB model and disclosed as such. The Latin is
+# facing Latin is forthcoming from Brill), so the English is a new translation made
+# for this edition (AI-assisted, passage by passage) and disclosed as such. The Latin is
 # Drudi's 1794 Rimini edition, from Google's own OCR text layer of the print;
 # python fetch_basinio.py writes input/astronomicon_la.txt from the PDF.
 #
@@ -13,10 +13,10 @@ books:
     author: "Basinio da Parma"
     src_lang: la
     tgt_lang: en
-    src_path: "input/astronomicon_la.txt"
+    pairs_path: "input/astronomicon_pairs.json"
     mode: verse
-    translate: true
-    translate_by: sentence   # NLLB reads sentences; one line at a time it gets half a clause
+    translation_pd_confirmed: true
+    translation_source_note: "New English translation made for this edition; not a published human translation."
     first: src
     trim: [6.0, 9.0]
     font: Cardo
@@ -35,9 +35,11 @@ books:
         &copy; 2026 Joey Houser. The Latin text of Basinio da Parma
         (c. 1425&ndash;1457) is in the public domain; it is set from Lorenzo
         Drudi's 1794 Rimini edition, from machine-read text that has not been
-        proofread. The English is a machine translation made for this
-        edition, not a published human translation, and will contain errors.
+        proofread; it keeps a running page-head and a few damaged lines. The
+        English is a new prose translation made for this edition with the help
+        of an AI model (Claude), passage by passage. It has not been checked by
+        a classicist and will contain errors; the Latin is the authority.
     cover:
       paper: white
-      blurb: "A Latin didactic poem on the constellations and planets, in two books &mdash; the Latin of Drudi's 1794 edition with a machine English translation."
+      blurb: "A Latin didactic poem on the constellations and planets, in two books &mdash; the Latin of Drudi's 1794 edition each passage followed by a new English prose translation."
     epub: true

@@ -1,7 +1,7 @@
-# Giovanni Pontano, Parthenopeus, Latin with a machine English.
+# Giovanni Pontano, Parthenopeus, Latin with a new English translation.
 #
-# No public-domain English translation is held here, so the English is generated with the
-# latin repo's fine-tuned NLLB model and disclosed as such. The Latin is
+# No public-domain English translation is held here, so the English is a new translation
+# made for this edition (AI-assisted, passage by passage) and disclosed as such. The Latin is
 # from the Poeti d'Italia in lingua latina database (poetiditalia.it);
 # python fetch_sources.py pontano writes it.
 #
@@ -12,10 +12,10 @@ books:
     author: "Giovanni Pontano"
     src_lang: la
     tgt_lang: en
-    src_path: "input/pontano_parthenopeus_la.txt"
+    pairs_path: "input/pontano_parthenopeus_pairs.json"
     mode: verse
-    translate: true
-    translate_by: sentence   # NLLB reads sentences; one line at a time it gets half a clause
+    translation_pd_confirmed: true
+    translation_source_note: "New English translation made for this edition; not a published human translation."
     first: src
     trim: [6.0, 9.0]
     font: Cardo
@@ -34,10 +34,13 @@ books:
         &copy; 2026 Joey Houser. The Latin text of Giovanni Pontano
         (1426&ndash;1503) is in the public domain; it is taken from the
         database <i>Poeti d'Italia in lingua latina</i> (poetiditalia.it) and has
-        not been proofread against a printed edition. The English is a machine
-        translation made for this edition, not a published human translation,
-        and will contain errors.
+        not been proofread against a printed edition; it is damaged in places
+        (lost and shuffled lines), and the English marks such gaps in
+        brackets. The English is a new prose translation made for this edition
+        with the help of an AI model (Claude), passage by passage. It has not
+        been checked by a classicist and will contain errors; the Latin is the
+        authority.
     cover:
       paper: white
-      blurb: "Pontano's <i>Parthenopeus</i>, his Latin love elegies to his Neapolitan circle &mdash; in Latin with a machine English translation."
+      blurb: "Pontano's <i>Parthenopeus</i>, his Latin love elegies to his Neapolitan circle &mdash; in Latin, each passage followed by a new English prose translation."
     epub: true
