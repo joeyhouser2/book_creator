@@ -1,0 +1,55 @@
+# M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924).
+# Volume V of the late-antique set (I: Sidonius; II: Ausonius; III: Prudentius;
+# IV: the Latin biblical epics), and the only one in English alone.
+#
+# Text: Wikisource's transcription of the 1924 printing where it has one, the
+# scan's text layer re-read with Tesseract where it does not (most of the Acts).
+# James's small-type introductions and notes print small; the indexes, which
+# cite the 1924 pages, and the bibliography are left out.
+#
+#   python fetch_apocrypha.py fetch && python fetch_apocrypha.py ocr
+#   python fetch_apocrypha.py build
+#   python make_book.py config/apocrypha.yaml
+
+books:
+  - title: "The Apocryphal New Testament"
+    slug: apocryphal-new-testament
+    author: "translated by M. R. James"
+    src_lang: la
+    tgt_lang: en
+    pairs_path: "input/apocrypha.json"
+    sides: tgt
+    first: tgt
+    mode: prose
+    aligner: embed
+    restyle: false
+    trim: [6.0, 9.0]
+    translation_pd_confirmed: true
+    translation_source_note: "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924) — public domain in the United States."
+    font: Cardo
+    decorations:
+      margin: corners
+      chapter: classical
+      color: "#4a2c4f"
+    copyright:
+      publisher: "Houser Classics"
+      holder: "Joey Houser"
+      year: 2026
+      isbn: ""
+      translator: "M. R. James"
+      rights: >-
+        This edition's typography, arrangement, and design are copyright
+        &copy; 2026 Joey Houser. The text is M. R. James's The Apocryphal New
+        Testament (Oxford: Clarendon Press, 1924), which is in the public
+        domain in the United States. It is set from the Wikisource
+        transcription of the 1924 printing and, for the pages not yet
+        transcribed there, from the scan's text layer corrected by a second
+        machine reading. James's index and bibliography are omitted, and the
+        chapter titles are this edition's own.
+    cover:
+      style: band
+      paper: white
+      accent: "#4a2c4f"
+      edition_line: "Gospels · Acts · Epistles · Apocalypses"
+      blurb: "Beside the four Gospels the early Church told many more stories of Jesus, his mother and his apostles: Mary's own birth and girlhood in the Temple; the boy Jesus making sparrows of clay that fly away; Christ's descent into Hell to bring out Adam; John ordering the bedbugs out of an inn; Thecla, who left her betrothed to follow Paul; Peter's contest with Simon Magus in Rome; Thomas sold as a slave to build a palace for an Indian king; and the tours of Heaven and Hell that medieval readers loved. Montague Rhodes James, Provost of Eton and the great scholar of these texts (and author of the famous ghost stories), gathered and translated them in 1924, with his own introductions to each."
+    epub: true

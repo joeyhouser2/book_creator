@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import json
 import re
 from pathlib import Path
@@ -368,6 +369,172 @@ def _chapters_from_perseus(spec: BookSpec, log) -> list[Chapter]:
     return chapters
 
 
+def mt_fixes_path(pairs_path: str | Path) -> Path:
+    """input/<book>.json -> input/<book>-mt-fixes.yaml"""
+    p = Path(pairs_path)
+    return p.with_name(f"{p.stem}-mt-fixes.yaml")
+
+
+def _apply_mt_fixes(pairs_path: str | Path, beads: list[Bead], log) -> None:
+    """Hand corrections to machine translation, kept beside the pairs file.
+
+    Each entry names a passage by a piece of its Latin (`latin`) that occurs in
+    exactly one machine-translated passage, and gives the English to print
+    (`english`). They live in the repository, not in the translation cache, so
+    clearing the cache or changing the model never brings a known error back.
+    """
+    path = mt_fixes_path(pairs_path)
+    if not path.exists():
+        return
+    import yaml
+    fixes = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    applied = 0
+    for fx in fixes:
+        hits = [b for b in beads if fx["latin"] in " ".join(b.src)]
+        if len(hits) != 1:
+            log(f"  ⚠  {path.name}: {fx['latin']!r} matches {len(hits)} "
+                "machine-translated passages, not one; not applied.")
+            continue
+        hits[0].tgt = [fx["english"].strip()]
+        applied += 1
+    log(f"• Applied {applied} of {len(fixes)} hand correction(s) from {path.name}.")
+
+
+def _chapters_from_pairs(spec: BookSpec, log, *, include_chapter=None) -> list[Chapter]:
+    """Build from a JSON file of sections a fetch script has already paired.
+
+    Like the Perseus path, the structural pairing is exact and supplied from
+    outside; alignment only runs inside one section. See BookSpec.pairs_path.
+    """
+    data = json.loads(Path(spec.pairs_path).read_text(encoding="utf-8"))
+    if not spec.translation_pd_confirmed:
+        log("  ⚠  translation_pd_confirmed is False. Verify the translation is "
+            "public domain (US: published before 1929) before publishing.")
+    aligners.reset_announcement()
+    chapters: list[Chapter] = []
+    # Beads whose English is still to be made: a chapter marked "translate"
+    # has no published translation, so its sections carry only the original.
+    # They are translated in one batch at the end (one model load).
+    pending: list[Bead] = []
+    for ch in data["chapters"]:
+        if include_chapter is not None and not include_chapter(ch.get("title", "")):
+            continue
+        beads: list[Bead] = []
+        src_all: list[str] = []
+        tgt_all: list[str] = []
+        for sec in ch["sections"]:
+            if sec.get("heading"):
+                beads.append(Bead(src=[sec.get("src", "")] if sec.get("src") else [],
+                                  tgt=[sec.get("tgt", "")] if sec.get("tgt") else [],
+                                  heading=True))
+                continue
+            if ch.get("translate") and not sec.get("tgt"):
+                # Verse goes to the model a sentence at a time (a single line
+                # is half a clause); prose a sentence at a time as well.
+                if sec.get("verse"):
+                    lines = [ln for ln in sec["src"].split("\n") if ln.strip()]
+                    units = segment.sentence_groups(lines)
+                else:
+                    units = [[s] for s in segment.segment(sec["src"], "prose",
+                                                          spec.src_lang)]
+                for u in units:
+                    bead = Bead(src=u, lines=bool(sec.get("verse")))
+                    beads.append(bead)
+                    pending.append((bead, ch.get("title", "")))
+                    src_all.extend(u)
+                continue
+            if sec.get("paired"):
+                # The editor has established the full verse span on each side.
+                src = sec["src"].splitlines()
+                tgt = sec["tgt"].splitlines()
+                beads.append(Bead(src=src, tgt=tgt, lines=True))
+                src_all.extend(src)
+                tgt_all.extend(tgt)
+                continue
+            tgt_lines_of: dict[str, list[list[str]]] = {}
+            if sec.get("tgt_verse"):
+                # A verse translation: its lines kept too, grouped the same way.
+                tgroups = segment.sentence_groups(
+                    [ln.strip() for ln in sec.get("tgt", "").split("\n") if ln.strip()])
+                t_segs = [" ".join(g) for g in tgroups]
+                for joined, g in zip(t_segs, tgroups):
+                    tgt_lines_of.setdefault(joined, []).append(g)
+            else:
+                t_segs = segment.segment(sec.get("tgt", ""), spec.mode, spec.tgt_lang)
+            if sec.get("verse"):
+                # Verse facing a prose translation (a Loeb): the original's
+                # lines are kept, grouped into sentences for the aligner, and
+                # the English that matches a group prints as one paragraph.
+                groups = segment.sentence_groups(
+                    [ln.strip() for ln in sec.get("src", "").split("\n") if ln.strip()])
+                s_segs = [" ".join(g) for g in groups]
+                lines_of: dict[str, list[list[str]]] = {}
+                for joined, g in zip(s_segs, groups):
+                    lines_of.setdefault(joined, []).append(g)
+            else:
+                s_segs = segment.segment(sec.get("src", ""), spec.mode, spec.src_lang)
+                lines_of = {}
+            if spec.clean:
+                if not tgt_lines_of:
+                    t_segs = clean.clean_segments(t_segs)
+                if not lines_of:
+                    s_segs = clean.clean_segments(s_segs)
+            if not s_segs and not t_segs:
+                continue
+            src_all.extend(s_segs)
+            tgt_all.extend(t_segs)
+            if len(s_segs) <= 1 or len(t_segs) <= 1:
+                # Nothing to choose between: the section is one bead.
+                got = [Bead(src=s_segs, tgt=t_segs, note=bool(sec.get("note")))]
+            else:
+                got = aligners.align(s_segs, t_segs, method=spec.aligner,
+                                     src_lang=spec.src_lang, log=lambda _m: None)
+            if lines_of:
+                for b in got:
+                    b.src = [ln for seg in b.src
+                             for ln in (lines_of[seg].pop(0) if lines_of.get(seg) else [seg])]
+                    if tgt_lines_of:
+                        b.tgt = [ln for seg in b.tgt
+                                 for ln in (tgt_lines_of[seg].pop(0)
+                                            if tgt_lines_of.get(seg) else [seg])]
+                    else:
+                        b.tgt = [" ".join(b.tgt)] if b.tgt else []
+                    b.lines = True
+            beads.extend(got)
+        if beads:
+            chapters.append(Chapter(title=ch.get("title", ""), src_segments=src_all,
+                                    tgt_segments=tgt_all, beads=beads))
+    if pending:
+        from . import mt_cache
+        translator = _machine_translator(spec, log)
+        log(f"• Machine-translating {len(pending)} passage(s) with no published "
+            "translation — this is the slow step.")
+        # A translator that can be told which work it is reading (an LLM) is
+        # given the chapter title; one that cannot gets everything in one batch.
+        groups: dict[str, list[Bead]] = {}
+        for bead, title in pending:
+            key = title if hasattr(translator, "for_context") else ""
+            groups.setdefault(key, []).append(bead)
+        for title, beads_ in groups.items():
+            tr = translator
+            if title:
+                from . import llm_translator
+                tr = translator.for_context(llm_translator.context_for(title, spec.author))
+            # An LLM takes seconds a passage: commit every few dozen, so a
+            # failure late in a long chapter loses minutes, not the chapter.
+            english = mt_cache.translate(tr, [" ".join(b.src) for b in beads_], log=log,
+                                         chunk=24 if title else 250)
+            if len(english) != len(beads_):
+                raise ValueError(f"translator returned {len(english)} items for "
+                                 f"{len(beads_)} inputs")
+            for bead, text in zip(beads_, english):
+                bead.tgt = [text]
+        _apply_mt_fixes(spec.pairs_path, [b for b, _t in pending], log)
+    total = sum(len(c.beads) for c in chapters)
+    log(f"• {len(chapters)} chapter(s), {total} bead(s) from {spec.pairs_path}.")
+    return chapters
+
+
 def _chapters_from_editions(spec: BookSpec, log) -> list[Chapter]:
     """Fetch, segment, and align two separate editions (the Gutenberg path)."""
     log(f"• Fetching source ({spec.src_lang})…")
@@ -529,7 +696,7 @@ def _explicit_stanza_pairs(src_st: list[list[str]], tgt_st: list[list[str]],
 
 
 def _align_stanzas(src_body: str, tgt_body: str, spec: BookSpec,
-                   log) -> list[Bead] | None:
+                   log, division: int | None = None) -> list[Bead] | None:
     """Pair a stanzaic poem stanza-by-stanza. None when there are no stanzas.
 
     The whole-block pairing above is the right call for a short lyric, and the
@@ -563,10 +730,14 @@ def _align_stanzas(src_body: str, tgt_body: str, spec: BookSpec,
         if len(src_st) < 2 or len(tgt_st) < 2:
             return None
 
-    if spec.stanza_pairs:
+    pairs = spec.stanza_pairs
+    if isinstance(pairs, dict):
+        # One pairing per division, keyed by its 1-based number.
+        pairs = pairs.get(str(division)) or []
+    if pairs:
         log(f"• Stanzas — source: {len(src_st)}, translation: {len(tgt_st)}; "
-            f"paired by hand ({len(spec.stanza_pairs)} groups).")
-        return _explicit_stanza_pairs(src_st, tgt_st, spec.stanza_pairs)
+            f"paired explicitly ({len(pairs)} groups).")
+        return _explicit_stanza_pairs(src_st, tgt_st, pairs)
 
     # An epic's worth of stanzas is far too many for an O(n·m) DP (the
     # Nibelungenlied measures at ~14 minutes unbanded), and the two sides are
@@ -598,7 +769,18 @@ def _machine_translator(spec: BookSpec, log):
     translates what the human translation does not cover."""
     from . import translators
 
+    if spec.mt_model and spec.mt_model.startswith("ollama:"):
+        from . import llm_translator
+        model = spec.mt_model.split(":", 1)[1]
+        log(f"• Machine translation with {model} through Ollama.")
+        return llm_translator.OllamaTranslator(
+            model, workers=int(os.environ.get("OLLAMA_WORKERS", "1")))
     translator = translators.get(spec.src_lang)
+    if spec.mt_model and spec.src_lang in latin_translator.MODELS \
+            and getattr(translator, "model", None) != spec.mt_model:
+        # The book names its model: that one, whatever is registered.
+        translator = latin_translator.register(spec.src_lang, model=spec.mt_model)
+        log(f"• Machine translation with the latin repo's {spec.mt_model}.")
     if translator is None:
         # Fall back to the built-in model for this language, so asking for a
         # translation is one decision rather than two. The web UI has no way to
@@ -849,7 +1031,7 @@ def _align_paired(paired, spec: BookSpec, log) -> list[Chapter]:
     aligners.reset_announcement()
     verse_note_logged = False
     chapters: list[Chapter] = []
-    for (s_title, s_body), (t_title, t_body) in paired:
+    for division, ((s_title, s_body), (t_title, t_body)) in enumerate(paired, 1):
         src_segs = segment.segment(s_body, spec.mode, spec.src_lang)
         tgt_segs = segment.segment(t_body, spec.mode, spec.tgt_lang)
         if spec.clean:
@@ -885,7 +1067,7 @@ def _align_paired(paired, spec: BookSpec, log) -> list[Chapter]:
             # A stanzaic narrative is paired stanza against stanza: the stanza
             # is the unit a verse translator actually preserves, even while
             # reordering clauses freely inside it. See _align_stanzas.
-            beads = _align_stanzas(s_body, t_body, spec, log)
+            beads = _align_stanzas(s_body, t_body, spec, log, division=division)
             if beads is None:
                 log("• Verse mode: no stanza breaks found on one side of "
                     f"{t_title or s_title or 'this division'}; pairing it as a block.")
@@ -935,6 +1117,8 @@ def chapters_for_spec(spec: BookSpec, log=print) -> list[Chapter]:
         chapters = _chapters_from_corpus(spec, log)
     elif spec.perseus.work_id:
         chapters = _chapters_from_perseus(spec, log)
+    elif spec.pairs_path:
+        chapters = _chapters_from_pairs(spec, log)
     else:
         has_src = bool(spec.src_path or spec.src_gutenberg_id)
         has_tgt = bool(spec.tgt_path or spec.tgt_gutenberg_id)
@@ -1220,6 +1404,12 @@ def _render_print(chapters, spec: BookSpec, slug: str, out_dir: str, out: dict,
             "the divisions each), which also gives each volume its own "
             "printable spine.")
 
+    # The book's own picture (assets/emblems/books.yaml) unless its config
+    # names an emblem.
+    emblem = spec.cover.emblem or cover.emblem_for(slug)
+    edition_line = spec.cover.edition_line
+    if edition_line is None and spec.sides in ("src", "tgt"):
+        edition_line = " "    # no label: a one-language book is no parallel edition
     if spec.cover.enabled:
         cover_path = str(Path(out_dir) / f"{slug}-cover.pdf")
         _, dims = cover.render_cover(
@@ -1231,7 +1421,8 @@ def _render_print(chapters, spec: BookSpec, slug: str, out_dir: str, out: dict,
             font_spec=spec.font, background=spec.cover.background,
             accent=spec.cover.accent, blurb=spec.cover.blurb,
             publisher=spec.copyright.publisher,
-            spine_logo=spec.cover.spine_logo,
+            spine_logo=spec.cover.spine_logo, emblem=emblem,
+            edition_line=edition_line,
         )
         w, h, spine = dims
         log(f"✓ Cover: {cover_path} ({w:.3f} × {h:.3f} in, spine {spine:.3f} in)")
@@ -1247,7 +1438,8 @@ def _render_print(chapters, spec: BookSpec, slug: str, out_dir: str, out: dict,
                 title=spec.title, author=spec.author,
                 src_lang=spec.src_lang, tgt_lang=spec.tgt_lang, trim=spec.trim,
                 font_spec=spec.font, accent=spec.cover.accent,
-                background=spec.cover.background,
+                background=spec.cover.background, emblem=emblem,
+                edition_line=edition_line,
             )
         except RuntimeError as exc:
             log(f"  ⚠  Skipping EPUB cover image: {exc}")

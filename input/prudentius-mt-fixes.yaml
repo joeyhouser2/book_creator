@@ -1,0 +1,86 @@
+# Hand corrections to the machine translation of input/prudentius.json, from
+# the proofread report's flags. See pipeline._apply_mt_fixes.
+
+# Peristephanon XIV: the youth struck blind for looking at Agnes, not Agnes.
+- latin: "Tollunt sodales seminecem solo"
+  english: "His companions lift him, half-dead, from the ground and mourn him with funeral words."
+
+# Peristephanon II: furcifer is "gallows-bird", an insult, not one who wields a fork.
+- latin: "Inpune tantas, furcifer,"
+  english: "Gallows-bird, do you think you have spun such tricks with a mime's mockery and gone unpunished, while you dance out your farce like a buffoon?"
+
+- latin: Scriberis ecce mihi
+  english: Look, Lord, you are being inscribed on me. How gladly I read these letters
+    that record your triumphs, Christ! The very purple of the blood drawn from me
+    speaks your holy name.
+
+- latin: Vrbani tibi concinatur
+  english: Let Urban’s death also be sung to you, and let the song ring out for Julia
+    and Quintilian together.
+- latin: hostem coquebant inrita
+  english: But the futile poisons of his gall tormented the enemy of the Christian
+    name, and in their fury they had burned out his spiteful heart.
+- latin: exoletum qui tyranno pertulit
+  english: What does that little image of the attendant bird, always attached to Jupiter,
+    mean? It is of course the swift armor-bearer and procurer who carried the boy
+    to the tyrant.
+- latin: ut stultus esset saeculi prudens dei
+  english: You call this foolish, sophists of this age. But the highest Father chose
+    the foolish things of the world so that the one wise in God’s eyes might be a
+    fool in the eyes of the age.
+- latin: amore Christi contumax doloribus
+  english: Only the mother is free of these laments. Her brow alone shines with serene
+    joy. In the hearts of the devout stands a stronger devotion, defiant of grief
+    through love of Christ, and it steels the feelings of tender affection.
+- latin: Christum loquenti lingua numquam defuit
+  english: 'Romanus sighed deeply and gave voice to a long, groaning lament. Then
+    he began: “A tongue has never failed anyone who speaks of Christ. There is no
+    need to ask what organ shapes the words when the giver of words himself is proclaimed.”'
+- latin: Praefixit tabulas diues manus aequore leui
+  english: A lavish hand fixed shining panels to the smooth surface, bright as a curved
+    mirror. It was not content to clad the entrance in Parian stone and spent a fortune
+    adorning the work.
+- latin: hilares pulso certamine turmae
+  english: With the conflict driven away, the chaste ranks rejoiced to see the Thunderer’s
+    face smiling down on them. From heaven’s citadel Christ rejoiced in his victors
+    and opened the depths of his Father’s realm to his servants.
+
+- latin: Nostri per artus debiles intus decoris
+  english: Our handsome ones bear within their feeble limbs the sense of unimpaired
+    beauty, unhurt and free of suffering. In your bodily vigor a leprosy corrupts
+    your inner parts, error limps crippled, and blind deceit sees nothing.
+- latin: Ast ubi se furiata luis excitat in famulos domini
+  english: But when that maddened scourge rose against the Lord’s servants and bloodily
+    commanded Christ’s worshippers to burn incense and offer a beast’s liver to death-dealing
+    gods, Eulalia’s holy spirit cried out in indignation, and with fierce resolve
+    she prepared to break their tumultuous assault
+- latin: Felix amoeni litoris secessus ille
+  english: Blessed that retreat on the pleasant shore, which cradled his sacred remains
+    in the sand and served as a grave until the saints, mourning in their devotion,
+    prepared the burial mound and laid the body in the tomb for the life to come.
+- latin: per fragmen illud testeum
+  english: By you, by that prison that increased your honor, by chains, flames and
+    iron claws, by the prison post and that shard of pottery by which your hard-won
+    glory grew, and by the little bed we later generations kiss in reverence,
+- latin: Dicentem fluitantibus amnis terga uehunt uadis
+  english: As he speaks, the surface of the river carries him on its flowing waters.
+    The depths beneath dare not open of their own accord to the stone, the noose,
+    and the man.
+- latin: liquidis uidendis aptus est animae liquor
+  english: The fleshly eye, itself gross, perceives gross things, and being perishable
+    sees what must dissolve. The clarity of the soul fits it to see things clear.
+    Only the soul, fiery by nature, can grasp the flashing power of the most ardent
+    divinity.
+- latin: memento matris, iam patrone ex filio
+  english: The executioner demanded the boy and his mother gave him up. She did not
+    linger in tears but pressed a single kiss. “Farewell, my dearest,” she said. “When
+    you enter Christ’s kingdom in blessedness, remember your mother, you who from
+    her son have become her patron.”
+- latin: saetasque fulgor brattealis inficit
+  english: Here a huge bull with a fierce, bristling brow is led down, bound with
+    flowery garlands across its shoulders or with its horns entwined. The victim’s
+    brow gleams with gold, and the shine of the gold leaf colors its bristles.
+- latin: quo minus idolis addicta sacram desereret fidem
+  english: They say a young girl, barely old enough for marriage and already ardent
+    for Christ, stoutly resisted impious orders that would have bound her to idols
+    and made her forsake the holy faith.

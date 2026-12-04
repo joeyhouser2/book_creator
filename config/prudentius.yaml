@@ -1,0 +1,58 @@
+# Prudentius (348-c. 405): the Cathemerinon, the Peristephanon and the
+# Psychomachia. Volume III of the late-antique set (I: Sidonius; II: Ausonius;
+# IV: the biblical epics of Juvencus, Proba, Sedulius and Arator; V: the New
+# Testament Apocrypha, English only).
+#
+# Cathemerinon: Latin and the verse translation of R. Martin Pope and R. F.
+# Davis (Davis did Hymns IV-VII, IX, X and the Epilogue) (London: Dent,
+# 1905; Project Gutenberg #14959), verse facing verse.
+# Peristephanon and Psychomachia: Latin from The Latin Library. Thackeray
+# supplies selections from III and all of XII. The remaining verse uses a local LLM
+# (qwen3.8:27b through Ollama; see eval_mt.py), a sentence at a time.
+#
+#   python fetch_christian_poets.py
+#   python make_book.py config/prudentius.yaml
+
+books:
+  - title: "The Poems of Prudentius"
+    slug: prudentius-poems
+    author: "Aurelius Prudentius Clemens"
+    src_lang: la
+    tgt_lang: en
+    pairs_path: "input/prudentius.json"
+    mt_model: "ollama:qwen3.8:27b"
+    mode: prose
+    aligner: embed
+    restyle: false
+    first: src
+    trim: [6.0, 9.0]
+    translation_pd_confirmed: true
+    translation_source_note: "Cathemerinon: R. Martin Pope and R. F. Davis, The Hymns of Prudentius (London: Dent, 1905) — public domain. Peristephanon III (selected stanzas) and XII: F. St. John Thackeray, Translations from Prudentius (London: Bell, 1890), public domain, with selected passages revised against the Latin. Remaining passages: machine translation made for this edition."
+    font: Cardo
+    decorations:
+      margin: corners
+      chapter: classical
+      color: "#3a3466"
+    copyright:
+      publisher: "Houser Classics"
+      holder: "Joey Houser"
+      year: 2026
+      isbn: ""
+      translator: "R. Martin Pope and R. F. Davis (Cathemerinon); F. St. John Thackeray (Peristephanon selections)"
+      rights: >-
+        This edition's typography, arrangement, and design are copyright
+        &copy; 2026 Joey Houser. The Latin text of Prudentius is in the
+        public domain; the Cathemerinon is set from R. Martin Pope's edition,
+        the Peristephanon and Psychomachia from The Latin Library. The English
+        of the Cathemerinon is the verse translation by R. Martin Pope (the
+        Preface and Hymns I-III, VIII, XI, XII) and R. F. Davis (Hymns IV-VII,
+        IX, X and the Epilogue) (London, 1905), which is in the public domain. F. St. John Thackeray
+        (London: Bell, 1890) supplies the English of Peristephanon III, lines
+        1-25, 156-165 and 201-215, and all of XII. The English of Peristephanon III, lines 6–10, 156–160 and 211–215, and XII, lines 9–16 and 45–48, has been revised against the Latin for this edition. The remaining Peristephanon
+        and the Psychomachia use machine translation produced with Qwen 3.8
+        (27B), with selected editorial corrections.
+    cover:
+      style: band
+      paper: cream
+      blurb: "Prudentius left a career in imperial government to write poetry for the Church, and became the finest Christian poet of antiquity. The Cathemerinon gives hymns for every hour of the Christian's day, from cockcrow to sleep; the Peristephanon, 'the crowns of the martyrs', sings the saints of Spain and Rome — Laurence on his gridiron, the child Eulalia, Agnes; the Psychomachia sets the Virtues and the Vices to fight it out in epic single combat, the poem that taught the Middle Ages allegory. The Latin throughout, with the verse translation of the daily hymns by R. Martin Pope and R. F. Davis (1905) with verse by F. St. John Thackeray (1890) for selected martyr passages and new English renderings elsewhere."
+    epub: true

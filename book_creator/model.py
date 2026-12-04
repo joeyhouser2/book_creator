@@ -23,6 +23,9 @@ class Bead:
     # medieval rubric, set between two lines of verse. Printed centred and in
     # italic so it reads as a heading, not as two more lines of the poem.
     heading: bool = False
+    # An editor's note or introduction, printed in smaller type than the text
+    # (M. R. James's small-print commentary in the Apocryphal New Testament).
+    note: bool = False
     # How well the two sides match, 0-1, when the aligner can say (the MT-pivot
     # aligner can). None for a bead from a backend that does not score, and for
     # one-sided beads.
@@ -73,6 +76,12 @@ class FontSpec:
     regular: str | None = None
     italic: str | None = None
     bold: str | None = None
+    # A second family for the original-language text alone (its verse and its
+    # rubrics), e.g. "TheuerdankFraktur" to set the 1517 German in the type it
+    # was first printed in. The translation, headings and front matter stay in
+    # `family`, as does any character the original's face has no glyph for.
+    # PDF only: the EPUB keeps `family`.
+    original: str | None = None
 
 
 @dataclass
@@ -144,6 +153,13 @@ class CoverSpec:
     # The publisher's signum at the foot of the spine (assets/signum): auto
     # (black on a light spine, gold on a dark one) | black | gold | white | none.
     spine_logo: str = "auto"
+    # A named emblem (cover.NAMED_EMBLEMS) in place of the language's own, for
+    # a book its language's emblem says nothing about (Tasso's crusade).
+    emblem: str | None = None
+    # The line at the foot of the front cover. Unset: "<Language>-English
+    # Parallel Edition" for a parallel text, and nothing for a book that prints
+    # one language only (sides: src / tgt), which is no parallel edition.
+    edition_line: str | None = None
 
 
 @dataclass
@@ -286,6 +302,18 @@ class BookSpec:
     corpus: "CorpusSpec" = field(default_factory=lambda: CorpusSpec())
     # Or a Perseus work, which supplies both sides at once (see PerseusSpec).
     perseus: "PerseusSpec" = field(default_factory=lambda: PerseusSpec())
+    # Or a JSON file of sections already paired by a fetch script, for sources
+    # that number their units on both sides (letter and section, say) so the
+    # pairing is exact and only the sentences inside a section need aligning:
+    #   {"chapters": [{"title": "Book I", "sections": [
+    #       {"src": "...", "tgt": "...", "heading": false}, ...]}]}
+    # A `heading` section prints as one centred heading bead. A `paired`
+    # section preserves an editorially matched span of verse on both sides.
+    pairs_path: str | None = None
+    # Which of the latin repo's models machine-translates this book, when not
+    # the default for its language: "models/nllb-latin-patristic" reads
+    # Christian Latin markedly better than "models/nllb-latin".
+    mt_model: str | None = None
 
     # "prose" -> sentence segmentation; "verse" -> line segmentation.
     mode: str = "prose"
@@ -383,8 +411,10 @@ class BookSpec:
     # "a-b" range, or null for none. Every stanza on each side must appear
     # exactly once, in order. An original stanza paired with null is a hole
     # (filled and dagger-marked under `fill_missing`). See
-    # pipeline._explicit_stanza_pairs.
-    stanza_pairs: list = field(default_factory=list)
+    # pipeline._explicit_stanza_pairs. For a poem in several divisions, a dict
+    # of such lists keyed by division number ("1", "2", ...), or in the config
+    # the path of a JSON file holding one.
+    stanza_pairs: list | dict = field(default_factory=list)
 
     # Verse with `verse_align: line` only: align blocks of this many lines rather
     # than single lines (0 = single lines). A hexameter epic and its fourteener

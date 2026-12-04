@@ -10,6 +10,9 @@ and its translator, but not what century the poem is from. Add a book to DATA
 when you build one; anything in output/ that is not accounted for here is
 reported as uncovered rather than silently dropped.
 
+It also writes KDP.md: the KDP product description for every catalogued book,
+from kdp_descriptions.yaml, as the HTML KDP's description box takes.
+
     python make_catalogue.py
 """
 import glob
@@ -38,8 +41,6 @@ DATA = {
                              "A minstrel who fought in the ranks sings the Swiss victory over Charles the Bold, in his own Alemannic; Felton's English is from Longfellow's anthology."),
     "kudrun": ("Anonymous", "c. 1230–40", "Arthur Nichols, 1889",
                "A Hegelingen princess abducted and held for years, who endures rather than avenges — the Nibelungenlied's answer poem, and far gentler."),
-    "das-nibelungenlied": ("Anonymous", "c. 1200", "George Henry Needler, 1904",
-                           "Siegfried's murder and Kriemhild's annihilating revenge: the central German heroic epic."),
     "os-lusiadas": ("Luís de Camões", "1572", "Richard Francis Burton, 1880",
                     "Vasco da Gama's voyage to India told as national epic, with the gods of Olympus taking sides."),
     "gerusalemme-liberata-volume-1": ("Torquato Tasso", "1581", "Edward Fairfax, 1600",
@@ -53,12 +54,25 @@ DATA = {
     "cantar-de-mio-cid": ("Anonymous", "c. 1200", "Rose, 1919",
                           "The Cid exiled by his king, winning Valencia and his honour back: Spain's national epic."),
     "the-battle-of-maldon": ("Anonymous", "c. 1000", "James M. Garnett",
-                             "The Old English fragment on Byrhtnoth's defeat by vikings in 991, and the most famous bad decision in the language."),
+                             "The Old English fragment on Byrhtnoth's defeat by vikings in 991, and the most famous bad decision in the language. Superseded by the two-poem volume, and under KDP's 24-page minimum."),
+    "the-battles-of-brunanburh-and-maldon": ("Anonymous", "937; c. 1000", "James M. Garnett, 1889",
+                                             "Both Old English battle poems in one volume: Æthelstan's victory at Brunanburh as the Chronicle sings it, and Byrhtnoth's last stand at Maldon."),
+    "sidonius-letters-and-poems": ("Sidonius Apollinaris", "c. 456–485", "O. M. Dalton, 1915 (letters); machine translation (poems)",
+                                   "All nine books of letters and the 24 poems of the Gallo-Roman aristocrat who became bishop of Clermont as the Western empire fell."),
+    "ausonius-works": ("Decimus Magnus Ausonius", "c. 365–395", "H. G. Evelyn-White, 1919–1921",
+                       "All twenty books of the Bordeaux professor and consul, from the Moselle to the Twelve Caesars, with the Eucharisticus of his grandson Paulinus of Pella."),
+    "latin-biblical-epics": ("Juvencus, Proba, Sedulius, Arator", "c. 330–544",
+                              "John Mason Neale, 1852, with revisions (opening stanzas of Sedulius’s Hymn II); machine translation (remaining passages)",
+                              "The Christian Virgil, from Constantine to Justinian: the Gospels in hexameters, Proba's Virgilian cento, Sedulius' Easter Song, and Arator's Acts of the Apostles."),
+    "apocryphal-new-testament": ("Various (2nd–6th centuries)", "c. 150–600", "M. R. James, 1924",
+                                 "English only. The lost and legendary gospels, acts, epistles and apocalypses of the early Church, with James's own introductions."),
+    "prudentius-poems": ("Prudentius", "c. 392–405", "R. Martin Pope and R. F. Davis, 1905 (Cathemerinon); F. St. John Thackeray, 1890, with revisions (Peristephanon selections); machine translation (remaining passages)",
+                         "The finest Christian poet of antiquity: hymns for every hour of the day, songs for the martyrs, and the Psychomachia, the battle of the Virtues and Vices."),
     "ode-to-plato": ("Marcus Musurus", "1513", "William Roscoe, 1805",
                      "A Homeric ode asking Plato to descend and present his own works to Leo X, prefixed to the Aldine first edition — the high point of Renaissance Greek verse."),
     "life-of-the-black-prince": ("Chandos Herald", "c. 1385", "Pope & Lodge, 1910",
                                  "A verse life of Edward of Woodstock by a herald who served in his household, in Anglo-Norman."),
-    "anabasis": ("Xenophon", "c. 370 BC", "unnamed on the copyright page",
+    "anabasis": ("Xenophon", "c. 370 BC", "Carleton L. Brownson, 1921–22",
                  "Ten thousand Greek mercenaries stranded in Persia march home — the original account of a fighting retreat."),
     "de-bello-gothico": ("Claudian", "402", "Maurice Platnauer, 1922",
                          "Stilicho's defeat of Alaric at Pollentia, written within months of the battle."),
@@ -70,20 +84,14 @@ DATA = {
                    "An invective against the eastern minister Rufinus, with a prologue comparing him to a monster."),
     "in-eutropium": ("Claudian", "399", "Maurice Platnauer, 1922",
                      "A savage attack on Eutropius, the eunuch who became consul — Roman political abuse at its most unrestrained."),
-    "le-rouge-et-le-noir": ("Stendhal", "1830", "Horace B. Samuel, 1916",
-                            "A carpenter's son climbs through seminary and salon by calculation and sincerity in turn, and is destroyed by both."),
-    "notre-dame-de-paris": ("Victor Hugo", "1831", "Isabel F. Hapgood, 1888",
-                            "Quasimodo, Esmeralda and Frollo around the cathedral Hugo wrote the book to save."),
     "le-p-re-goriot": ("Honoré de Balzac", "1835", "Ellen Marriage, 1896",
                        "A retired merchant ruins himself for two daughters who will not be seen with him."),
     "eug-nie-grandet": ("Honoré de Balzac", "1833", "Katharine Prescott Wormeley",
                         "A miser's daughter in provincial Saumur, whose one act of generosity costs her everything."),
-    "buch-der-lieder": ("Heinrich Heine", "1827", "Emma Lazarus, 1887",
-                        "The songbook that became the most-set body of lyric in European music. A selection: ~125 of 227 poems have a Lazarus version."),
+    "buch-der-lieder": ("Heinrich Heine", "1827", "Emma Lazarus, 1881",
+                        "The songbook that became the most-set body of lyric in European music. 117 of 239 poems have a Lazarus version."),
     "les-fleurs-du-mal": ("Charles Baudelaire", "1857", "Cyril Scott, 1909",
-                          "The founding book of Symbolism, prosecuted for obscenity the year it appeared. 55 of 123 poems."),
-    "the-gallic-war": ("Julius Caesar", "c. 51 BC", "McDevitte & Bohn, 1869",
-                       "Caesar's own account of the conquest of Gaul, Book I."),
+                          "The founding book of Symbolism, prosecuted for obscenity the year it appeared. 54 of 159 poems have Scott's English."),
     # ---- machine translation, disclosed on the copyright page ----
     "hesperis": ("Basinio da Parma", "c. 1455", "machine",
                  "Sigismondo Malatesta's wars in 13 Virgilian books: the first large-scale Neo-Latin epic ever finished, never before in English."),
@@ -113,6 +121,8 @@ DATA = {
                           "Der letzte Ritter with Weber's Murtenlied appended: one volume, the Romanzen in machine English and the song in Felton's 1845 ballad."),
     "theuerdank": ("Emperor Maximilian I", "1517", "machine",
                    "The knight Theuerdank rides through a hundred perils laid by three treacherous captains to win his bride: Maximilian's own allegorical romance, famed for its 118 woodcuts."),
+    "theuerdank-fraktur": ("Emperor Maximilian I", "1517", "machine",
+                           "The same edition with the German set in Theuerdank Fraktur, after the type cut for the 1517 printing. PDF only."),
     "la-franciade": ("Pierre de Ronsard", "1572", "machine",
                      "France descended from a surviving son of Hector: the national epic Ronsard abandoned after four books."),
     "la-henriade": ("Voltaire", "1723", "machine",
@@ -125,7 +135,6 @@ DATA = {
 
 # English-only companion editions
 EN_ONLY = {
-    "das-nibelungenlied-en": "das-nibelungenlied",
     "os-lusiadas-en": "os-lusiadas",
     "gerusalemme-liberata-en": "gerusalemme-liberata-volume-1",
     "la-legende-des-siecles-en": "la-legende-des-siecles",
@@ -138,9 +147,13 @@ FACSIMILE = {
                                          "Volume II, same edition."),
 }
 
+# Built, but taken out of the catalogue for now. Their configs, descriptions
+# and files are kept: move a slug back to DATA or EN_ONLY to list it again.
+SHELVED = {"das-nibelungenlied", "das-nibelungenlied-mhg", "das-nibelungenlied-en"}
+
 SCRAPS = {
-    "caesar-b1-la": "Gallic War Book I, untitled run — superseded by `the-gallic-war`.",
-    "the-gallic-war-book-i": "Same text, titled properly. One of four Gallic War iterations.",
+    "caesar-b1-la": "Gallic War Book I, untitled run.",
+    "the-gallic-war-book-i": "Gallic War Book I again, titled. One of four iterations.",
     "gw-book-i-via-ui": "The same again, built through the web UI to check that path.",
     "the-gallic-wars": "**Broken**: pulled the wrong Gutenberg text — page 3 is Ernest Bramah's *Kai Lung's Golden Hours*.",
     "carmina-rhytmica": "Alcuin, 3 pages. A fragment, not a book.",
@@ -180,7 +193,9 @@ def load_configs():
         for b in (doc.get("books") or []):
             if not isinstance(b, dict) or not b.get("title"):
                 continue
-            slug = re.sub(r"[^a-z0-9]+", "-", b["title"].lower()).strip("-")
+            # A config's own `slug:` names its files, so it names it here too:
+            # without it the Fraktur Theuerdank read as a second "theuerdank".
+            slug = b.get("slug") or re.sub(r"[^a-z0-9]+", "-", b["title"].lower()).strip("-")
             got[slug] = {
                 "title": b["title"], "author": b.get("author"),
                 "blurb": (b.get("cover") or {}).get("blurb") or "",
@@ -206,12 +221,20 @@ TITLES = {
     "gerusalemme-liberata-en": "Gerusalemme Liberata",
     "life-of-the-black-prince": "The Life of the Black Prince",
     "the-battle-of-maldon": "The Battle of Maldon",
+    "the-battles-of-brunanburh-and-maldon": "The Battles of Brunanburh and Maldon",
+    "sidonius-letters-and-poems": "The Letters and Poems of Sidonius",
+    "ausonius-works": "The Works of Ausonius, with Paulinus of Pella",
+    "prudentius-poems": "The Poems of Prudentius",
+    "latin-biblical-epics": "The Latin Biblical Epics",
+    "apocryphal-new-testament": "The Apocryphal New Testament",
     "der-letzte-ritter-and-the-murtenlied": "Der letzte Ritter, with the Murtenlied",
     "le-p-re-goriot": "Le Père Goriot",
     "eug-nie-grandet": "Eugénie Grandet",
     "la-legende-des-siecles": "La Légende des siècles",
     "la-legende-des-siecles-en": "La Légende des siècles",
     "das-nibelungenlied-en": "Das Nibelungenlied",
+    "das-nibelungenlied-mhg": "Das Nibelungenlied (Middle High German)",
+    "theuerdank-fraktur": "Theuerdank (Fraktur type)",
     "de-modo-usurarum-liber": "De modo usurarum liber",
     "warsofmarlboroug01tayl-facsimile": "The Wars of Marlborough, Volume I",
     "warsofmarlboroug02tayl-facsimile": "The Wars of Marlborough, Volume II",
@@ -309,6 +332,40 @@ for slug, (author, year, _t, summary) in sorted(mach, key=lambda kv: -pages(kv[0
     A(f"| **{md_escape(t)}** | {md_escape(author)} | {year} | {pages(slug)} "
       f"| {md_escape(summary)} |")
 
+# What was done to the text of the books whose source is a scan or whose English
+# was redone, kept by hand: nothing in a build records it. Update the line when
+# a correction pass changes what a reader would find. (Dated, so a stale line shows.)
+TEXT_STATUS = {
+    "kudrun": "German re-read from the Toronto copy of Bartsch, matched strophe by strophe "
+              "(kudrun_toronto.py); 106 of 1,705 strophes lost and marked; not proofread. (Dec 2026)",
+    "ausonius-works": "Latin: scan debris and scan-shaped word errors repaired (clean_ausonius.py); "
+                      "26 footnote paragraphs removed from the English, most footnotes remain. (Dec 2026)",
+    "anglorum-praelia": "Latin: running heads, marginal notes and page numbers removed, long-s slips repaired "
+                        "(clean_ocland.py); single-word errors remain; English has [...] gaps and dagger-marked "
+                        "machine fill. (Dec 2026)",
+    "der-messias": "English is Egestorff's 1826 verse, OCR with a vote between two readings; word errors remain "
+                   "(misread words remain); 135 'donot'/'eachother' spacing slips fixed in the text "
+                   "(clean_messias.py) but the PDF not yet rebuilt; holes dagger-marked. (Dec 2026)",
+    "parthenopeus": "English newly translated passage by passage (AI-assisted, not checked by a classicist); "
+                    "Latin damaged in places and bracketed in the English. (Dec 2026)",
+    "astronomicon": "English newly translated passage by passage (AI-assisted, not checked by a classicist); "
+                    "Latin OCR-damaged, gaps bracketed. (Dec 2026)",
+    "argonauticon": "English newly translated passage by passage (AI-assisted, not checked by a classicist); "
+                    "printed gaps and the broken-off ending noted. (Dec 2026)",
+    "de-hortis-hesperidum": "English newly translated passage by passage (AI-assisted, not checked by a classicist). (Dec 2026)",
+    "hesperis": "English newly translated passage by passage (AI-assisted, not checked by a classicist). (Dec 2026)",
+}
+A("")
+A("## Text status")
+A("")
+A("What was done to the text of books built from scans, or whose English was redone.")
+A("Page counts are the PDF's own; nothing here is a claim that the text is proofread.")
+A("")
+A("| Work | Pages | Status |")
+A("|---|---:|---|")
+for slug, note in TEXT_STATUS.items():
+    A(f"| **{md_escape(title_of(slug))}** | {pages(slug)} | {md_escape(note)} |")
+
 rr = rhodoman_rows()
 A("")
 A(f"## Laurentius Rhodoman — {len(rr)} books, {sum(r[2] for r in rr):,} pages")
@@ -398,13 +455,97 @@ if over:
 
 # A book built after this script was last touched would otherwise just vanish
 # from the catalogue, which is the one failure a catalogue must not have.
-known = set(DATA) | set(EN_ONLY) | set(FACSIMILE) | set(SCRAPS) | {
+known = set(DATA) | set(EN_ONLY) | set(FACSIMILE) | set(SCRAPS) | SHELVED | {
     s for s, c in CFG.items() if c["author"] == "Laurentius Rhodoman"}
 uncovered = sorted(p.stem for p in OUT.glob("*.pdf")
-                   if not p.name.endswith("-cover.pdf") and p.stem not in known)
+                   if not re.search(r"-cover(-\w+-paper)?$", p.stem) and p.stem not in known)
 if uncovered:
     print(f"\n{len(uncovered)} PDF(s) in output/ are not described in this "
           "script, so they are missing from the catalogue.\n"
           "Add each to DATA (a book) or SCRAPS (not a book):")
     for s in uncovered:
         print(f"  {s}  ({pages(s)} pp)")
+
+
+# ---- KDP.md: the product description for every catalogued book ----------- #
+# Written here because the catalogue is what decides which books exist; the
+# descriptions themselves are authored in kdp_descriptions.yaml.
+KDP_LIMIT = 4000  # characters, HTML included, in KDP's description box
+
+MACHINE_NOTE = ("<b>About the translation.</b> No published English translation of this "
+                "work is available to set beside it, so the English here was made by "
+                "machine for this edition and is disclosed as such on the copyright "
+                "page. It is a reading aid to the original, not a literary translation, "
+                "and will contain errors.")
+RHODOMAN_NOTE = ("<b>About the author.</b> Laurentius Rhodoman (1546–1606), Lutheran "
+                 "schoolmaster and pupil of Michael Neander at Ilfeld, wrote epic, "
+                 "didactic and occasional verse in Homeric Greek and in Latin for most "
+                 "of his life, and edited Quintus of Smyrna and Diodorus. His poems "
+                 "have never been translated; this series prints them from the digital "
+                 "edition at rhodomanologia.de, each with an English version beside the "
+                 "original.")
+
+
+def kdp_html(text):
+    paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+    return "".join(f"<p>{p}</p>" for p in paras)
+
+
+desc = yaml.safe_load((REPO / "kdp_descriptions.yaml").read_text(encoding="utf-8")) or {}
+machine_slugs = {s for s, v in DATA.items() if v[2] == "machine"} | {
+    "la-legende-des-siecles-en"} | {
+    s for s, c in CFG.items() if c["author"] == "Laurentius Rhodoman"}
+rhodoman = {s for s, c in CFG.items() if c["author"] == "Laurentius Rhodoman"}
+
+K = []
+K.append("# KDP descriptions")
+K.append("")
+K.append("Generated by `make_catalogue.py` from `kdp_descriptions.yaml`. Each block is")
+K.append("ready to paste into KDP's description box, which accepts this HTML. The")
+K.append(f"limit is {KDP_LIMIT:,} characters including tags.")
+K.append("")
+missing, long_ = [], []
+for slug in real:
+    t = title_of(slug)
+    entry = desc.get(slug)
+    K.append(f"## {t}")
+    K.append("")
+    K.append(f"`{slug}` · {pages(slug)} pp")
+    K.append("")
+    if entry is None:
+        missing.append(slug)
+        K.append("**No description yet.**")
+        K.append("")
+        continue
+    if isinstance(entry, dict) and entry.get("hold"):
+        K.append(f"**Hold — do not list yet.** {entry['hold']}")
+        K.append("")
+        continue
+    body = kdp_html(entry)
+    if slug in rhodoman:
+        body += f"<p>{RHODOMAN_NOTE}</p>"
+    if slug in machine_slugs and slug != "de-modo-usurarum-liber":
+        body += f"<p>{MACHINE_NOTE}</p>"
+    if slug == "de-modo-usurarum-liber":
+        body += ("<p><b>About the translation.</b> No English translation of this work "
+                 "has ever been published. This English was made by machine and "
+                 "restyled for readability, and is disclosed as such on the copyright "
+                 "page; it will contain errors.</p>")
+    n = len(body)
+    if n > KDP_LIMIT:
+        long_.append((slug, n))
+    K.append(f"{n:,} characters")
+    K.append("")
+    K.append("```html")
+    K.append(body)
+    K.append("```")
+    K.append("")
+unknown = sorted(set(desc) - set(real) - SHELVED)
+(REPO / "KDP.md").write_text("\n".join(K) + "\n", encoding="utf-8")
+print(f"wrote KDP.md - {len(real) - len(missing)} of {len(real)} books described")
+for s_ in missing:
+    print(f"  no KDP description: {s_}")
+for s_, n in long_:
+    print(f"  over KDP's {KDP_LIMIT:,} characters: {s_} ({n:,})")
+for s_ in unknown:
+    print(f"  kdp_descriptions.yaml names a book not in the catalogue: {s_}")

@@ -24,8 +24,11 @@ from . import decorations, fonts
 from .model import FontSpec
 
 BLEED = 0.125
-# Inches of spine per interior page, by paper stock (KDP figures).
-_PAPER_THICKNESS = {"white": 0.002252, "cream": 0.0025, "color": 0.002347}
+# Inches of spine per interior page, by paper stock (KDP figures). Colour is
+# what KDP's cover check actually asks for, 0.00235, not the 0.002347 its
+# calculator tables print: it expected 13.225 in for 415 pages and 13.251 for
+# 426, and 0.002347 falls short of both.
+_PAPER_THICKNESS = {"white": 0.002252, "cream": 0.0025, "color": 0.00235}
 
 # Per-language motif: accent colour + emblem drawing function (set below).
 _MOTIFS: dict[str, dict] = {
@@ -35,6 +38,11 @@ _MOTIFS: dict[str, dict] = {
     "fr": {"name": "French", "color": "#27408b"},     # royal azure
     "de": {"name": "German", "color": "#3d5234"},     # forest/oak green
     "xno": {"name": "Anglo-Norman", "color": "#1e1b18"},  # sable: the Black Prince
+    "it": {"name": "Italian", "color": "#5a4a2c"},
+    "pt": {"name": "Portuguese", "color": "#5a4a2c"},
+    "es": {"name": "Spanish", "color": "#5a4a2c"},
+    "oc": {"name": "Occitan", "color": "#5a4a2c"},
+    "ang": {"name": "Old English", "color": "#5a4a2c"},
 }
 _DEFAULT_MOTIF = {"name": "", "color": "#5a4a2c"}
 
@@ -42,6 +50,8 @@ _DEFAULT_MOTIF = {"name": "", "color": "#5a4a2c"}
 def cover_dimensions(trim, pages: int, paper: str = "white") -> tuple[float, float, float]:
     """Return (full_width_in, full_height_in, spine_in)."""
     tw, th = trim
+    # KDP counts both sides of the last sheet when the manuscript ends on a recto.
+    pages += pages % 2
     spine = max(0.06, pages * _PAPER_THICKNESS.get(paper, 0.002252))
     full_w = 2 * BLEED + 2 * tw + spine
     full_h = 2 * BLEED + th
@@ -230,15 +240,125 @@ def _feathers(c, cx, cy, size, color):
     c.restoreState()
 
 
+def _jerusalem_cross(c, cx, cy, size, color):
+    """A cross potent between four small crosses: the arms of the crusader
+    Kingdom of Jerusalem (Tasso)."""
+    c.setFillColor(color)
+    u = size * 0.42 / 5.0                  # the device spans -5u..5u
+
+    def bar(x0, y0, x1, y1):
+        c.rect(cx + x0 * u, cy + y0 * u, (x1 - x0) * u, (y1 - y0) * u,
+               fill=1, stroke=0)
+
+    bar(-0.65, -5, 0.65, 5)                # the great cross
+    bar(-5, -0.65, 5, 0.65)
+    for s in (-1, 1):                      # its potent ends
+        bar(-1.9, s * 5 - (s > 0) * 0.9, 1.9, s * 5 + (s < 0) * 0.9)
+        bar(s * 5 - (s > 0) * 0.9, -1.9, s * 5 + (s < 0) * 0.9, 1.9)
+    for qx in (-1, 1):                     # a small cross in each quarter
+        for qy in (-1, 1):
+            mx, my = qx * 2.85, qy * 2.85
+            bar(mx - 0.3, my - 1.2, mx + 0.3, my + 1.2)
+            bar(mx - 1.2, my - 0.3, mx + 1.2, my + 0.3)
+
+
+def _armillary(c, cx, cy, size, color):
+    """An armillary sphere, the emblem of Manuel I and of Portugal's arms:
+    the age of the voyages (Portuguese)."""
+    c.saveState()
+    c.setStrokeColor(color)
+    R = size * 0.40
+    c.setLineWidth(max(1.0, size * 0.028))
+    c.circle(cx, cy, R, stroke=1, fill=0)                    # the meridian
+    c.setLineWidth(max(0.7, size * 0.016))
+    c.ellipse(cx - R, cy - R * 0.22, cx + R, cy + R * 0.22)  # the equator
+    c.ellipse(cx - R * 0.3, cy - R, cx + R * 0.3, cy + R)    # the colure
+    c.line(cx, cy - R * 1.15, cx, cy + R * 1.15)             # the axis
+    # The ecliptic: a broad band set aslant, which is what makes the sphere
+    # read as one and not as a globe. Its edges are offset, not nested, so the
+    # band keeps its width to the rim. The tropics are left out: at cover size
+    # they turned the sphere to a ball of string.
+    c.translate(cx, cy)
+    c.rotate(-24)
+    for d in (-0.07, 0.07):
+        c.ellipse(-R * 0.93, R * (d - 0.24), R * 0.93, R * (d + 0.24))
+    c.restoreState()
+
+
+EMBLEM_ART_DIR = Path(__file__).resolve().parent.parent / "assets" / "emblems"
+
+
+def _picture(name):
+    """A picture in place of a drawn emblem: assets/emblems/<name>.jpg (written
+    by fetch_cover_art.py), cut to a circle under a fine rule. Drawn in its own
+    ink, so a style that reverses its emblem out of the accent leaves it as it
+    is."""
+    def draw(c, cx, cy, size, color):
+        path = EMBLEM_ART_DIR / f"{name}.jpg"
+        if not path.exists():
+            raise FileNotFoundError(f"{path} is missing: run python fetch_cover_art.py")
+        # In the plate this falls just inside the roundel's inner ring, which
+        # sits at size / 1.15 less four points; elsewhere the rule is its own.
+        r = size * 0.80
+        c.saveState()
+        p = c.beginPath()
+        p.circle(cx, cy, r)
+        c.clipPath(p, stroke=0, fill=0)
+        c.drawImage(str(path), cx - r, cy - r, 2 * r, 2 * r)
+        c.restoreState()
+        c.saveState()
+        c.setStrokeColor(color)
+        c.setLineWidth(0.8)
+        c.circle(cx, cy, r + 1.2, stroke=1, fill=0)
+        c.restoreState()
+    return draw
+
+
 _EMBLEMS = {"la": _laurel, "grc": _meander, "el": _meander, "fr": _fleur, "de": _oak,
-            "xno": _feathers}
+            "xno": _feathers, "pt": _armillary}
+# Emblems a book can ask for by name (cover: {emblem: ...}) when its language's
+# own says nothing about it, or the language has none: the drawn ones, and
+# every picture fetch_cover_art.py has written.
+_DRAWN_EMBLEMS = {"laurel": _laurel, "meander": _meander, "fleur": _fleur, "oak": _oak,
+                  "feathers": _feathers, "armillary": _armillary,
+                  "jerusalem": _jerusalem_cross}
+PICTURES = sorted(p.stem for p in EMBLEM_ART_DIR.glob("*.jpg"))
+NAMED_EMBLEMS = {**_DRAWN_EMBLEMS, **{name: _picture(name) for name in PICTURES}}
+# A picture's back cover carries a drawn emblem -- at that size and over the
+# blurb a portrait crowds the text. The language's own, unless the book's
+# subject has a better one.
+_PICTURE_BACKS = {"godfrey": _jerusalem_cross}
+# Codes other sources use for a language the tables know by another: Perseus
+# tags its Latin "lat".
+_LANG_ALIASES = {"lat": "la"}
+# Which books carry which picture, by slug: assets/emblems/books.yaml.
+_BOOK_EMBLEMS: dict | None = None
 
 
-def _motif_for(src_lang: str, accent: str | None) -> dict:
-    m = dict(_MOTIFS.get(src_lang, _DEFAULT_MOTIF))
+def emblem_for(slug: str | None) -> str | None:
+    """The emblem assets/emblems/books.yaml gives this book, if any."""
+    global _BOOK_EMBLEMS
+    if _BOOK_EMBLEMS is None:
+        import yaml
+        path = EMBLEM_ART_DIR / "books.yaml"
+        _BOOK_EMBLEMS = {}
+        if path.exists():
+            _BOOK_EMBLEMS = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return _BOOK_EMBLEMS.get(slug)
+
+
+def _motif_for(src_lang: str, accent: str | None, emblem: str | None = None) -> dict:
+    lang = _LANG_ALIASES.get(src_lang, src_lang)
+    m = dict(_MOTIFS.get(lang, _DEFAULT_MOTIF))
     if accent:
         m["color"] = accent
-    m["emblem"] = _EMBLEMS.get(src_lang)
+    if emblem and emblem not in NAMED_EMBLEMS:
+        raise ValueError(f"unknown cover emblem {emblem!r}; "
+                         f"choose from {sorted(NAMED_EMBLEMS)}")
+    m["emblem"] = NAMED_EMBLEMS[emblem] if emblem else _EMBLEMS.get(lang)
+    m["back_emblem"] = m["emblem"]
+    if emblem in PICTURES:
+        m["back_emblem"] = _PICTURE_BACKS.get(emblem) or _EMBLEMS.get(lang)
     return m
 
 
@@ -1017,7 +1137,8 @@ def stamp_signum(cover_pdf: str, interior_pdf: str, *, logo: str = "auto",
 def _draw_back(c, x0, y0, tw, th, *, blurb, motif, font, accent, ink, publisher):
     _ornament_frame(c, x0, y0, tw, th, accent, 0.45 * inch)
     cx = x0 + tw / 2.0
-    _draw_emblem(c, motif, cx, y0 + th - 1.5 * inch, 0.95 * inch)
+    _draw_emblem(c, {**motif, "emblem": motif.get("back_emblem")},
+                 cx, y0 + th - 1.5 * inch, 0.95 * inch)
     if blurb:
         style = ParagraphStyle("blurb", fontName=font[0], fontSize=12.5,
                                leading=18, alignment=TA_CENTER, textColor=ink)
@@ -1038,7 +1159,8 @@ def render_cover(out_path: str, *, style: str = DEFAULT_COVER_STYLE,
                  font_spec: FontSpec | None = None, background: str = "#f4ead5",
                  accent: str | None = None, blurb: str = "",
                  publisher: str = "", edition_line: str | None = None,
-                 spine_logo: str | None = "auto") -> tuple[str, tuple]:
+                 spine_logo: str | None = "auto",
+                 emblem: str | None = None) -> tuple[str, tuple]:
     full_w, full_h, spine = cover_dimensions(trim, pages, paper)
     W, H = full_w * inch, full_h * inch
     font = fonts.register(font_spec.family if font_spec else None,
@@ -1048,7 +1170,7 @@ def render_cover(out_path: str, *, style: str = DEFAULT_COVER_STYLE,
     # Opened in the cover's own font: ReportLab otherwise writes Helvetica into
     # the page as its default, unembedded, and KDP rejects a cover for that.
     c = canvas.Canvas(out_path, pagesize=(W, H), initialFontName=font[0])
-    motif = _motif_for(src_lang, accent)
+    motif = _motif_for(src_lang, accent, emblem)
     accent_color = HexColor(motif["color"])
     ink = HexColor("#241f1a")
     bg = HexColor(background)
@@ -1082,7 +1204,8 @@ def render_ebook_cover(out_path: str, *, style: str = DEFAULT_COVER_STYLE,
                        title: str, author: str, src_lang: str,
                        tgt_lang: str, trim, font_spec: FontSpec | None = None,
                        background: str = "#f4ead5", accent: str | None = None,
-                       dpi: int = 400, edition_line: str | None = None) -> str:
+                       dpi: int = 400, edition_line: str | None = None,
+                       emblem: str | None = None) -> str:
     """Render just the front-cover panel (no spine/back/bleed) as a PNG, for EPUB.
 
     Reuses _draw_front so the ebook cover matches the print wraparound's
@@ -1101,7 +1224,7 @@ def render_ebook_cover(out_path: str, *, style: str = DEFAULT_COVER_STYLE,
                           {"regular": getattr(font_spec, "regular", None),
                            "italic": getattr(font_spec, "italic", None),
                            "bold": getattr(font_spec, "bold", None)} if font_spec else None)
-    motif = _motif_for(src_lang, accent)
+    motif = _motif_for(src_lang, accent, emblem)
     accent_color = HexColor(motif["color"])
     ink = HexColor("#241f1a")
     bg = HexColor(background)

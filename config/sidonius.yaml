@@ -1,0 +1,61 @@
+# Sidonius Apollinaris (c. 430-c. 486): the nine books of Letters, then the
+# 24 Poems. Volume I of the late-antique set (II: Ausonius and the Christian
+# Latin poets; III: the New Testament Apocrypha, English only).
+#
+# Latin: The Latin Library (Luetjohann's MGH text, 1887).
+# Letters in English: O. M. Dalton, The Letters of Sidonius (Oxford, 1915), as
+# transcribed by Roger Pearse on tertullian.org. Both sides number every letter
+# and every section, so fetch_sources.py pairs them section by section and the
+# aligner only works inside one section (17 letters whose numbering differs go
+# whole).
+# Poems in English: machine translation with a local LLM (qwen3.8:27b through
+# Ollama), a sentence at a time -- it beat the latin repo's NLLB models clearly
+# against a Loeb reference (eval_mt.py). W. B. Anderson's Loeb (1936) is the only full English,
+# and it cannot be shown to be out of copyright (no renewal is on record, but
+# it was published in London as well, which may have restored it in 1996).
+#
+#   python fetch_sources.py sidonius
+#   python make_book.py config/sidonius.yaml
+
+books:
+  - title: "The Letters and Poems of Sidonius"
+    slug: sidonius-letters-and-poems
+    author: "Sidonius Apollinaris"
+    src_lang: la
+    tgt_lang: en
+    pairs_path: "input/sidonius.json"
+    mt_model: "ollama:qwen3.8:27b"
+    mode: prose
+    # LaBSE inside each section; `auto` would load the MT model just to score.
+    aligner: embed
+    restyle: false
+    first: src
+    trim: [6.0, 9.0]
+    translation_pd_confirmed: true
+    translation_source_note: "Letters: O. M. Dalton, The Letters of Sidonius, 2 vols (Oxford: Clarendon Press, 1915) — public domain. Poems: machine translation made for this edition."
+    font: Cardo
+    decorations:
+      margin: corners
+      chapter: classical
+      color: "#6b2a2a"
+    copyright:
+      publisher: "Houser Classics"
+      holder: "Joey Houser"
+      year: 2026
+      isbn: ""
+      translator: "O. M. Dalton (Letters)"
+      rights: >-
+        This edition's typography, arrangement, and design are copyright
+        &copy; 2026 Joey Houser. The Latin text of Sidonius is in the public
+        domain; it is set from The Latin Library's text of Christian
+        Luetjohann's edition (Berlin, 1887). The English translation of the
+        Letters by O. M. Dalton (1915) is in the public domain; it is set from
+        Roger Pearse's transcription, with Dalton's notes and page numbers
+        omitted. This edition uses machine translation for the poems, produced
+        with a locally run language model (Qwen 3.8, 27B), with selected
+        editorial corrections. This edition supplies the English poem titles.
+    cover:
+      style: band
+      paper: cream
+      blurb: "Sidonius Apollinaris — poet, prefect of Rome, and at the last bishop of Clermont as the Visigoths closed in — watched the Western empire come apart from the inside. His nine books of letters give late Roman Gaul in its own words: dinners with Gothic kings, country villas, elections of bishops, a city under siege. His poems are the panegyrics he spoke before three emperors, wedding songs, and verses for friends. The Latin throughout, with O. M. Dalton's translation of the letters (1915) and a new rendering of the poems."
+    epub: true

@@ -1,0 +1,157 @@
+# Hand corrections to the machine translation of input/sidonius.json (the
+# poems with no published translation), from the proofread report's flags.
+# See pipeline._apply_mt_fixes.
+
+- latin: "ducebant olidae marem capellae;"
+  english: "the rank-smelling she-goats led the he-goat;"
+
+- latin: "lutea depressus comebat tempora pecten."
+  english: "His combed hair shed saffron, and a comb, pressed down by his bent arm, dressed his yellow temples."
+
+- latin: illic te posito pugnabat ponte sub ipso
+  english: There, with you in position, Majorian fought on horseback beneath the bridge
+    itself. As it happened, on a nearby hill by the riverbank a barbarian wedding
+    rang out, and a young bride, her hair fair like her bridegroom’s, was marrying
+    amid Scythian dances.
+- latin: orbem sat potuit
+  english: Gaul might have brought its own strength to bear while Maximus seized the
+    panic-stricken city. She could have held the world, had she rebuilt all her dominion
+    under your leadership. Everyone knows which of us stirred up the fields of Belgica,
+    the Armorican coast, and the wrath of the Goths. In those great wars we yielded
+    to you, illustrious man.
+- latin: ast haec Teutonicas cruenta pugnas
+  english: Recently you rode swiftly to Phocaean Marseille and the Sextian baths,
+    two cities illustrious for their inscriptions and battles and the triumphs of
+    two consuls. The former saw Julian warfare and the fury of a naval battle under
+    Brutus. The latter was bloodied by battles against the Teutons and saw Marius
+    stand victorious as the Cimbrian fell.
+- latin: tumulis solidatas vita favillas, –
+  english: You also bade the ashes of the righteous rise with you for a time, when
+    salvation came swiftly bursting into their long-closed dwellings and life, poured
+    suddenly into them, shook the compacted ashes from their tombs. Grant me to praise
+    your Faustus and to give thanks that I am glad still to owe. Great priest, this
+    lyre of mine sings of you, though its plectrum is unequal to the task.
+
+- latin: valeat divisio regni
+  english: Fortunate enough to share Rome’s triumphs, we complain no longer. Farewell
+    to the division of the empire.
+- latin: currum Curii superare, Metelle
+  english: Nor you, Metellus, who managed to surpass Curius’s triumphal chariot by
+    parading a multitude of elephants before us, when the hulking dark herd hid the
+    white team and the procession concealed the man whose triumph it was.
+- latin: quartum post Ithacam redire lustrum
+  english: But even the volume of Smyrna tells too little of the man who came back
+    to his native Ithaca after four five-year spans.
+
+- latin: aggere composito statuunt ac torque coronant
+  english: The nobles rush together. With the soldiers surrounding him, they set him
+    on a mound they have raised, crown the reluctant man with a soldier’s torque,
+    and give him the emblems of sovereignty.
+- latin: mersabat pandas tempestas texta carinas
+  english: Here the folds billowed with artful effect, and in the unreal swell a woven
+    storm sank the curving hulls.
+- latin: et pro dimisso tantum pallere marito
+  english: Lynceus alone escaped, saved by Hypermestra’s kindness. You might see her
+    scarcely afraid for herself and pale only for the husband she had let go.
+- latin: laeta relaxatae fiant vineta catenae
+  english: Free your captives here, and along the ridges of the castle let the chains
+    you loosen become flourishing vineyards.
+
+- latin: 'sic loquitur natura deos: constantis Iuli'
+  english: Whenever Lucina delivers a child such as this, the order of the elements
+    gives way and strange events vouch for the reign to come. Thus nature announces
+    that blessed gods have come. Gentle flames once licked the tender locks of steadfast
+    Iulus;
+- latin: Francus Germanum primum Belgamque secundum
+  english: The Frank was laying low both Upper Germany and Belgica Secunda. You, fierce
+    Alamann, drank from the Rhine on Roman banks, proud to be either citizen or conqueror
+    on both sides. Seeing whole tracts of land lost, the emperor Maximus chose you,
+    Avitus, his one resource in the crisis, as master of foot and horse. News of the
+    office found you farming, as you happened to be working with the bent hoe
+- latin: claruit ut primum nomen venientis Aviti
+  english: A Goth happened then to be hammering a reheated blade into shape and sharpening
+    his sword on a stone. Eager for the trumpets to blaze, he was ready to bury the
+    earth in slaughter and leave his enemy unburied. But as soon as the name of the
+    approaching Avitus rang out, he cried, “The war is over. Give us back our ploughs.”
+- latin: sed nec centimeter Terentianus
+  english: You will read here no Gaetulicus, Marsus, Pedo, Silius or Tibullus, nor
+    the honeyed verse that Sulpicia’s playful Thalia wrote for her Calenus, nor the
+    severity of Persius or charm of Propertius, nor even Terentianus with his hundred
+    meters.
+- latin: Hippodame ceras, cygno Iove nata coronam
+  english: Had he lived in their day, the Lemnian woman would have given him her kingdom,
+    the Cretan her thread for the labyrinth, Alcestis her life, Circe her herbs, Calypso
+    her apples, Scylla her locks, Atalanta her swift feet, Medea her frenzy, Hippodame
+    her wax, and the daughter of Jupiter in swan form her crown;
+
+- latin: Phoebigenam sese gaudebat haberi
+  english: Alexander the Great and Augustus alike are said to have been conceived
+    by a serpent god. They divided Phoebus and Jupiter between them. One sought his
+    father near the Cinyphian Syrtis. The other, on the strength of the marks on his
+    mother, delighted in being called Phoebus’s son, boasting of the Epidaurian tokens
+    of the healing god’s serpent.
+- latin: caesis milibus ante cum ducentis
+  english: His savagery was still untamed then, when, after two hundred thousand had
+    been slain, he was driven into the narrows of a Scythian valley and came to the
+    wineskin of the bereaved Tomyris.
+
+- latin: solidumque rotis transvecta per Histrum
+  english: Their missiles bring certain death, and their fury has learned to do wrong
+    with a stroke that never misses. These people burst forth without warning, crossed
+    the frozen Danube in their wagons, and cut wheel ruts into its waters.
+- latin: transfudi Attalicum male credula testamentum
+  english: I yielded the ancient Aetolians and the fields of the Achelous. In misplaced
+    trust I handed over Attalus’s bequest. You hold Epirus, and you know to whom Pyrrhus
+    owes it. I watch you extend your laws to Illyricum and the lands of Macedon. You
+    too, Paulus, have descendants.
+- latin: trepidante fuga mare pallidus intrat
+  english: As soon as the Vandal turns his back and flees, slaughter takes the place
+    of battle. They are cut down indiscriminately across the fields, and even a coward
+    performs deeds of valor. Pale in his headlong flight, the horseman plunges into
+    the sea, makes for the ships, and in a shameful swim reaches a boat. So it was
+    once at Pyrrhus’s third battle, when Dentatus pressed him after thousands had
+    fallen and scarcely the wreckage of his shattered fleet
+- latin: pacisque simul rex verba poposcit
+  english: 'When the honored poverty of the elders assembled in council and the king
+    asked him to speak of peace, the general said: “I confess that I had hoped to
+    enjoy the rest I had earned, secure on my native fields, after holding three military
+    commands and then attaining the lofty prefecture as my fourth office.”'
+- latin: patri, qua consul et idem Agricolam contingat avum
+  english: So, imitating her great-grandfather’s stiff ceremonial robes, she prepares
+    an embroidered toga for her father. In it he too may become consul and equal her
+    grandfather Agricola, and teach his grandchildren to add the fasces of their grandfather
+    to those of their great-great-grandfather.
+
+- latin: fatorum currente rota
+  english: As the wheel of fate turned, he was to learn what awaited a landowner and
+    what habits civil law fosters, so that he would bring more than a soldier’s skill
+    to the throne. The young veteran at once hung up his arms and made the hungry,
+    barren soil fruitful with his ploughshare. So once, Rome, when a truce gave your
+    trumpets a brief rest, you turned your fields beneath a consul bent to the work.
+    His strong left hand, which had followed the eagles, now guided
+- latin: stivam post aquilas
+  english: the plough-handle, while the triumphal robe hung beside a humble hearth
+    and drank in the smoke of the victorious ploughman.
+- latin: hic tu vix armis positis iterum arma retractas
+  english: Here you scarcely lay down your arms before you take them up again. So
+    the Thracian women fill the frosts of the Cicones with Bacchic revels. Whether
+    in the fields of the Strymon, through Rhodope, or where cloud-covered Ismarus
+    rolls the Hebrus down from its northern crags to the sea, the wandering band gives
+    itself to sleep when the weary rites fall quiet and the double-piped flute falls
+    silent.
+- latin: vix requies, iam ponte ligant
+  english: Their rest is brief. Already they join together again. The inspired Bacchant
+    whirls her thyrsus and, bristling in her spotted eastern fawnskin, rouses the
+    Odrysian initiates to the languid beat of drums.
+- latin: Phoebe, peragrato tandem visurus
+  english: 'Phoebus, after traversing the world you will at last see a rival you can
+    bear. Give your light to the sky, for this man is enough for the earth. Let the
+    zodiac, which Atlas of Marmarica bears on his head, boast no longer of its stars:
+    he has stars of his own. Just as the stars shine again after setting, Rome shines
+    through adversity. From her birth it has been her lot to grow through misfortune.
+    Now she will rise with her emperor as consul. Senators, you are surely glad to
+    see the fasces joined'
+- latin: vos iuvat et sociam sceptris mandasse curulem
+  english: 'and to have entrusted a curule chair to the man who bears the scepter.
+    Believe me, you will give him more: a triumphal chariot. Two-faced Janus, bind
+    up the hair of both your heads and crown yourself with a double laurel.'

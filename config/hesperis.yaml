@@ -1,10 +1,14 @@
-# Basinio da Parma, Hesperis (c. 1455), 13 books, Latin with a machine English.
+# Basinio da Parma, Hesperis (c. 1455), 13 books, Latin with a new English prose rendering.
 #
 # No translation exists in the public domain (Smets's annotated English with
-# facing Latin is forthcoming from Brill), so the English is generated with the
-# latin repo's fine-tuned NLLB model and disclosed as such. The Latin is
-# Drudi's 1794 Rimini edition, from Google's own OCR text layer of the print;
-# python fetch_basinio.py writes input/hesperis_la.txt from the PDF.
+# facing Latin is forthcoming from Brill). The English is a new translation made
+# for this edition by Claude, passage by passage (~12 Latin lines against one
+# English paragraph); the earlier NLLB machine English was badly wrong and was
+# dropped. The Latin is Drudi's 1794 Rimini edition, from Google's own OCR text
+# layer of the print; python fetch_basinio.py writes input/hesperis_la.txt from
+# the PDF, and python fetch_hesperis_pairs.py pairs it with input/hesperis_en.txt
+# into input/hesperis_pairs.json. The translation has not had an independent
+# human check, and the Latin has not been proofread.
 #
 # Run with:  python make_book.py config/hesperis.yaml
 
@@ -13,10 +17,10 @@ books:
     author: "Basinio da Parma"
     src_lang: la
     tgt_lang: en
-    src_path: "input/hesperis_la.txt"
+    pairs_path: "input/hesperis_pairs.json"
     mode: verse
-    translate: true
-    translate_by: sentence   # NLLB reads sentences; one line at a time it gets half a clause
+    translation_pd_confirmed: true
+    translation_source_note: "New English translation made for this edition; not a published human translation."
     first: src
     trim: [6.0, 9.0]
     font: Cardo
@@ -35,9 +39,11 @@ books:
         &copy; 2026 Joey Houser. The Latin text of Basinio da Parma
         (c. 1425&ndash;1457) is in the public domain; it is set from Lorenzo
         Drudi's 1794 Rimini edition, from machine-read text that has not been
-        proofread. The English is a machine translation made for this
-        edition, not a published human translation, and will contain errors.
+        proofread. The English is a new prose translation made for this
+        edition with the help of an AI model (Claude), passage by passage. It
+        has not been checked by a classicist and will contain errors; the
+        Latin is the authority.
     cover:
       paper: white
-      blurb: "Basinio da Parma's Hesperis, a Latin epic of the Florentine war of 1452&ndash;53 and its hero Sigismondo Malatesta, in thirteen books &mdash; the Latin of Drudi's 1794 edition with a machine English translation."
+      blurb: "Basinio da Parma's Hesperis, a Latin epic of the Florentine war of 1452&ndash;53 and its hero Sigismondo Malatesta, in thirteen books &mdash; the Latin of Drudi's 1794 edition, each passage followed by a new English prose translation."
     epub: true

@@ -36,7 +36,7 @@ except ImportError:  # pragma: no cover - exercised by test_epub_optional
 
 from . import decorations, fonts
 from .model import Chapter, CopyrightSpec, DecorSpec, FontSpec
-from .render_pdf import _esc, _lang_name, copyright_text
+from .render_pdf import _esc, _lang_name, copyright_text, title_label
 
 
 def _font_files(family: str | None) -> dict[str, str] | None:
@@ -93,6 +93,7 @@ body {{ font-family: {body_family}; }}
 h1.chapter-title {{ text-align: center; font-size: 1.4em; margin: 1.4em 0 0.2em; }}
 hr.orn-rule {{ width: 35%; margin: 1.2em auto; border: none; border-top: 1px solid {decor.color}; }}
 p.src {{ margin: 0 0 0.15em 0; text-align: justify; }}
+p.src.note {{ font-size: 0.85em; margin: 0 1em 0.5em 1em; }}
 p.rubric {{ margin: 0.9em 1.5em 0.6em 1.5em; text-align: center; font-style: italic; }}
 figure.plate {{ margin: 0.8em 0 1em 0; text-align: center; }}
 figure.plate img {{ height: auto; }}
@@ -164,7 +165,10 @@ def _music_html(book: epub.EpubBook, image_paths: list[str], caption: str, uid_p
 
 def _bead_html(bead, first: str, opener: bool) -> str:
     if getattr(bead, "heading", False):
-        return f'<p class="rubric">{_esc(bead.src_text)}</p>'
+        lines = [bead.src_text, bead.tgt_text]
+        if first == "tgt":
+            lines.reverse()
+        return "\n".join(f'<p class="rubric">{_esc(t)}</p>' for t in lines if t)
     # Both sides, for the reason given in render_pdf._render_bead.
     def _side(segs: list[str], joined: str) -> str:
         if not getattr(bead, "lines", False):
@@ -174,6 +178,8 @@ def _bead_html(bead, first: str, opener: bool) -> str:
     src_txt = _side(bead.src, bead.src_text)
     tgt_txt = _side(bead.tgt, bead.tgt_text)
     src_cls = "src opener" if opener else "src"
+    if getattr(bead, "note", False):
+        src_cls = "src note"
     tgt_cls = "tgt opener" if opener else "tgt"
     parts = []
     if first == "tgt":
@@ -216,8 +222,12 @@ def render(
     book = epub.EpubBook()
     book.set_identifier(f"book-creator-{fonts.normalize(title)}-{fonts.normalize(author)}")
     book.set_title(title)
-    book.set_language(tgt_lang)
-    book.add_metadata("DC", "language", src_lang)
+    has_src = any(b.src for chapter in chapters for b in chapter.beads)
+    has_tgt = any(b.tgt for chapter in chapters for b in chapter.beads)
+    primary_lang = src_lang if has_src and not has_tgt else tgt_lang
+    book.set_language(primary_lang)
+    if has_src and has_tgt and src_lang != tgt_lang:
+        book.add_metadata("DC", "language", src_lang)
     book.add_author(author)
 
     has_cover = bool(cover_image_path and Path(cover_image_path).exists())
@@ -239,12 +249,12 @@ def render(
     docs: list[epub.EpubHtml] = []
 
     # --- Title page ---
-    edition_label = edition_line or f"{src_lang.upper()} &ndash; {tgt_lang.upper()} Parallel Edition"
+    edition_label = edition_line or _esc(title_label(src_lang, tgt_lang, chapters))
     title_html = (
         f'<div class="titlepage"><h1>{_esc(title)}</h1>'
         f'<p>{_esc(author)}</p><p>{edition_label}</p></div>'
     )
-    title_doc = epub.EpubHtml(title=title, file_name="title.xhtml", lang=tgt_lang)
+    title_doc = epub.EpubHtml(title=title, file_name="title.xhtml", lang=primary_lang)
     title_doc.content = title_html
     title_doc.add_item(css_item)
     book.add_item(title_doc)
@@ -256,7 +266,7 @@ def render(
                                      src_lang=src_lang, translation_note=translation_note)
         body = "".join(f"<p>{p}</p>" for p in paras)
         body += "".join(f"<p>{t}</p>" for t in tail)
-        cr_doc = epub.EpubHtml(title="Copyright", file_name="copyright.xhtml", lang=tgt_lang)
+        cr_doc = epub.EpubHtml(title="Copyright", file_name="copyright.xhtml", lang=primary_lang)
         cr_doc.content = f'<div class="copyright">{body}</div>'
         cr_doc.add_item(css_item)
         book.add_item(cr_doc)
@@ -308,7 +318,7 @@ def render(
                 parts.append(_music_html(book, ch.music_images, ch.music_caption, f"music-{idx}"))
 
             fname = f"chap_{idx:04d}.xhtml"
-            doc = epub.EpubHtml(title=ch.title or f"Chapter {idx}", file_name=fname, lang=tgt_lang)
+            doc = epub.EpubHtml(title=ch.title or f"Chapter {idx}", file_name=fname, lang=primary_lang)
             doc.content = "\n".join(parts)
             doc.add_item(css_item)
             book.add_item(doc)

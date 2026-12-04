@@ -33,6 +33,9 @@ input/pere_goriot_*.txt
 input/eugenie_grandet_*.txt
 # Fetched by fetch_sources.py, which reproduces them byte for byte.
 input/parzival_mhg.txt
+input/nibelungen_mhg.txt
+input/nibelungen_needler_en.txt
+input/nibelungen_pairs.json
 input/henriade_fr.txt
 input/messias_de.txt
 input/lusiadas_en.txt
@@ -40,6 +43,8 @@ input/gerusalemme_it.txt
 input/gerusalemme_en.txt
 input/maldon_ang.txt
 input/maldon_en.txt
+input/battles_ang.txt
+input/battles_en.txt
 input/africa_la.txt
 input/pontano_urania_la.txt
 input/pontano_parthenopeus_la.txt
@@ -59,3 +64,6 @@ cache/latin_vocab.tsv
 # Rhodoman: the site (rhodomanologia.de) states no licence, so its text is not redistributed.
 # python fetch_rhodoman.py regenerates it from cache/rhodoman/html/.
 input/rhodoman/
+
+# secrets
+.env

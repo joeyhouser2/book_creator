@@ -1,15 +1,20 @@
-# Anastasius Grün, Der letzte Ritter (1830), German with a machine-made English.
+# Anastasius Grün, Der letzte Ritter (1830), German with John Osborne Sargent's English (1871).
 #
-# No English translation exists in the public domain that I could find, so the
-# English is generated and disclosed as such on the copyright page. The German is
-# Projekt Gutenberg-DE's transcription of the 7th edition (Stuttgart 1830s):
-# a verse preface and 19 Romanzen on the life of Maximilian I, in 1,520
-# four-line stanzas. python fetch_letzte_ritter.py writes
-# input/letzte_ritter_de.txt (the author's prose notes are dropped).
+# The German is Projekt Gutenberg-DE's transcription of the 7th edition (Stuttgart
+# 1830s): a verse preface and 19 Romanzen on the life of Maximilian I, in 760
+# four-line stanzas. python fetch_letzte_ritter.py writes input/letzte_ritter_de.txt
+# (the author's prose notes are dropped).
 #
-# Sentence by sentence, because the sentences run across the rhymed lines.
+# The English is "The Last Knight", translated by John Osborne Sargent (Boston:
+# Ticknor and Fields, 1871), public domain, read from the Cornell scan on
+# archive.org (python fetch_letzte_ritter_en.py -> input/letzte_ritter_en.txt; the
+# Boston Public Library scan is a second reading for words the first garbles).
+# This replaces a machine translation. Sargent gives Romanzen 3 to 20 nearly stanza for
+# stanza (abridging a little, mostly in the last two) and not the verse preface or
+# the dedication. The German with no English beside it is machine translated, marked
+# with a dagger and disclosed (fill_missing), as in the Murten and Ocland volumes.
 #
-#   python fetch_letzte_ritter.py && python make_book.py config/letzte_ritter.yaml
+#   python fetch_letzte_ritter.py && python fetch_letzte_ritter_en.py && python make_book.py config/letzte_ritter.yaml
 
 translators:
   de:
@@ -30,9 +35,16 @@ books:
     src_lang: de
     tgt_lang: en
     src_path: "input/letzte_ritter_de.txt"
+    tgt_path: "input/letzte_ritter_en.txt"
     mode: verse
-    translate: true
-    translate_by: sentence
+    # Stanza against stanza: Sargent reorders clauses inside a stanza, so lines do not
+    # pair, but he keeps stanza boundaries and gives almost every German stanza.
+    # An original stanza with no English beside it is a hole (fill_missing below).
+    verse_align: stanza
+    aligner: embed
+    fill_missing: true
+    translation_pd_confirmed: true
+    translation_source_note: "John Osborne Sargent, The Last Knight (Boston: Ticknor and Fields, 1871) — public domain."
     first: src
     trim: [6.0, 9.0]
     font: OldStandard
@@ -46,15 +58,24 @@ books:
       holder: "Joey Houser"
       year: 2026
       isbn: ""
+      translator: "John Osborne Sargent (1871)"
+      source: "Projekt Gutenberg-DE (German); archive.org, Cornell University Library (English)"
       rights: >-
         This edition's typography, arrangement, and design are copyright
         &copy; 2026 Joey Houser. <i>Der letzte Ritter</i> (1830) by Anastasius
-        Grün (Anton Alexander, Count von Auersperg, 1806&ndash;1876) is in the
+        Gr&uuml;n (Anton Alexander, Count von Auersperg, 1806&ndash;1876) is in the
         public domain; the German is set from the transcription at Projekt
-        Gutenberg-DE, and the author's prose notes are omitted. The English is a
-        machine translation made for this edition, not a published human
-        translation, and will contain errors.
+        Gutenberg-DE, and the author's prose notes are omitted. The English is
+        John Osborne Sargent's verse translation, <i>The Last Knight</i> (Boston:
+        Ticknor and Fields, 1871), also in the public domain, set from a scan by
+        machine reading that has not been proofread, so single words may be
+        misread. Sargent translated Romanzen 3 to 20, nearly stanza for stanza
+        (abridging a little, mostly in the last two), and not the verse preface
+        or the dedication.
+        Where the German has no English from Sargent beside it, the English is a
+        machine translation made for this edition, marked with a dagger
+        (&dagger;), and will contain errors.
     cover:
       paper: white
-      blurb: "Anastasius Grün's cycle of Romanzen on Emperor Maximilian I, the last knight, from his cradle in Wiener Neustadt to his funeral at Wels, in German with a machine-made English translation."
+      blurb: "Anastasius Grün's cycle of Romanzen on Emperor Maximilian I, the last knight, from his cradle in Wiener Neustadt to his funeral at Wels, in German facing John Osborne Sargent's English verse translation of 1871, with the few passages he left out translated and marked."
     epub: true

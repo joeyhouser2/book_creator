@@ -23,18 +23,45 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.platypus import TableStyle
 from reportlab.lib.styles import ParagraphStyle
 
-from . import decorations, fonts
+from . import clean, decorations, fonts
 from .model import Bead, Chapter, CopyrightSpec, DecorSpec, FontSpec
 
 _LANG_NAMES = {
     "la": "Latin", "fr": "French", "grc": "Ancient Greek", "el": "Greek",
     "de": "German", "it": "Italian", "es": "Spanish", "en": "English",
-    "xno": "Anglo-Norman",
+    "xno": "Anglo-Norman", "lat": "Latin", "pt": "Portuguese",
+    "ang": "Old English", "enm": "Middle English", "gmh": "Middle High German",
+    "oc": "Provençal", "gsw": "Alemannic German", "fro": "Old French",
+    "nl": "Dutch",
 }
 
 
 def _lang_name(code: str) -> str:
     return _LANG_NAMES.get(code, code.upper())
+
+
+def title_label(src_lang: str, tgt_lang: str, chapters: list[Chapter]) -> str:
+    """The title page's line under the author, naming what is actually printed."""
+    beads = [b for ch in chapters for b in ch.beads]
+    has_src = any(b.src_text.strip() for b in beads)
+    has_tgt = any(b.tgt_text.strip() for b in beads)
+    if has_tgt and not has_src:
+        return f"{_lang_name(tgt_lang)} edition"
+    if has_src and not has_tgt:
+        return f"{_lang_name(src_lang)} edition"
+    return f"{_lang_name(src_lang)}–{_lang_name(tgt_lang)} parallel edition"
+
+
+def _make_printable(chapters: list[Chapter], font: tuple[str, str, str]) -> None:
+    """Swap or drop characters the book's face would print as an empty box."""
+    regular, italic = font[0], font[1]
+    for ch in chapters:
+        for b in ch.beads:
+            for side, face in ((b.src, regular), (b.tgt, italic)):
+                if not isinstance(side, list):
+                    continue
+                side[:] = [clean.printable(s, lambda c: fonts.has_glyph(face, c))
+                           for s in side]
 
 
 class _BodyStart(Flowable):
@@ -233,6 +260,8 @@ def _styles(fonts: tuple[str, str, str], first: str, opener_font: str | None = N
     )
     toc0 = ParagraphStyle(
         "toc0", fontName=font, fontSize=11.5, leading=20,
+        # Wrap long titles before they reach the page-number column.
+        rightIndent=36,
     )
     music_caption = ParagraphStyle(
         "music_caption", fontName=italic, fontSize=8.5, leading=11,
@@ -244,10 +273,18 @@ def _styles(fonts: tuple[str, str, str], first: str, opener_font: str | None = N
         textColor=src_color, alignment=TA_CENTER,
         spaceBefore=10, spaceAfter=8, leftIndent=18, rightIndent=18,
     )
+    # A heading given in both languages (a letter's address line, say): the
+    # original, then the translation tight under it in the translation's
+    # colour, both held with the text that follows.
+    rubric_src = ParagraphStyle("rubric_src", parent=rubric, spaceAfter=1,
+                                keepWithNext=1)
+    rubric_tgt = ParagraphStyle("rubric_tgt", parent=rubric, spaceBefore=0,
+                                textColor=tgt.textColor, keepWithNext=1)
     return {"src": src, "tgt": tgt, "src_open": src_open, "tgt_open": tgt_open,
             "head": head, "title": title, "sub": sub,
             "cr": cr, "tochead": toc_head, "toc0": toc0,
-            "music_caption": music_caption, "rubric": rubric}
+            "music_caption": music_caption, "rubric": rubric,
+            "rubric_src": rubric_src, "rubric_tgt": rubric_tgt}
 
 
 def copyright_text(cr: CopyrightSpec, *, title: str, author: str,
@@ -282,11 +319,13 @@ def copyright_text(cr: CopyrightSpec, *, title: str, author: str,
             f"The original {lang} text by {_esc(author)} is in the public domain."
             + trans + " No copyright is claimed on these public-domain texts."
         )
-        src_line = ("Source texts: " + _esc(cr.source) if cr.source
-                    else "Source texts: Project Gutenberg (www.gutenberg.org).")
+        # No default source: naming Project Gutenberg on a book for sale
+        # brings its trademark licence, and a royalty, with it.
+        src_line = "Source texts: " + _esc(cr.source) if cr.source else ""
         if translation_note:
             src_line += " Translation: " + _esc(translation_note)
-        paras.append(src_line)
+        if src_line:
+            paras.append(src_line.strip())
 
     tail: list[str] = []
     if cr.publisher:
@@ -317,6 +356,41 @@ def _copyright_flowables(cr: CopyrightSpec, *, title: str, author: str,
 
 def _esc(text: str) -> str:
     return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+# A blackletter's x-height is far smaller than a modern serif's, so at the same
+# point size the original reads a size smaller than its translation. Theuerdank
+# Fraktur needed about this much to look level with Old Standard.
+_ORIGINAL_SCALE = 1.15
+
+
+def _in_font(text: str, font_name: str | None, size: float | None = None) -> str:
+    """`text` escaped and set in `font_name`, except for characters that face
+    has no glyph for, which are left to the paragraph's own font.
+
+    A period face is rarely complete -- Theuerdank Fraktur has no ffl ligature
+    and no degree sign, both in the OCR'd 1517 text -- and a missing glyph
+    prints as a blank box rather than failing, so it has to be caught here."""
+    if not font_name:
+        return _esc(text)
+    out, run, run_in = [], [], True
+    open_tag = (f'<font name="{font_name}" size="{size * _ORIGINAL_SCALE:.1f}">'
+                if size else f'<font name="{font_name}">')
+
+    def flush():
+        if run:
+            chunk = _esc("".join(run))
+            out.append(f"{open_tag}{chunk}</font>" if run_in else chunk)
+            run.clear()
+
+    for ch in text:
+        has = ch.isspace() or fonts.has_glyph(font_name, ch)
+        if has != run_in:
+            flush()
+            run_in = has
+        run.append(ch)
+    flush()
+    return "".join(out)
 
 
 def _music_flowables(image_paths: list[str], caption: str, st, max_width: float,
@@ -372,9 +446,12 @@ def _render_once(
     decor = decor or DecorSpec()
     copyright = copyright or CopyrightSpec()
     font = _register_font(font_spec)
+    _make_printable(chapters, font)
     gutter = _gutter_for_page_count(estimated_pages)
     opener_font = fonts.register(decor.opener_font)[0] if decor.opener_font else None
     st = _styles(font, first, opener_font, density)
+    if font_spec and font_spec.original:
+        st["original_font"] = fonts.register_exact(font_spec.original)
     text_width = trim[0] * inch - gutter - 0.5 * inch  # matches _BookDoc's text_w
 
     # A TOC is only meaningful when there are at least two titled divisions.
@@ -395,7 +472,7 @@ def _render_once(
     story.append(Paragraph(_esc(author), st["sub"]))
     story.append(Spacer(1, 40))
     story.append(Paragraph(
-        edition_line or f"{src_lang.upper()} &ndash; {tgt_lang.upper()} parallel edition",
+        edition_line or _esc(title_label(src_lang, tgt_lang, chapters)),
         st["sub"],
     ))
 
@@ -443,6 +520,11 @@ def _render_once(
         if orn is not None and (ch.title or decor.chapter_image):
             story.append(orn)
             story.append(Spacer(1, 8))
+        # In a parallel chapter a one-sided bead (a strophe the translator left
+        # out) must not sit at the original's 2pt gap from the next pair, or it
+        # reads as part of it; a monolingual edition is all one-sided and keeps
+        # its own spacing.
+        bilingual = any(b.src and b.tgt for b in ch.beads)
         for i, bead in enumerate(ch.beads):
             if i > 0 and decor.bead_separator not in ("", "none", None):
                 sep = decorations.chapter_ornament(decor.bead_separator, decor.color)
@@ -465,7 +547,8 @@ def _render_once(
                 story.extend(_plate_flowables(bead, st, first, text_width,
                                               opener=(i == 0 and opener_font)))
                 continue
-            _render_bead(story, bead, st, first, opener=(i == 0 and opener_font))
+            _render_bead(story, bead, st, first, opener=(i == 0 and opener_font),
+                         alone=bilingual and not (bead.src and bead.tgt))
         if ch.music_images:
             story.append(Spacer(1, 6))
             story.extend(_music_flowables(ch.music_images, ch.music_caption, st,
@@ -562,22 +645,47 @@ def _plate_flowables(bead: Bead, st, first: str, text_width: float,
     return [KeepTogether(held)]
 
 
-def _render_bead(story, bead: Bead, st, first: str, opener: bool = False):
+def _render_bead(story, bead: Bead, st, first: str, opener: bool = False,
+                 alone: bool = False):
+    # The original's own face wins over the opener's display face: a period
+    # type is the point of setting it, and the translation keeps the opener.
+    orig_font = st.get("original_font")
     if bead.heading:
-        story.append(Paragraph(_esc(bead.src_text), st["rubric"]))
+        if not bead.tgt_text:
+            story.append(Paragraph(_in_font(bead.src_text, orig_font,
+                                            st["rubric"].fontSize), st["rubric"]))
+            return
+        orig, trans = bead.src_text, bead.tgt_text
+        if first == "tgt":
+            orig, trans = trans, orig
+        if orig:
+            story.append(Paragraph(_in_font(orig, orig_font if first != "tgt" else None,
+                                            st["rubric"].fontSize), st["rubric_src"]))
+        story.append(Paragraph(_esc(trans), st["rubric_tgt"]))
         return
+    src_style = st["src_open"] if opener else st["src"]
+    tgt_style = st["tgt_open"] if opener else st["tgt"]
+    if bead.note:
+        from reportlab.lib.styles import ParagraphStyle
+        src_style = ParagraphStyle("note", parent=st["src"],
+                                   fontSize=st["src"].fontSize - 1.5,
+                                   leading=st["src"].leading - 2,
+                                   leftIndent=10, rightIndent=10,
+                                   spaceAfter=max(3, st["src"].spaceAfter))
+    # Whichever style the original is printed in (first: tgt swaps them).
+    orig_size = (tgt_style if first == "tgt" else src_style).fontSize
+
     # `lines` applies to both sides: a stanza-aligned bead holds verse in each
     # language, and running the translation's lines together while keeping the
     # original's would print one side as poetry and the other as prose.
-    def _side(segs: list[str], joined: str) -> str:
+    def _side(segs: list[str], joined: str, font_name: str | None = None) -> str:
         if not bead.lines:
-            return _esc(joined)
-        return "<br/>".join(_esc(s.strip()) for s in segs if s.strip())
+            return _in_font(joined, font_name, orig_size)
+        return "<br/>".join(_in_font(s.strip(), font_name, orig_size)
+                            for s in segs if s.strip())
 
-    src_txt = _side(bead.src, bead.src_text)
+    src_txt = _side(bead.src, bead.src_text, orig_font)
     tgt_txt = _side(bead.tgt, bead.tgt_text)
-    src_style = st["src_open"] if opener else st["src"]
-    tgt_style = st["tgt_open"] if opener else st["tgt"]
     blocks = []
     if first == "tgt":
         if tgt_txt:
@@ -589,4 +697,18 @@ def _render_bead(story, bead: Bead, st, first: str, opener: bool = False):
             blocks.append(Paragraph(src_txt, src_style))
         if tgt_txt:
             blocks.append(Paragraph(tgt_txt, tgt_style))
+    if len(blocks) == 2 and len(bead.src) <= 4 and len(bead.tgt) <= 4 \
+            and len(bead.src_text) + len(bead.tgt_text) < 600:
+        # A short pair -- a line against its line, a couplet against its
+        # couplet -- goes over a page break whole: left, the original sat at
+        # the foot of one page and its translation opened the next. A long
+        # pair may still break, or a page would end in a hole.
+        blocks[0].keepWithNext = True
+    if alone and blocks:
+        # The gap that closes a pair, so the next pair starts clear of it.
+        from reportlab.lib.styles import ParagraphStyle
+
+        last = blocks[-1]
+        last.style = ParagraphStyle(f"{last.style.name}_alone", parent=last.style,
+                                    spaceAfter=st["tgt"].spaceAfter)
     story.extend(blocks)

@@ -62,6 +62,11 @@ def chapter(i: int) -> tuple[str, list[str]]:
                 txt = _clean(p)
                 if txt:
                     stanzas.append(txt)
+    # The site's pages hold every poem table twice (a second copy for another layout), so
+    # a chapter's stanzas come out as the same run twice over; keep one.
+    half = len(stanzas) // 2
+    if half and len(stanzas) % 2 == 0 and stanzas[:half] == stanzas[half:]:
+        stanzas = stanzas[:half]
     return title, stanzas
 
 

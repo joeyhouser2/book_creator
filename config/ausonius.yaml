@@ -1,0 +1,53 @@
+# Ausonius (c. 310-c. 395), all twenty books in Evelyn-White's order, with the
+# Eucharisticus of his grandson Paulinus of Pella. Volume II of the late-antique
+# set (I: Sidonius; III: the Christian Latin poets; IV: the New Testament
+# Apocrypha, English only).
+#
+# Both sides: H. G. Evelyn-White, Ausonius, with an English Translation, Loeb
+# Classical Library, 2 vols (London: Heinemann; New York: Putnam, 1919, 1921),
+# from the University of Toronto copies on archive.org. The Latin pages are
+# read again with Tesseract's Latin model and merged with the item's own OCR;
+# both sides number every piece, and pieces are paired by number within each
+# book, so the aligner only works inside one piece.
+#
+#   python ocr_ausonius.py
+#   python clean_ausonius.py     # debris marks, scan-shaped word errors, footnote paragraphs
+#   python make_book.py config/ausonius.yaml
+
+books:
+  - title: "The Works of Ausonius, with Paulinus of Pella"
+    slug: ausonius-works
+    author: "Decimus Magnus Ausonius"
+    src_lang: la
+    tgt_lang: en
+    pairs_path: "input/ausonius.json"
+    mode: prose
+    aligner: embed
+    restyle: false
+    first: src
+    trim: [6.0, 9.0]
+    translation_pd_confirmed: true
+    translation_source_note: "H. G. Evelyn-White, Ausonius, with an English Translation, 2 vols (Loeb Classical Library, 1919-1921) — public domain."
+    font: Cardo
+    decorations:
+      margin: corners
+      chapter: classical
+      color: "#2f4a3a"
+    copyright:
+      publisher: "Houser Classics"
+      holder: "Joey Houser"
+      year: 2026
+      isbn: ""
+      translator: "H. G. Evelyn-White"
+      rights: >-
+        This edition's typography, arrangement, and design are copyright
+        &copy; 2026 Joey Houser. The Latin text and English translation are
+        those of H. G. Evelyn-White's edition (Loeb Classical Library, London
+        and New York, 1919&ndash;1921), which is in the public domain; they
+        are set from scans of the University of Toronto's copies, with the
+        editor's notes and line numbers omitted.
+    cover:
+      style: band
+      paper: cream
+      blurb: "Decimus Magnus Ausonius — professor of rhetoric at Bordeaux, tutor to the emperor Gratian, consul in 379 — wrote verse about everything his world held: his family and his colleagues, his daily round from waking to supper, the river Moselle, the great cities of the empire, the twelve Caesars, and the number three. This volume gives all of it, the Latin facing H. G. Evelyn-White's translation, with the Eucharisticus, the verse memoir of his grandson Paulinus of Pella, who lived through the Gothic invasions and lost everything."
+    epub: true
