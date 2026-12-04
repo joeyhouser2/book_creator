@@ -11,8 +11,10 @@
 
 translators:
   grc:
-    ollama: "qwen3:14b"
-    batch: 6
+    claude: "claude-opus-5-5"
+    cap: 7.5
+    ledger: rhodoman_grc
+    batch: 20
     context: >-
       This is Greek verse by Laurentius Rhodoman (1546-1606), a German humanist,
       written in imitation of Homer and the Homeric Hymns, often in Doric or Epic

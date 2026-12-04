@@ -6,14 +6,16 @@
 # OCR mix with the Greek). Even so it is partly damaged -- accents and breathings,
 # and the printer's ligatures, are misread -- and only lines with at least two common
 # Greek words are kept, so 411 lines of a longer section survive. The English is
-# made by a local chat model from that damaged Greek and will be wrong in places.
+# made by Claude Opus 5.5 from that damaged Greek and will be wrong in places.
 #
 # Run with:  python make_book.py config/poliziano.yaml
 
 translators:
   grc:
-    ollama: "qwen3:14b"
-    batch: 6
+    claude: "claude-opus-5-5"
+    cap: 2.0
+    ledger: poliziano
+    batch: 20
     context: >-
       These are Greek epigrams by the Italian humanist Angelo Poliziano (1454-1494),
       many of them short elegiac poems, printed in 1553. The text was read by OCR

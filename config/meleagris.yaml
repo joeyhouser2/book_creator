@@ -8,6 +8,18 @@
 #
 # Run with:  python make_book.py config/meleagris.yaml
 
+translators:
+  la:
+    claude: "claude-opus-5-5"
+    cap: 3.0
+    ledger: meleagris
+    batch: 25
+    context: >-
+      This is Basinio da Parma's Meleagris (c. 1450), a Neo-Latin hexameter epic on the
+      Calydonian boar hunt and the death of Meleager, with Diana's wrath, Althaea and
+      the heroes of Aetolia. Render the Latin faithfully; classical names keep their
+      usual English forms.
+
 books:
   - title: "Meleagris"
     author: "Basinio da Parma"

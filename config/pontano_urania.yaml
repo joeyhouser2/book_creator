@@ -7,6 +7,18 @@
 #
 # Run with:  python make_book.py config/pontano_urania.yaml
 
+translators:
+  la:
+    claude: "claude-opus-5-5"
+    cap: 5.0
+    ledger: urania
+    batch: 25
+    context: >-
+      This is Giovanni Pontano's Urania (c. 1500), a Neo-Latin didactic epic in
+      hexameters on astronomy and astrology, in the manner of Manilius and Lucretius
+      (planets, zodiac, the Moon, the elements, Naples and its patrons). Render the
+      Latin faithfully; classical names and technical terms keep their usual English forms.
+
 books:
   - title: "Urania"
     author: "Giovanni Pontano"

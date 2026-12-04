@@ -1,4 +1,4 @@
-# Ronsard, La Franciade, books 1-4, French with a machine-made English.
+# Ronsard, La Franciade, books 1-4, French with a machine-made English (Claude Opus 5.5 via the API).
 #
 # No public-domain English exists (Usher's 2010 version is in copyright), so
 # the English is generated, and disclosed as such on the copyright page.
@@ -11,8 +11,9 @@
 
 translators:
   fr:
-    ollama: "qwen3:14b"
-    batch: 12
+    claude: "claude-opus-5-5"
+    cap: 7.0
+    batch: 25
     context: >-
       This is Pierre de Ronsard's La Franciade (1572), an epic in decasyllabic
       couplets about Francus, son of Hector, founding the French nation.

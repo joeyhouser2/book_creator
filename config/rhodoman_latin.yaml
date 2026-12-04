@@ -7,6 +7,18 @@
 #
 # Run with:  python make_book.py config/rhodoman_latin.yaml
 
+translators:
+  la:
+    claude: "claude-opus-5-5"
+    cap: 2.0
+    ledger: rhodoman_la
+    batch: 20
+    context: >-
+      These are Neo-Latin poems by Laurentius Rhodoman (1546-1606), a German humanist
+      and schoolmaster: occasional verse, epitaphs, letters and friendship poems to
+      contemporaries such as Thomas Mauer and Martin Crusius. Render the Latin
+      faithfully; proper names keep their usual forms.
+
 books:
   - title: "Thomas Mauer's Reply to Rhodoman"
     author: "Laurentius Rhodoman"

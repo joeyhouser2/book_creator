@@ -346,6 +346,77 @@ class OllamaTranslator:
         return results
 
 
+class ClaudeTranslator(OllamaTranslator):
+    """The same numbered-batch translator, served by the Claude API.
+
+    Reuses OllamaTranslator's batching, numbering and retry-one-at-a-time logic;
+    only the call differs. Spend is totalled in cache/api/usage_<name>.json and the
+    run stops once `cap` dollars (estimated at list price) are used, so a book
+    cannot run away with the budget. The key is read from .env, never logged.
+    """
+
+    PRICES = {"claude-opus-5-5": (5.0, 25.0), "claude-sonnet-5-5": (3.0, 15.0)}
+
+    def __init__(self, model: str, src_lang: str = "fr", *, batch: int = 12,
+                 context: str = "", cap: float = 5.0, ledger: str = "claude"):
+        super().__init__(model, src_lang, batch=batch, context=context)
+        import hashlib
+        from pathlib import Path
+        # The context shapes the output, so it is part of the cache identity.
+        self.model_name = f"{model}:{hashlib.sha1(context.encode()).hexdigest()[:6]}"
+        self.cap = cap
+        self.ledger = Path(__file__).resolve().parent.parent / "cache" / "api" / f"usage_{ledger}.json"
+        self._client = None
+
+    def _spent(self) -> float:
+        import json
+        if not self.ledger.exists():
+            return 0.0
+        u = json.loads(self.ledger.read_text(encoding="utf8"))
+        return sum((v["in"] * self.PRICES[m][0] + v["out"] * self.PRICES[m][1]) / 1e6
+                   for m, v in u.items())
+
+    def _record(self, usage) -> None:
+        import json
+        u = json.loads(self.ledger.read_text(encoding="utf8")) if self.ledger.exists() else {}
+        e = u.setdefault(self.model_name.split(":")[0], {"in": 0, "out": 0})
+        e["in"] += usage.input_tokens
+        e["out"] += usage.output_tokens
+        self.ledger.parent.mkdir(parents=True, exist_ok=True)
+        self.ledger.write_text(json.dumps(u), encoding="utf8")
+
+    def _ask(self, numbered: str) -> str:
+        if self._spent() >= self.cap:
+            raise SystemExit(f"Claude spend cap ${self.cap:.2f} reached "
+                             f"(${self._spent():.2f}); stopping. Raise `cap` to continue.")
+        if self._client is None:
+            import anthropic
+            from pathlib import Path
+            key = next(ln.split("=", 1)[1].strip().strip("\"'") for ln in
+                       (Path(__file__).resolve().parent.parent / ".env")
+                       .read_text(encoding="utf8").splitlines()
+                       if ln.startswith("ANTHROPIC_API_KEY="))
+            self._client = anthropic.Anthropic(api_key=key)
+        prompt = (
+            f"Translate these numbered lines of a historical {self.src_lang} poem into "
+            "faithful, readable English prose-poetry that keeps the sense, images and "
+            "proper names. The spelling is unmodernised and the text may contain OCR "
+            "noise; read through it for the sense. A numbered line may be a whole "
+            "sentence or a fragment; translate each by itself, completing no thought "
+            "it does not complete. "
+            + (self.context + " " if self.context else "")
+            + "Keep every number and give exactly one English line per numbered line, "
+            "in the form '<number>. <English>'. Output only the translation.\n\n"
+            + numbered)
+        with self._client.messages.stream(
+                model=self.model_name.split(":")[0], max_tokens=8000,
+                extra_body={"output_config": {"effort": "low"}},
+                messages=[{"role": "user", "content": prompt}]) as s:
+            msg = s.get_final_message()
+        self._record(msg.usage)
+        return "".join(b.text for b in msg.content if b.type == "text")
+
+
 def configure_from(mapping: dict) -> None:
     """Register translators from a config mapping. Each entry is either a
     served endpoint or a model run locally:
@@ -374,6 +445,11 @@ def configure_from(mapping: dict) -> None:
                 timeout=int(cfg.get("timeout", 120)),
                 headers=cfg.get("headers"),
             ))
+        elif cfg.get("claude"):
+            register(lang, ClaudeTranslator(
+                cfg["claude"], src_lang=_norm(lang),
+                batch=int(cfg.get("batch", 12)), context=cfg.get("context", ""),
+                cap=float(cfg.get("cap", 5.0)), ledger=cfg.get("ledger", lang)))
         elif cfg.get("ollama"):
             register(lang, OllamaTranslator(
                 cfg["ollama"], src_lang=_norm(lang),

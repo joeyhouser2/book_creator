@@ -24,8 +24,9 @@
 
 translators:
   de:
-    ollama: "qwen3:14b"
-    batch: 12
+    claude: "claude-opus-5-5"
+    cap: 6.0
+    batch: 25
     context: >-
       This is Theuerdank (1517), Emperor Maximilian I's allegorical chivalric
       poem in rhymed couplets, in Early New High German with the spelling
